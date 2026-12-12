@@ -1,0 +1,12 @@
+{
+  "name": "Planilla de horario · UNAL",
+  "short_name": "Planilla UNAL",
+  "description": "Arma tu horario de la UNAL: catálogo, grilla semanal, generador, tendencias de cupos y malla de prerrequisitos.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAFBF7",
+  "theme_color": "#182720"
+}

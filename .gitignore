@@ -21,3 +21,6 @@ series.json
 # Respaldos de migraciones (bórralos a mano cuando hayas verificado)
 cupos_historial_pre_particion.csv
 cupos_historial_v1*.csv
+
+# Node / herramientas de front (tests y linter)
+node_modules/

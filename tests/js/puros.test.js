@@ -1,0 +1,257 @@
+/* Pruebas de las funciones puras de js/puros.js.
+   Se escriben con el runner nativo de Node (node:test + node:assert), que no
+   necesita instalar nada: ejecuta  npm run test:node  (o  node --test tests/js/).
+   Vitest también reconoce este estilo, así que  npm test  los corre igual una
+   vez instalado. */
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+
+const {
+  parseCSV, sesionesChocan, paresEnConflicto,
+  colorPlan, aclarar, etiquetaPeriodo, etiquetaAct, firmaDe, etiquetaFam,
+  aMin, deMin, numCupos, nc, normTexto,
+  icsUTC, primerDia, fechaISOLocal, escICS, plegarICS, geoInterseccion
+} = require("../../js/puros.js");
+
+/* ---------------- parseCSV ---------------- */
+test("parseCSV: cabecera y filas básicas", () => {
+  const filas = parseCSV("cod,nombre\n1000,Cálculo\n2000,Física\n");
+  assert.deepEqual(filas, [
+    { cod: "1000", nombre: "Cálculo" },
+    { cod: "2000", nombre: "Física" }
+  ]);
+});
+
+test("parseCSV: quita el BOM inicial", () => {
+  const filas = parseCSV("\uFEFFa,b\n1,2\n");
+  assert.deepEqual(Object.keys(filas[0]), ["a", "b"]);
+});
+
+test("parseCSV: respeta comas dentro de comillas", () => {
+  const filas = parseCSV('cod,nom\n1,"Pérez, Juan"\n');
+  assert.equal(filas[0].nom, "Pérez, Juan");
+});
+
+test("parseCSV: comillas escapadas con doble comilla", () => {
+  // Nota: el parser descarta filas de una sola columna (filter f.length>1),
+  // por eso el caso se prueba con dos columnas.
+  const filas = parseCSV('a,b\n"dijo ""hola""",x\n');
+  assert.equal(filas[0].a, 'dijo "hola"');
+  assert.equal(filas[0].b, "x");
+});
+
+test("parseCSV: recorta espacios de cabecera y celdas", () => {
+  const filas = parseCSV(" cod , nombre \n 1 , Cálculo \n");
+  assert.deepEqual(filas[0], { cod: "1", nombre: "Cálculo" });
+});
+
+test("parseCSV: tolera salto final sin fila vacía extra", () => {
+  const filas = parseCSV("a,b\n1,2\n");
+  assert.equal(filas.length, 1);
+});
+
+/* ---------------- choques de horario ---------------- */
+const ses = (k, dia, ini, fin) => ({ k, dia, ini, fin });
+
+test("sesionesChocan: se solapan el mismo día", () => {
+  assert.equal(sesionesChocan(ses("a", "LUNES", 600, 720), ses("b", "LUNES", 660, 780)), true);
+});
+
+test("sesionesChocan: adyacentes NO chocan (fin == ini)", () => {
+  assert.equal(sesionesChocan(ses("a", "LUNES", 600, 720), ses("b", "LUNES", 720, 840)), false);
+});
+
+test("sesionesChocan: distinto día no choca", () => {
+  assert.equal(sesionesChocan(ses("a", "LUNES", 600, 720), ses("b", "MARTES", 600, 720)), false);
+});
+
+test("paresEnConflicto: ignora sesiones de la misma selección (mismo k)", () => {
+  // Dos sesiones del MISMO grupo que se solapan no deben contar como conflicto.
+  const pares = paresEnConflicto([
+    ses("MAT|1", "LUNES", 600, 720),
+    ses("MAT|1", "LUNES", 660, 780)
+  ]);
+  assert.deepEqual(pares, []);
+});
+
+test("paresEnConflicto: detecta choque entre selecciones distintas", () => {
+  const pares = paresEnConflicto([
+    ses("MAT|1", "LUNES", 600, 720),
+    ses("FIS|1", "LUNES", 660, 780)
+  ]);
+  assert.deepEqual(pares, [[0, 1]]);
+});
+
+test("paresEnConflicto: sin solape devuelve lista vacía", () => {
+  const pares = paresEnConflicto([
+    ses("MAT|1", "LUNES", 600, 720),
+    ses("FIS|1", "LUNES", 720, 840),
+    ses("QUI|1", "MARTES", 600, 720)
+  ]);
+  assert.deepEqual(pares, []);
+});
+
+/* ---------------- color del plan (OKLCH) ---------------- */
+test("colorPlan: devuelve hex de 6 dígitos válido", () => {
+  const c = colorPlan(0, 6);
+  assert.match(c, /^#[0-9a-f]{6}$/);
+});
+
+test("colorPlan: determinista para los mismos argumentos", () => {
+  assert.equal(colorPlan(2, 6), colorPlan(2, 6));
+});
+
+test("colorPlan: el primero (verde) difiere del último (azul-morado)", () => {
+  assert.notEqual(colorPlan(0, 6), colorPlan(5, 6));
+});
+
+test("aclarar: f=0 deja el color igual, f=1 lo lleva a blanco", () => {
+  assert.equal(aclarar("#000000", 0), "rgb(0,0,0)");
+  assert.equal(aclarar("#000000", 1), "rgb(255,255,255)");
+});
+
+/* ---------------- periodo académico ---------------- */
+test("etiquetaPeriodo: base 2026-2 y avance de semestres", () => {
+  assert.equal(etiquetaPeriodo(0), "2026-2"); // semestre actual
+  assert.equal(etiquetaPeriodo(1), "2027-1"); // siguiente
+  assert.equal(etiquetaPeriodo(2), "2027-2");
+  assert.equal(etiquetaPeriodo(3), "2028-1");
+});
+
+/* ---------------- actividades / familias ---------------- */
+test("etiquetaAct: mapea las conocidas y formatea las demás", () => {
+  assert.equal(etiquetaAct("CLASE MAGISTRAL"), "Magistral");
+  assert.equal(etiquetaAct("CLASE TEORICA"), "Teoría");
+  assert.equal(etiquetaAct(""), "Clase");
+  assert.equal(etiquetaAct("CLASE TUTORIA"), "Tutoria");
+});
+
+test("firmaDe: ordena las actividades para una firma estable", () => {
+  assert.equal(
+    firmaDe(["CLASE TALLER", "CLASE MAGISTRAL"]),
+    firmaDe(["CLASE MAGISTRAL", "CLASE TALLER"])
+  );
+});
+
+test("etiquetaFam: une los componentes legibles con +", () => {
+  assert.equal(
+    etiquetaFam(["CLASE MAGISTRAL", "CLASE LABORATORIO"]),
+    "Laboratorio + Magistral"
+  );
+});
+
+/* ---------------- horas en minutos ---------------- */
+test("aMin / deMin: conversión ida y vuelta", () => {
+  assert.equal(aMin("08:00"), 480);
+  assert.equal(aMin("13:45"), 825);
+  assert.equal(aMin("00:00"), 0);
+  assert.equal(deMin(480), "08:00");
+  assert.equal(deMin(825), "13:45");
+  assert.equal(deMin(0), "00:00");
+});
+
+test("deMin: rellena con ceros a la izquierda", () => {
+  assert.equal(deMin(65), "01:05");
+});
+
+/* ---------------- cupos ---------------- */
+test("numCupos: 0 es un dato real (grupo agotado)", () => {
+  assert.equal(numCupos("0"), 0);
+  assert.equal(numCupos(0), 0);
+});
+
+test("numCupos: NA y vacío son null (dato desconocido)", () => {
+  assert.equal(numCupos("NA"), null);
+  assert.equal(numCupos(""), null);
+  assert.equal(numCupos("  "), null);
+  assert.equal(numCupos(null), null);
+  assert.equal(numCupos(undefined), null);
+});
+
+test("numCupos: números normales y basura", () => {
+  assert.equal(numCupos("25"), 25);
+  assert.equal(numCupos(" 12 "), 12);
+  assert.equal(numCupos("abc"), null);
+});
+
+/* ---------------- códigos y normalización ---------------- */
+test("nc: quita el sufijo de sede y normaliza mayúsculas", () => {
+  assert.equal(nc("1000004-B"), "1000004");
+  assert.equal(nc("  1000004-b "), "1000004");
+  assert.equal(nc("2015181"), "2015181");
+  assert.equal(nc(null), "");
+});
+
+test("normTexto: sin tildes, en minúsculas y con espacios colapsados", () => {
+  assert.equal(normTexto("Cálculo"), "calculo");
+  assert.equal(normTexto("  ÁLGEBRA   LINEAL "), "algebra lineal");
+  assert.equal(normTexto("Pérez Niño"), "perez nino");
+  assert.equal(normTexto(null), "");
+});
+
+/* ---------------- .ics ---------------- */
+test("icsUTC: Bogotá (UTC-5) se escribe sumando 5 horas en UTC", () => {
+  // 08:00 local -> 13:00Z el mismo día
+  assert.equal(icsUTC(2026, 2, 9, 8 * 60), "20260209T130000Z");
+});
+
+test("icsUTC: cruce de medianoche al pasar a UTC", () => {
+  // 20:00 local -> 01:00Z del día siguiente
+  assert.equal(icsUTC(2026, 2, 9, 20 * 60), "20260210T010000Z");
+});
+
+test("primerDia: encuentra el primer lunes en/desde la fecha dada", () => {
+  // 2026-02-09 es lunes (getDay()===1): se queda igual.
+  assert.deepEqual(primerDia("2026-02-09", 1), { y: 2026, mo: 2, d: 9 });
+  // Desde ese lunes, el primer miércoles (3) es el 11.
+  assert.deepEqual(primerDia("2026-02-09", 3), { y: 2026, mo: 2, d: 11 });
+  // Desde un martes (10), el primer lunes es el 16 de la semana siguiente.
+  assert.deepEqual(primerDia("2026-02-10", 1), { y: 2026, mo: 2, d: 16 });
+});
+
+test("fechaISOLocal: formatea en YYYY-MM-DD con ceros", () => {
+  assert.equal(fechaISOLocal(new Date(2026, 0, 5)), "2026-01-05");
+});
+
+test("escICS: escapa comas, puntos y coma, barras y saltos de línea", () => {
+  assert.equal(escICS("A, B; C"), "A\\, B\\; C");
+  assert.equal(escICS("x\\y"), "x\\\\y");
+  assert.equal(escICS("l1\nl2"), "l1\\nl2");
+});
+
+test("plegarICS: líneas cortas no se tocan", () => {
+  assert.equal(plegarICS("SUMMARY:Cálculo"), "SUMMARY:Cálculo");
+});
+
+test("plegarICS: líneas largas se cortan con continuación (espacio inicial)", () => {
+  const linea = "X".repeat(200);
+  const out = plegarICS(linea);
+  assert.ok(out.includes("\r\n "), "debe insertar continuación de línea");
+  // Al quitar los cortes se recupera el contenido original.
+  assert.equal(out.replace(/\r\n /g, ""), linea);
+});
+
+/* ---------------- geometría: intersección de circunferencias ---------------- */
+test("geoInterseccion: dos círculos que se cruzan dan 2 puntos", () => {
+  // Centros en (0,0) y (2,0), ambos radio 2: se cruzan en (1, ±√3).
+  const pts = geoInterseccion(0, 0, 2, 2, 0, 2);
+  assert.equal(pts.length, 2);
+  const xs = pts.map(p => p[0]);
+  const ys = pts.map(p => p[1]).sort((a, b) => a - b);
+  assert.ok(xs.every(x => Math.abs(x - 1) < 1e-9));
+  assert.ok(Math.abs(ys[0] + Math.sqrt(3)) < 1e-9);
+  assert.ok(Math.abs(ys[1] - Math.sqrt(3)) < 1e-9);
+});
+
+test("geoInterseccion: círculos tangentes dan 1 punto", () => {
+  // Centros en (0,0) y (4,0), radio 2 cada uno: tangentes en (2,0).
+  const pts = geoInterseccion(0, 0, 2, 4, 0, 2);
+  assert.equal(pts.length, 1);
+  assert.ok(Math.abs(pts[0][0] - 2) < 1e-9 && Math.abs(pts[0][1]) < 1e-9);
+});
+
+test("geoInterseccion: sin intersección (muy lejos o uno dentro del otro)", () => {
+  assert.deepEqual(geoInterseccion(0, 0, 1, 10, 0, 1), []); // separados
+  assert.deepEqual(geoInterseccion(0, 0, 5, 0, 0, 1), []);  // concéntricos distinto radio
+  assert.deepEqual(geoInterseccion(0, 0, 2, 0, 0, 2), []);  // concéntricos (d===0)
+});
