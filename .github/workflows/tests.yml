@@ -94,4 +94,4 @@ jobs:
           for f in js/*.js sw.js; do node --check "$f"; done
 
       - name: Correr los tests de JS
-        run: node --test "tests/js/*.test.js"
+        run: node --test tests/js/*.test.js
