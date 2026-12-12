@@ -114,17 +114,7 @@ async function cargarHistorialCSV(){
   return {historial: H, nSnap: new Set(hist.map(f=>f.run_id||f.ts_lectura||f.fecha_hora)).size};
 }
 
-const aMin = h => { const [a,b]=h.split(":").map(Number); return a*60+b; };
-/* Cupos -> número, o null si el scraper no pudo leerlos ("NA").
-   Ojo: "NA" NO es 0. Un 0 significa "grupo agotado" y es un dato real;
-   un NA significa "no se sabe" y debe omitirse de las series. */
-const numCupos = v => {
-  const s = String(v ?? "").trim();
-  if(!s || s === "NA") return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
-};
-const deMin = m => `${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`;
+/* aMin, deMin y numCupos viven ahora en js/puros.js (funciones puras, con tests). */
 const fmtFecha = d => d.toLocaleString("es-CO",{timeZone:"America/Bogota",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
 const fmtFechaCorta = d => d.toLocaleDateString("es-CO",{timeZone:"America/Bogota",day:"numeric",month:"short"});
 
@@ -312,7 +302,7 @@ const TOPE_CREDITOS = 24;
 
 /* Los códigos del SIA traen sufijos de sede ("1000004-B"). El pensum se
    indexa por el código pelado para que ambos casen. */
-const nc = c => String(c ?? "").trim().toUpperCase().replace(/-[A-Z0-9]$/,"");
+/* nc() (código pelado) vive ahora en js/puros.js. */
 const plan = c => PENSUM[nc(c)] || null;
 
 /* Materias que dependen de una dada, para medir cuánto desbloquea aprobarla. */
@@ -437,8 +427,9 @@ let HISTORIAL = new Map();  // "codigo|grupo" -> [{t:Date, cupos:Number}]
 let seleccion = almacen.leer(); // ["codigo|grupo", ...]
 let grafico = null;
 let modoTend = "mis";
-/* Texto de búsqueda sin tildes ni mayúsculas: «calculo» encuentra «Cálculo». */
-const normBusqueda = s => (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+/* Texto de búsqueda sin tildes ni mayúsculas: «calculo» encuentra «Cálculo».
+   La normalización está en js/puros.js (normTexto); aquí solo se le pone nombre. */
+const normBusqueda = normTexto;
 let ultimaBusqueda = "";   // para no perder el scroll de la lista al repintar
 const ABIERTAS = new Set(); // materias que el usuario dejó desplegadas
 

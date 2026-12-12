@@ -47,9 +47,8 @@ let RESULTADOS = [];
 let COMPARAR = [];   // hasta 3 horarios elegidos para verlos lado a lado: {n, combo, mini}
 
 /* El SIA no es consistente con tildes y mayúsculas entre periodos, así que se
-   compara sin ellas. */
-const normProf = s => (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
-  .toLowerCase().replace(/\s+/g," ").trim();
+   compara sin ellas. Misma normalización que el buscador: normTexto (js/puros.js). */
+const normProf = normTexto;
 const normSetProf = set => new Set([...set].map(normProf));
 /* ¿Alguno de los docentes del grupo está en el conjunto (ya normalizado)?
    Un grupo puede traer dos docentes separados por «;» o «/». */

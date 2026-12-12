@@ -8,7 +8,9 @@ const assert = require("node:assert/strict");
 
 const {
   parseCSV, sesionesChocan, paresEnConflicto,
-  colorPlan, aclarar, etiquetaPeriodo, etiquetaAct, firmaDe, etiquetaFam
+  colorPlan, aclarar, etiquetaPeriodo, etiquetaAct, firmaDe, etiquetaFam,
+  aMin, deMin, numCupos, nc, normTexto,
+  icsUTC, primerDia, fechaISOLocal, escICS, plegarICS, geoInterseccion
 } = require("../../js/puros.js");
 
 /* ---------------- parseCSV ---------------- */
@@ -136,4 +138,120 @@ test("etiquetaFam: une los componentes legibles con +", () => {
     etiquetaFam(["CLASE MAGISTRAL", "CLASE LABORATORIO"]),
     "Laboratorio + Magistral"
   );
+});
+
+/* ---------------- horas en minutos ---------------- */
+test("aMin / deMin: conversión ida y vuelta", () => {
+  assert.equal(aMin("08:00"), 480);
+  assert.equal(aMin("13:45"), 825);
+  assert.equal(aMin("00:00"), 0);
+  assert.equal(deMin(480), "08:00");
+  assert.equal(deMin(825), "13:45");
+  assert.equal(deMin(0), "00:00");
+});
+
+test("deMin: rellena con ceros a la izquierda", () => {
+  assert.equal(deMin(65), "01:05");
+});
+
+/* ---------------- cupos ---------------- */
+test("numCupos: 0 es un dato real (grupo agotado)", () => {
+  assert.equal(numCupos("0"), 0);
+  assert.equal(numCupos(0), 0);
+});
+
+test("numCupos: NA y vacío son null (dato desconocido)", () => {
+  assert.equal(numCupos("NA"), null);
+  assert.equal(numCupos(""), null);
+  assert.equal(numCupos("  "), null);
+  assert.equal(numCupos(null), null);
+  assert.equal(numCupos(undefined), null);
+});
+
+test("numCupos: números normales y basura", () => {
+  assert.equal(numCupos("25"), 25);
+  assert.equal(numCupos(" 12 "), 12);
+  assert.equal(numCupos("abc"), null);
+});
+
+/* ---------------- códigos y normalización ---------------- */
+test("nc: quita el sufijo de sede y normaliza mayúsculas", () => {
+  assert.equal(nc("1000004-B"), "1000004");
+  assert.equal(nc("  1000004-b "), "1000004");
+  assert.equal(nc("2015181"), "2015181");
+  assert.equal(nc(null), "");
+});
+
+test("normTexto: sin tildes, en minúsculas y con espacios colapsados", () => {
+  assert.equal(normTexto("Cálculo"), "calculo");
+  assert.equal(normTexto("  ÁLGEBRA   LINEAL "), "algebra lineal");
+  assert.equal(normTexto("Pérez Niño"), "perez nino");
+  assert.equal(normTexto(null), "");
+});
+
+/* ---------------- .ics ---------------- */
+test("icsUTC: Bogotá (UTC-5) se escribe sumando 5 horas en UTC", () => {
+  // 08:00 local -> 13:00Z el mismo día
+  assert.equal(icsUTC(2026, 2, 9, 8 * 60), "20260209T130000Z");
+});
+
+test("icsUTC: cruce de medianoche al pasar a UTC", () => {
+  // 20:00 local -> 01:00Z del día siguiente
+  assert.equal(icsUTC(2026, 2, 9, 20 * 60), "20260210T010000Z");
+});
+
+test("primerDia: encuentra el primer lunes en/desde la fecha dada", () => {
+  // 2026-02-09 es lunes (getDay()===1): se queda igual.
+  assert.deepEqual(primerDia("2026-02-09", 1), { y: 2026, mo: 2, d: 9 });
+  // Desde ese lunes, el primer miércoles (3) es el 11.
+  assert.deepEqual(primerDia("2026-02-09", 3), { y: 2026, mo: 2, d: 11 });
+  // Desde un martes (10), el primer lunes es el 16 de la semana siguiente.
+  assert.deepEqual(primerDia("2026-02-10", 1), { y: 2026, mo: 2, d: 16 });
+});
+
+test("fechaISOLocal: formatea en YYYY-MM-DD con ceros", () => {
+  assert.equal(fechaISOLocal(new Date(2026, 0, 5)), "2026-01-05");
+});
+
+test("escICS: escapa comas, puntos y coma, barras y saltos de línea", () => {
+  assert.equal(escICS("A, B; C"), "A\\, B\\; C");
+  assert.equal(escICS("x\\y"), "x\\\\y");
+  assert.equal(escICS("l1\nl2"), "l1\\nl2");
+});
+
+test("plegarICS: líneas cortas no se tocan", () => {
+  assert.equal(plegarICS("SUMMARY:Cálculo"), "SUMMARY:Cálculo");
+});
+
+test("plegarICS: líneas largas se cortan con continuación (espacio inicial)", () => {
+  const linea = "X".repeat(200);
+  const out = plegarICS(linea);
+  assert.ok(out.includes("\r\n "), "debe insertar continuación de línea");
+  // Al quitar los cortes se recupera el contenido original.
+  assert.equal(out.replace(/\r\n /g, ""), linea);
+});
+
+/* ---------------- geometría: intersección de circunferencias ---------------- */
+test("geoInterseccion: dos círculos que se cruzan dan 2 puntos", () => {
+  // Centros en (0,0) y (2,0), ambos radio 2: se cruzan en (1, ±√3).
+  const pts = geoInterseccion(0, 0, 2, 2, 0, 2);
+  assert.equal(pts.length, 2);
+  const xs = pts.map(p => p[0]);
+  const ys = pts.map(p => p[1]).sort((a, b) => a - b);
+  assert.ok(xs.every(x => Math.abs(x - 1) < 1e-9));
+  assert.ok(Math.abs(ys[0] + Math.sqrt(3)) < 1e-9);
+  assert.ok(Math.abs(ys[1] - Math.sqrt(3)) < 1e-9);
+});
+
+test("geoInterseccion: círculos tangentes dan 1 punto", () => {
+  // Centros en (0,0) y (4,0), radio 2 cada uno: tangentes en (2,0).
+  const pts = geoInterseccion(0, 0, 2, 4, 0, 2);
+  assert.equal(pts.length, 1);
+  assert.ok(Math.abs(pts[0][0] - 2) < 1e-9 && Math.abs(pts[0][1]) < 1e-9);
+});
+
+test("geoInterseccion: sin intersección (muy lejos o uno dentro del otro)", () => {
+  assert.deepEqual(geoInterseccion(0, 0, 1, 10, 0, 1), []); // separados
+  assert.deepEqual(geoInterseccion(0, 0, 5, 0, 0, 1), []);  // concéntricos distinto radio
+  assert.deepEqual(geoInterseccion(0, 0, 2, 0, 0, 2), []);  // concéntricos (d===0)
 });

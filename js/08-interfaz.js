@@ -194,40 +194,16 @@ pintarRejilla(); pintarCandidatas(); pintarGenLista();
    diferencia fija de Bogotá (UTC-5, sin horario de verano) para que el
    evento caiga a la hora correcta sin depender de que el programa de
    calendario del usuario reconozca el TZID "America/Bogota". */
-const TZ_OFFSET_BOGOTA_MIN = 300; // UTC-5 todo el año
+/* Los ayudantes puros de .ics (icsUTC, primerDia, fechaISOLocal, escICS,
+   plegarICS y la constante TZ_OFFSET_BOGOTA_MIN) viven en js/puros.js, con
+   tests. Aquí quedan solo los mapas de días y dtstampUTC, que usa la hora
+   actual (new Date()) y por eso no es pura. */
 const DIA_ICS = {LUNES:"MO", MARTES:"TU", "MIÉRCOLES":"WE", JUEVES:"TH", VIERNES:"FR", "SÁBADO":"SA"};
 const DIA_JS  = {LUNES:1, MARTES:2, "MIÉRCOLES":3, JUEVES:4, VIERNES:5, "SÁBADO":6};
 
-function icsUTC(y, mo, d, minutosLocal){
-  const dt = new Date(Date.UTC(y, mo-1, d, 0, minutosLocal + TZ_OFFSET_BOGOTA_MIN));
-  const p = n=>String(n).padStart(2,"0");
-  return `${dt.getUTCFullYear()}${p(dt.getUTCMonth()+1)}${p(dt.getUTCDate())}T${p(dt.getUTCHours())}${p(dt.getUTCMinutes())}00Z`;
-}
 function dtstampUTC(){
   const d=new Date(); const p=n=>String(n).padStart(2,"0");
   return `${d.getUTCFullYear()}${p(d.getUTCMonth()+1)}${p(d.getUTCDate())}T${p(d.getUTCHours())}${p(d.getUTCMinutes())}${p(d.getUTCSeconds())}Z`;
-}
-/* Primer día ≥ desdeStr que cae en el día de la semana indicado (1=lunes…6=sábado, como Date#getDay). */
-function primerDia(desdeStr, diaSemanaJS){
-  const [y,mo,d] = desdeStr.split("-").map(Number);
-  const base = new Date(y, mo-1, d);
-  base.setDate(base.getDate() + (diaSemanaJS - base.getDay() + 7) % 7);
-  return {y:base.getFullYear(), mo:base.getMonth()+1, d:base.getDate()};
-}
-function fechaISOLocal(d){
-  const p=n=>String(n).padStart(2,"0");
-  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
-}
-function escICS(s){
-  return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
-}
-/* RFC 5545 pide cortar líneas largas a 75 octetos; aquí se corta por
-   caracteres, que alcanza de sobra para los textos cortos de esta página. */
-function plegarICS(linea){
-  if(linea.length<=74) return linea;
-  let out=linea.slice(0,74), resto=linea.slice(74);
-  while(resto.length){ out+="\r\n "+resto.slice(0,73); resto=resto.slice(73); }
-  return out;
 }
 
 const icsAlmacen = {

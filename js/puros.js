@@ -130,12 +130,97 @@
     return pares;
   }
 
+  /* ---------------- Horas en minutos ---------------- */
+  /* "08:00" -> 480 (minutos desde medianoche). */
+  const aMin = h => { const [a, b] = h.split(":").map(Number); return a * 60 + b; };
+  /* 480 -> "08:00". */
+  const deMin = m => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+
+  /* ---------------- Cupos ---------------- */
+  /* Cupos -> número, o null si el scraper no pudo leerlos ("NA").
+     Ojo: "NA" NO es 0. Un 0 significa "grupo agotado" y es un dato real;
+     un NA significa "no se sabe" y debe omitirse de las series. */
+  const numCupos = v => {
+    const s = String(v ?? "").trim();
+    if (!s || s === "NA") return null;
+    const n = Number(s);
+    return Number.isFinite(n) ? n : null;
+  };
+
+  /* ---------------- Códigos y normalización de texto ---------------- */
+  /* Los códigos del SIA traen sufijos de sede ("1000004-B"). El pensum se
+     indexa por el código pelado para que ambos casen. */
+  const nc = c => String(c ?? "").trim().toUpperCase().replace(/-[A-Z0-9]$/, "");
+
+  /* Texto sin tildes ni mayúsculas, con espacios colapsados: «calculo»
+     encuentra «Cálculo». Lo usan el buscador (normBusqueda) y la comparación
+     de nombres de profesor (normProf), que antes eran copias de esta función. */
+  const normTexto = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/\s+/g, " ").trim();
+
+  /* ---------------- Exportación a calendario (.ics) ---------------- */
+  const TZ_OFFSET_BOGOTA_MIN = 300; // UTC-5 todo el año, sin horario de verano
+
+  /* Instante local de Bogotá (y, mes 1-12, día, minutos desde medianoche)
+     escrito en UTC con el formato de fecha-hora de iCalendar. */
+  function icsUTC(y, mo, d, minutosLocal) {
+    const dt = new Date(Date.UTC(y, mo - 1, d, 0, minutosLocal + TZ_OFFSET_BOGOTA_MIN));
+    const p = n => String(n).padStart(2, "0");
+    return `${dt.getUTCFullYear()}${p(dt.getUTCMonth() + 1)}${p(dt.getUTCDate())}T${p(dt.getUTCHours())}${p(dt.getUTCMinutes())}00Z`;
+  }
+
+  /* Primer día >= desdeStr ("YYYY-MM-DD") que cae en el día de la semana
+     indicado (1=lunes … 6=sábado, como Date#getDay con domingo=0). */
+  function primerDia(desdeStr, diaSemanaJS) {
+    const [y, mo, d] = desdeStr.split("-").map(Number);
+    const base = new Date(y, mo - 1, d);
+    base.setDate(base.getDate() + (diaSemanaJS - base.getDay() + 7) % 7);
+    return { y: base.getFullYear(), mo: base.getMonth() + 1, d: base.getDate() };
+  }
+
+  /* Date -> "YYYY-MM-DD" en hora local. */
+  function fechaISOLocal(d) {
+    const p = n => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  }
+
+  /* Escapa los caracteres especiales de un valor de texto iCalendar (RFC 5545). */
+  function escICS(s) {
+    return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  }
+
+  /* RFC 5545 pide cortar líneas largas a 75 octetos; aquí se corta por
+     caracteres, que alcanza de sobra para los textos cortos de esta página. */
+  function plegarICS(linea) {
+    if (linea.length <= 74) return linea;
+    let out = linea.slice(0, 74), resto = linea.slice(74);
+    while (resto.length) { out += "\r\n " + resto.slice(0, 73); resto = resto.slice(73); }
+    return out;
+  }
+
+  /* ---------------- Geometría: intersección de circunferencias ----------------
+     Usada por la herramienta «Delta perdido» (trilateración). Devuelve 0, 1 o 2
+     puntos [x,y] donde se cruzan los círculos (x1,y1,r1) y (x2,y2,r2). */
+  function geoInterseccion(x1, y1, r1, x2, y2, r2) {
+    const d = Math.hypot(x2 - x1, y2 - y1);
+    if (d === 0) return [];                         // concéntricas: sin puntos definidos
+    if (d > r1 + r2 || d < Math.abs(r1 - r2)) return [];
+    const a = (r1 * r1 - r2 * r2 + d * d) / (2 * d);
+    const h = Math.sqrt(Math.max(0, r1 * r1 - a * a));
+    const x0 = x1 + a * (x2 - x1) / d, y0 = y1 + a * (y2 - y1) / d;
+    const p1 = [x0 + h * (y2 - y1) / d, y0 - h * (x2 - x1) / d], p2 = [x0 - h * (y2 - y1) / d, y0 + h * (x2 - x1) / d];
+    return h === 0 ? [p1] : [p1, p2];               // h = 0: tangentes
+  }
+
   /* ---------------- Exportación doble (navegador + Node) ---------------- */
   const api = {
     GRADIENTE_PLAN, oklchALineal, colorPlan, aclarar,
     PERIODO_BASE, etiquetaPeriodo, NOMBRE_POR_DEFECTO,
     ACTIVIDADES, etiquetaAct, firmaDe, etiquetaFam,
-    parseCSV, sesionesChocan, paresEnConflicto
+    parseCSV, sesionesChocan, paresEnConflicto,
+    aMin, deMin, numCupos, nc, normTexto,
+    TZ_OFFSET_BOGOTA_MIN, icsUTC, primerDia, fechaISOLocal, escICS, plegarICS,
+    geoInterseccion
   };
 
   if (typeof module !== "undefined" && module.exports) {

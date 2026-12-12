@@ -22,16 +22,7 @@ const geoNum = t => Number(String(t).trim().replace(",","."));
 
 const geoFmt = (v,d=4) => Number.isFinite(v) ? v.toFixed(d) : "—";
 
-function geoInterseccion(x1,y1,r1,x2,y2,r2){
-  const d = Math.hypot(x2-x1,y2-y1);
-  if(d===0) return [];                         // concéntricas: sin puntos definidos
-  if(d>r1+r2 || d<Math.abs(r1-r2)) return [];
-  const a = (r1*r1-r2*r2+d*d)/(2*d);
-  const h = Math.sqrt(Math.max(0,r1*r1-a*a));
-  const x0 = x1+a*(x2-x1)/d, y0 = y1+a*(y2-y1)/d;
-  const p1=[x0+h*(y2-y1)/d, y0-h*(x2-x1)/d], p2=[x0-h*(y2-y1)/d, y0+h*(x2-x1)/d];
-  return h===0 ? [p1] : [p1,p2];               // h = 0: tangentes
-}
+/* geoInterseccion() (intersección de circunferencias) vive en js/puros.js, con tests. */
 
 function geoCalcular(circ, ref, tol){
   const inter=[];
