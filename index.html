@@ -2653,7 +2653,18 @@ body.imprimiendo #printAll{display:block}
   no una autoridad. Lo que manda es el SIA.
 </footer>
 
+<!-- JavaScript de la planilla. puros.js (funciones puras, testeadas) va primero.
+     Lo que antes era js/app.js se separó por responsabilidad en js/0N-*.js.
+     NO son módulos ES: comparten un único ámbito global, así que el ORDEN de
+     carga importa y debe mantenerse como está (núcleo → UI → arranque). -->
 <script src="js/puros.js"></script>
-<script src="js/app.js"></script>
+<script src="js/01-nucleo.js"></script>
+<script src="js/02-catalogo.js"></script>
+<script src="js/03-malla.js"></script>
+<script src="js/04-tendencias.js"></script>
+<script src="js/05-generador.js"></script>
+<script src="js/06-planeador.js"></script>
+<script src="js/07-herramientas.js"></script>
+<script src="js/08-interfaz.js"></script>
 </body>
 </html>

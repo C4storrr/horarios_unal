@@ -91,9 +91,7 @@ jobs:
 
       - name: Comprobar sintaxis del JS del front
         run: |
-          node --check js/puros.js
-          node --check js/app.js
-          node --check sw.js
+          for f in js/*.js sw.js; do node --check "$f"; done
 
       - name: Correr los tests de JS
         run: node --test "tests/js/*.test.js"

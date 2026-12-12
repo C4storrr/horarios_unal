@@ -9,12 +9,13 @@
         tanto en el navegador como en Node (Vitest).
 
    Compatibilidad doble:
-     · En el navegador se carga con <script src="js/puros.js"> antes de app.js y
-       deja cada función colgada de window, igual que estaban antes como globales.
+     · En el navegador se carga con <script src="js/puros.js"> antes que los
+       archivos js/0N-*.js y deja cada función colgada de window, igual que
+       estaban antes como globales.
      · En Node/Vitest se cargan con require() y se leen desde module.exports.
 
    IMPORTANTE: este archivo debe quedar libre de dependencias del DOM. Si una
-   función necesita document/window, va en app.js, no aquí.
+   función necesita document/window, va en los archivos js/0N-*.js, no aquí.
    ========================================================================== */
 (function (raiz) {
   "use strict";
