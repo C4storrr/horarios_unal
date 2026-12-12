@@ -1,10 +1,4 @@
-/* ============================================================================
-   Tema claro/oscuro y efectos de UI del diseño portfolio
-   ---------------------------------------------------------------------------
-   Maneja el toggle de tema, el efecto de scroll en la navbar, y guarda la
-   preferencia del usuario en localStorage.
-   ========================================================================== */
-
+/* Tema claro/oscuro y estado visual de la cabecera. */
 (function () {
   "use strict";
 
@@ -13,94 +7,82 @@
   const TOGGLE = document.getElementById("theme-toggle");
   const META_COLOR = document.getElementById("theme-color");
   const STORAGE_KEY = "tema-preferido";
-
-  // Colores del theme-color según el tema
+  const TEMAS = new Set(["claro", "oscuro"]);
   const THEME_COLORS = {
-    oscuro: "#000000",
-    claro: "#f2f2f0"
+    oscuro: "#090909",
+    claro: "#f3f1ed"
   };
+  const MEDIA_TEMA = window.matchMedia("(prefers-color-scheme: dark)");
 
-  /* ───────── Tema ───────── */
   function getTemaGuardado() {
     try {
-      return localStorage.getItem(STORAGE_KEY);
-    } catch (e) {
+      const tema = localStorage.getItem(STORAGE_KEY);
+      return TEMAS.has(tema) ? tema : null;
+    } catch {
       return null;
     }
   }
 
   function guardarTema(tema) {
+    if (!TEMAS.has(tema)) return;
     try {
       localStorage.setItem(STORAGE_KEY, tema);
-    } catch (e) {
-      // localStorage no disponible
+    } catch {
+      // La app sigue funcionando si el almacenamiento no está disponible.
     }
+  }
+
+  function actualizarControlTema(tema) {
+    if (!TOGGLE) return;
+    const destino = tema === "oscuro" ? "claro" : "oscuro";
+    const etiqueta = `Cambiar a tema ${destino}`;
+    TOGGLE.setAttribute("aria-label", etiqueta);
+    TOGGLE.setAttribute("title", etiqueta);
   }
 
   function aplicarTema(tema) {
-    HTML.setAttribute("data-tema", tema);
-    if (META_COLOR) {
-      META_COLOR.setAttribute("content", THEME_COLORS[tema] || THEME_COLORS.oscuro);
-    }
+    const temaValido = TEMAS.has(tema) ? tema : (MEDIA_TEMA.matches ? "oscuro" : "claro");
+    HTML.setAttribute("data-tema", temaValido);
+    if (META_COLOR) META_COLOR.setAttribute("content", THEME_COLORS[temaValido]);
+    actualizarControlTema(temaValido);
   }
 
   function toggleTema() {
-    const actual = HTML.getAttribute("data-tema") || "oscuro";
+    const actual = TEMAS.has(HTML.getAttribute("data-tema"))
+      ? HTML.getAttribute("data-tema")
+      : "oscuro";
     const nuevo = actual === "oscuro" ? "claro" : "oscuro";
     aplicarTema(nuevo);
     guardarTema(nuevo);
   }
 
-  // Inicializar tema
-  const temaGuardado = getTemaGuardado();
-  if (temaGuardado) {
-    aplicarTema(temaGuardado);
-  } else {
-    // Detectar preferencia del sistema
-    const prefiereModoOscuro = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    aplicarTema(prefiereModoOscuro ? "oscuro" : "claro");
-  }
+  aplicarTema(getTemaGuardado() || (MEDIA_TEMA.matches ? "oscuro" : "claro"));
+  HTML.classList.add("js-ready");
 
-  // Listener del toggle
-  if (TOGGLE) {
-    TOGGLE.addEventListener("click", toggleTema);
-  }
+  if (TOGGLE) TOGGLE.addEventListener("click", toggleTema);
 
-  /* ───────── Navbar con scroll ───────── */
-  let ultimoScroll = 0;
   let ticking = false;
 
   function actualizarNavbar() {
-    const scrollY = window.scrollY;
-    
-    if (HEADER) {
-      if (scrollY > 50) {
-        HEADER.classList.add("scrolled");
-      } else {
-        HEADER.classList.remove("scrolled");
-      }
-    }
-    
-    ultimoScroll = scrollY;
+    if (HEADER) HEADER.classList.toggle("scrolled", window.scrollY > 40);
     ticking = false;
   }
 
   window.addEventListener("scroll", function () {
-    if (!ticking) {
-      requestAnimationFrame(actualizarNavbar);
-      ticking = true;
-    }
+    if (ticking) return;
+    window.requestAnimationFrame(actualizarNavbar);
+    ticking = true;
   }, { passive: true });
 
-  // Comprobar estado inicial
   actualizarNavbar();
 
-  /* ───────── Escuchar cambios de preferencia del sistema ───────── */
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
-    // Solo aplicar si el usuario no ha elegido manualmente
-    if (!getTemaGuardado()) {
-      aplicarTema(e.matches ? "oscuro" : "claro");
-    }
-  });
+  function alCambiarTemaSistema(evento) {
+    if (!getTemaGuardado()) aplicarTema(evento.matches ? "oscuro" : "claro");
+  }
 
+  if (typeof MEDIA_TEMA.addEventListener === "function") {
+    MEDIA_TEMA.addEventListener("change", alCambiarTemaSistema);
+  } else if (typeof MEDIA_TEMA.addListener === "function") {
+    MEDIA_TEMA.addListener(alCambiarTemaSistema);
+  }
 })();
