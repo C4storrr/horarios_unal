@@ -1,0 +1,17 @@
+{
+  "name": "horarios_unal",
+  "version": "1.0.0",
+  "description": "Planilla de horarios de la UNAL: catálogo, grilla semanal, generador, tendencias de cupos y malla de prerrequisitos.",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:node": "node --test tests/js/",
+    "lint": "eslint js"
+  },
+  "devDependencies": {
+    "eslint": "^9.13.0",
+    "vitest": "^2.1.0"
+  }
+}

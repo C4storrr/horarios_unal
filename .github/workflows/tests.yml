@@ -17,6 +17,8 @@ on:
       - "sia_libre.py"
       - "historial.py"
       - "tests/**"
+      - "js/**"
+      - "sw.js"
       - ".github/workflows/tests.yml"
   pull_request:
   workflow_dispatch:
@@ -74,3 +76,24 @@ jobs:
 
       - name: No dejar sucio el árbol
         run: git diff --stat
+
+  # Pruebas de la lógica pura del front (js/puros.js): parser CSV, choques de
+  # horario, color de los semestres... Usan el runner nativo de Node, así que
+  # no hay que instalar nada ni hace falta red.
+  jstest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Comprobar sintaxis del JS del front
+        run: |
+          node --check js/puros.js
+          node --check js/app.js
+          node --check sw.js
+
+      - name: Correr los tests de JS
+        run: node --test "tests/js/*.test.js"
