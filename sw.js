@@ -12,7 +12,7 @@
        red falla se entrega la última copia guardada.
 
    Sube el número de versión al cambiar la lógica del SW para forzar limpieza. */
-const VERSION = "v2";
+const VERSION = "v3";
 const SHELL_CACHE = `shell-${VERSION}`;
 const DATOS_CACHE = `datos-${VERSION}`;
 
@@ -20,6 +20,7 @@ const DATOS_CACHE = `datos-${VERSION}`;
 const SHELL = [
   "./",
   "./index.html",
+  "./css/portfolio-theme.css",
   "./js/puros.js",
   "./js/01-nucleo.js",
   "./js/02-catalogo.js",
@@ -28,7 +29,8 @@ const SHELL = [
   "./js/05-generador.js",
   "./js/06-planeador.js",
   "./js/07-herramientas.js",
-  "./js/08-interfaz.js"
+  "./js/08-interfaz.js",
+  "./js/09-tema.js"
 ];
 
 // ¿La petición es de datos (catálogo, cupos, historial)?

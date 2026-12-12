@@ -73,6 +73,10 @@ jobs:
           if [ -d js ]; then
             cp -r js _sitio/
           fi
+          # Directorio css/ con el tema portfolio
+          if [ -d css ]; then
+            cp -r css _sitio/
+          fi
           # Solo los últimos 5 días del historial: servirlo entero son
           # decenas de MB por visita, y Pages tiene un tope de tráfico.
           # Quien quiera la serie completa que clone el repo.
