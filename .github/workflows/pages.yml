@@ -65,9 +65,14 @@ jobs:
         run: |
           mkdir -p _sitio
           for f in index.html horario.html estadisticas.html series.json \
-                   horarios.csv grupos.csv catalogo.json; do
+                   horarios.csv grupos.csv catalogo.json \
+                   manifest.webmanifest sw.js; do
             [ -e "$f" ] && cp "$f" _sitio/ || true
           done
+          # Directorio js/ con los módulos separados
+          if [ -d js ]; then
+            cp -r js _sitio/
+          fi
           # Solo los últimos 5 días del historial: servirlo entero son
           # decenas de MB por visita, y Pages tiene un tope de tráfico.
           # Quien quiera la serie completa que clone el repo.
