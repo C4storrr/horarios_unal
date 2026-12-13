@@ -2131,12 +2131,12 @@ body.imprimiendo #printAll{display:block}
     <div class="nav-izq">
     <h1 class="marca"><small>Ingeniería Civil · </small>planilla de horario<a class="guino" href="https://www.youtube.com/watch?v=1rxYw7Y45Eo&amp;t=175s" target="_blank" rel="noopener noreferrer" aria-label="Minuto 2:55">♪</a></h1>
     <nav class="tabs" aria-label="Secciones de la página">
-      <button id="tab-horario" type="button" data-vista="horario" aria-current="true">Horario <span class="bdg" id="bdgHorario"></span></button>
-      <button id="tab-generador" type="button" data-vista="generador">Generador <span class="bdg" id="bdgGenerador"></span></button>
-      <button id="tab-avance" type="button" data-vista="avance">Avance</button>
-      <button id="tab-plan" type="button" data-vista="plan">Plan</button>
-      <button id="tab-cupos" type="button" data-vista="cupos">Tendencias <span class="bdg" id="bdgCupos"></span></button>
-      <button id="tab-herramientas" type="button" data-vista="herramientas">Herramientas</button>
+      <button id="tab-horario" type="button" data-vista="horario" aria-controls="panelMaterias panelHorario" aria-current="true">Horario <span class="bdg" id="bdgHorario"></span></button>
+      <button id="tab-generador" type="button" data-vista="generador" aria-controls="panelGenerador">Generador <span class="bdg" id="bdgGenerador"></span></button>
+      <button id="tab-avance" type="button" data-vista="avance" aria-controls="panelAvance">Avance <span class="bdg" id="bdgAvance"></span></button>
+      <button id="tab-plan" type="button" data-vista="plan" aria-controls="panelPlaneador">Planeador <span class="bdg" id="bdgPlan"></span></button>
+      <button id="tab-cupos" type="button" data-vista="cupos" aria-controls="panelTendencias">Tendencias <span class="bdg" id="bdgCupos"></span></button>
+      <button id="tab-herramientas" type="button" data-vista="herramientas" aria-controls="panelHerramientas">Herramientas</button>
     </nav>
     </div>
     <div class="head-acciones">
@@ -2160,7 +2160,7 @@ body.imprimiendo #printAll{display:block}
     <nav class="menu-links" aria-label="Menú">
       <a href="#horario" data-accion="horario">Horario</a>
       <a href="#avance" data-accion="avance">Mi avance</a>
-      <a href="#plan" data-accion="plan">Planear lo que falta</a>
+      <a href="#plan" data-accion="plan">Planeador</a>
       <a href="#generador" data-accion="generador">Generador</a>
       <a href="#cupos" data-accion="cupos">Tendencias</a>
       <a href="#herramientas" data-accion="herramientas">Herramientas</a>
@@ -2178,6 +2178,12 @@ body.imprimiendo #printAll{display:block}
      lo que llevas (lo rellena js/10-animaciones.js leyendo la propia planilla).
      Cada cifra lleva a su sección. -->
 <section class="portada" id="hero" aria-labelledby="portada-titulo">
+  <!-- Oxalis triangularis: SVG propio y hojas sueltas sembradas por
+       js/10-animaciones.js. Es decoración, no contenido. -->
+  <div class="hero-planta" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 448" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false"><g transform="translate(300 250)"><g class="ox-hoja atras" style="--i:0"><g transform="rotate(24) scale(0.95 0.76)"><path transform="rotate(1.0)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(121.9)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(242.4)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/></g></g></g><g transform="translate(200 300)"><g class="ox-hoja" style="--i:1"><g transform="rotate(-8) scale(1.25 1.19)"><path transform="rotate(3.5)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(121.9)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(243.4)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/></g></g></g><g transform="translate(318 370)"><g class="ox-hoja" style="--i:2"><g transform="rotate(18) scale(0.85 0.68)"><path transform="rotate(-3.8)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(119.7)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(243.5)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/></g></g></g></svg>
+  </div>
+  <div class="petalos petalos-hero" aria-hidden="true"></div>
   <div class="portada-texto">
     <span class="etq-seccion">[ Ingeniería Civil · UNAL Bogotá ]</span>
     <h2 class="portada-titulo" id="portada-titulo">Diseña tu semestre sin choques</h2>
@@ -2290,7 +2296,7 @@ body.imprimiendo #printAll{display:block}
   </section>
 
   <!-- Generador de horarios posibles -->
-  <section class="panel" id="panelGenerador" aria-label="Generador de horarios">
+  <section class="panel" id="panelGenerador" aria-label="Generador de horarios" hidden>
     <div class="titulo"><h2>Armar horario automáticamente</h2><span class="dato" id="genResumen"></span></div>
     <div class="gen-cols">
       <div class="gen-lado">
@@ -2369,7 +2375,7 @@ body.imprimiendo #printAll{display:block}
   </section>
 
   <!-- Avance en el plan de estudios -->
-  <section class="panel" id="panelAvance" aria-label="Mi avance en el plan de estudios">
+  <section class="panel" id="panelAvance" aria-label="Mi avance en el plan de estudios" hidden>
     <div class="titulo"><h2>Mi avance en el plan</h2><span class="dato" id="resumenAvance"></span></div>
     <div class="avance-barras" id="barrasAvance"></div>
     <div class="avance-acciones">
@@ -2406,7 +2412,7 @@ body.imprimiendo #printAll{display:block}
         <div class="malla-red" id="mallaRed">
           <svg class="malla-conexiones" id="mallaConexiones" aria-hidden="true">
             <defs>
-              <marker id="flechaPrereq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a78bfa"/></marker>
+              <marker id="flechaPrereq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#22c55e"/></marker>
               <marker id="flechaDesbloquea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0593f9"/></marker>
             </defs>
             <g id="mallaLineas"></g>
@@ -2433,7 +2439,7 @@ body.imprimiendo #printAll{display:block}
   </section>
 
   <!-- Planeador de semestres futuros -->
-  <section class="panel" id="panelPlaneador" aria-label="Planear los semestres que faltan">
+  <section class="panel" id="panelPlaneador" aria-label="Planear los semestres que faltan" hidden>
     <div class="titulo"><h2>Planear lo que falta</h2><span class="dato" id="planResumen"></span></div>
     <details class="ayuda-plegable" style="padding:12px 16px 0"><summary>Cómo organizar los próximos semestres</summary><p class="gen-ayuda">
       Arrastra las materias entre columnas o usa sus flechas para moverlas. Cada semestre muestra sus créditos y valida los prerrequisitos contra lo aprobado y los semestres anteriores. Las alertas no bloquean el plan porque podrías tener homologaciones no registradas.
@@ -2467,7 +2473,7 @@ body.imprimiendo #printAll{display:block}
   </section>
 
   <!-- Tendencias de cupos -->
-  <section class="panel" id="panelTendencias" aria-label="Tendencia de cupos por grupo">
+  <section class="panel" id="panelTendencias" aria-label="Tendencia de cupos por grupo" hidden>
     <div class="titulo"><h2>Tendencia de cupos</h2><span class="dato" id="infoSnapshots"></span></div>
     <div class="controles-tend">
       <div class="modo" role="tablist">
@@ -2519,7 +2525,7 @@ body.imprimiendo #printAll{display:block}
   </section>
 
   <!-- Herramientas -->
-  <section class="panel" id="panelHerramientas" aria-label="Herramientas">
+  <section class="panel" id="panelHerramientas" aria-label="Herramientas" hidden>
     <div class="titulo"><h2>Herramientas</h2><span class="dato">Utilidades para materias que las piden</span></div>
     <div class="herr-nav" role="tablist" aria-label="Herramientas disponibles">
       <button type="button" role="tab" data-herr="herrDelta" aria-selected="true">Delta perdido</button>
