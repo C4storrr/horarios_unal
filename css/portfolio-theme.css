@@ -52,8 +52,8 @@ html[data-tema="oscuro"] {
   --sec-10: rgba(138, 138, 138, .1);
   --sec-20: rgba(138, 138, 138, .2);
   --sec-30: rgba(138, 138, 138, .3);
-  --accent: #7c3aed;
-  --accent-ink: #ffffff;
+  --accent: #22c55e;
+  --accent-ink: #04150b;
   --peligro: #ff4d61;
   --lineas: #ffffff;
   --vidrio: rgba(255, 255, 255, .08);
@@ -80,11 +80,11 @@ html[data-tema="oscuro"] {
   --borde: var(--border);
   --borde-fuerte: #4a4a4a;
   --acento: var(--accent);
-  --acento-fuerte: #a78bfa;
-  --acento-suave: rgba(124, 58, 237, .16);
+  --acento-fuerte: #4ade80;
+  --acento-suave: rgba(34, 197, 94, .16);
   --azul: var(--accent);
-  --azul-oscuro: #6d28d9;
-  --azul-claro: rgba(124, 58, 237, .16);
+  --azul-oscuro: #15803d;
+  --azul-claro: rgba(34, 197, 94, .16);
   --verde: #4ade80;
   --verde-claro: rgba(74, 222, 128, .12);
   --ambar: #fbbf24;
@@ -112,6 +112,8 @@ html[data-tema="claro"] {
   --sec-10: rgba(0, 0, 0, .035);
   --sec-20: rgba(0, 0, 0, .07);
   --sec-30: rgba(0, 0, 0, .1);
+  --accent: #15803d;
+  --accent-ink: #ffffff;
   --peligro: #c8102e;
   --lineas: #000000;
   --vidrio: rgba(255, 255, 255, .55);
@@ -127,10 +129,10 @@ html[data-tema="claro"] {
   --tinta: #0a0a0a;
   --linea-fuerte: #a9a9a4;
   --borde-fuerte: #a9a9a4;
-  --acento-fuerte: #6d28d9;
-  --acento-suave: rgba(124, 58, 237, .1);
-  --azul-oscuro: #5b21b6;
-  --azul-claro: rgba(124, 58, 237, .1);
+  --acento-fuerte: #166534;
+  --acento-suave: rgba(22, 128, 61, .11);
+  --azul-oscuro: #166534;
+  --azul-claro: rgba(22, 128, 61, .11);
   --verde: #168449;
   --verde-claro: rgba(22, 132, 73, .1);
   --ambar: #a65f00;
@@ -2010,7 +2012,7 @@ button:disabled,
 .hm-dias button[aria-pressed="true"] {
   border-color: var(--acento);
   background: var(--acento);
-  color: #fff;
+  color: var(--accent-ink);
 }
 
 .hm-top i {
@@ -2083,11 +2085,11 @@ svg {
 html[data-tema="oscuro"] {
   /* Componentes del plan de estudios (borde izquierdo de cada materia) */
   --comp-B: #0593f9;   /* fundamentación: el azul de Wordtex */
-  --comp-C: #8b5cf6;   /* disciplinar: el morado del acento */
+  --comp-C: #8b5cf6;   /* disciplinar: violeta categórico */
   --comp-L: #d946ef;   /* libre elección */
   --comp-P: #8a8794;   /* nivelación */
   --ok: #4ade80;
-  --enlace-prereq: #a78bfa;
+  --enlace-prereq: var(--accent);
   --enlace-desbloquea: #38a9fb;
   /* Los diagramas de Herramientas se dibujan con tinta oscura: en el tema
      oscuro van sobre un panel claro, como los TikZ de color en Wordtex. */
@@ -2100,7 +2102,7 @@ html[data-tema="claro"] {
   --comp-L: #c026d3;
   --comp-P: #77757d;
   --ok: #168449;
-  --enlace-prereq: #7c3aed;
+  --enlace-prereq: var(--accent);
   --enlace-desbloquea: #0284c7;
   --papel-diagrama: #ffffff;
 }
@@ -2413,6 +2415,8 @@ html[data-tema="claro"] {
 
 .malla-conexiones path.prerrequisito { stroke: var(--enlace-prereq); }
 .malla-conexiones path.desbloquea { stroke: var(--enlace-desbloquea); }
+#flechaPrereq path { fill: var(--enlace-prereq); }
+#flechaDesbloquea path { fill: var(--enlace-desbloquea); }
 .malla2d-leyenda i.ley-prereq { border-top-color: var(--enlace-prereq); }
 .malla2d-leyenda i.ley-desbloquea { border-top-color: var(--enlace-desbloquea); }
 .malla2d-leyenda i.ley-alternativa { border-top: 2px dashed var(--muted); }
@@ -3111,6 +3115,11 @@ html.js-ready textarea {
   .js-anim .pie-tarjeta .seleccion-asa {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .petalo,
+  .hero-planta {
+    animation: none !important;
   }
 }
 
@@ -4251,7 +4260,7 @@ body:has(.menu-overlay.abierto) #barraMovil {
 }
 
 /* =====================================================================
-   Una sola página con secciones abiertas (sin recuadros) y portada compacta
+   Portada compacta con resumen y vistas funcionales separadas
    ===================================================================== */
 
 /* ---------- Portada compacta con resumen ---------- */
@@ -4264,7 +4273,76 @@ body:has(.menu-overlay.abierto) #barraMovil {
   max-width: var(--ancho);
   margin: 0 auto clamp(3.5rem, 7vw, 5rem);
   padding: calc(var(--header-h) + clamp(2.5rem, 6vw, 4.5rem)) var(--pad-x) 0;
+  isolation: isolate;
 }
+
+/* Oxalis triangularis: la misma construcción SVG de Wordtex, ahora ligada al
+   verde de la planilla. Es decorativa y queda detrás del contenido. */
+html { --ox-1: var(--accent); }
+
+.portada-texto,
+.portada-cifras {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-planta {
+  position: absolute;
+  z-index: 0;
+  top: calc(var(--header-h) + clamp(.75rem, 3vw, 2.25rem));
+  right: clamp(40%, 43vw, 47%);
+  width: min(22vw, 18rem);
+  aspect-ratio: 400 / 448;
+  pointer-events: none;
+  opacity: .52;
+  transform-origin: 70% 100%;
+  will-change: transform;
+  animation: planta-vaiven 11s ease-in-out infinite alternate;
+}
+
+html[data-tema="claro"] .hero-planta { opacity: .36; }
+.hero-planta svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes planta-vaiven { from { transform: rotate(-.6deg); } to { transform: rotate(.8deg); } }
+.portada.pausado .hero-planta { animation-play-state: paused; }
+
+.ox-hoja path { fill: var(--ox-1); }
+.ox-hoja.atras path { fill-opacity: .42; }
+.ox-hoja { transform-box: fill-box; transform-origin: 50% 50%; }
+.js-anim .ox-hoja {
+  opacity: 0;
+  transform: scale(.2) rotate(-25deg);
+  transition: transform 1s var(--ease), opacity .6s ease-out;
+  transition-delay: calc(.45s + var(--i, 0) * .1s);
+}
+.js-anim .portada.listo .ox-hoja { opacity: 1; transform: none; }
+
+.petalos { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.petalos-hero { z-index: 0; }
+.petalo {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--t);
+  height: var(--t);
+  -webkit-mask: var(--forma) center / contain no-repeat;
+  mask: var(--forma) center / contain no-repeat;
+  opacity: var(--o);
+  transform: rotate(var(--r));
+  animation: petalo-flotar var(--d) ease-in-out var(--retraso) infinite alternate;
+}
+@keyframes petalo-flotar {
+  from { transform: translate3d(0, 0, 0) rotate(var(--r)); }
+  to { transform: translate3d(var(--dx), var(--dy), 0) rotate(calc(var(--r) + var(--dr))); }
+}
+.petalo.p-foliolo {
+  --forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -66 80 70'%3E%3Cpath d='M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z'/%3E%3C/svg%3E");
+  background: var(--ox-1);
+}
+.petalo.p-hoja {
+  --forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-66 -66 132 132'%3E%3Cpath transform='rotate(0)' d='M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z'/%3E%3Cpath transform='rotate(120)' d='M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z'/%3E%3Cpath transform='rotate(240)' d='M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z'/%3E%3C/svg%3E");
+  background: var(--ox-1);
+}
+.portada.pausado .petalo { animation-play-state: paused; }
 
 .portada .etq-seccion { margin-bottom: 1rem; }
 
@@ -4505,6 +4583,13 @@ body:has(.menu-overlay.abierto) #barraMovil {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
   }
+
+  .hero-planta {
+    top: calc(var(--header-h) + 1rem);
+    right: 1rem;
+    width: min(34vw, 16rem);
+    opacity: .38;
+  }
 }
 
 @media (max-width: 600px) {
@@ -4515,6 +4600,12 @@ body:has(.menu-overlay.abierto) #barraMovil {
 
   .portada-cifras { gap: .5rem; }
 
+  .hero-planta {
+    right: -1.5rem;
+    width: min(48vw, 12rem);
+    opacity: .25;
+  }
+
   .cifra {
     min-height: 7rem;
     padding: .85rem 1rem .95rem;
@@ -4524,7 +4615,16 @@ body:has(.menu-overlay.abierto) #barraMovil {
   .cifra-pie { white-space: normal; }
 }
 
-/* En la página única, todo lo que no es el par catálogo + horario ocupa el ancho completo */
+/* Cada pestaña es una vista real. Horario conserva el par catálogo + grilla;
+   las demás vistas usan todo el ancho y solo dejan visible su panel. */
+.marco[data-vista]:not([data-vista="horario"]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.marco[data-vista]:not([data-vista="horario"]) > section.panel:not([hidden]) {
+  grid-column: 1 / -1;
+}
+
 #panelGenerador,
 #panelAvance,
 #panelPlaneador,

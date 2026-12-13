@@ -7,6 +7,7 @@
      · Menú a pantalla completa con enlaces escalonados.
      · Portada compacta con el resumen de lo que llevas (créditos, avance,
        plan y lecturas del SIA), siempre al día.
+     · Oxalis triangularis SVG con hojas flotantes deterministas.
      · Revelado al hacer scroll ([data-reveal], línea de tiempo, pie).
      · Entrada escalonada de los horarios generados y de las recomendadas.
      · Halo que sigue al cursor sobre las tarjetas.
@@ -58,8 +59,8 @@
   $$("[data-cerrar-menu]").forEach((n) => n.addEventListener("click", () => abrirMenu(false)));
 
   /* ---------- Acciones de navegación (data-accion) ---------- */
-  // Las secciones se recorren con irA() de 08-interfaz.js, que baja hasta la
-  // sección y la marca en la barra superior.
+  // Las vistas se abren con irA() de 08-interfaz.js, que oculta los demás
+  // paneles y marca el destino en la barra superior.
   function desplazarA(sel) {
     const destino = sel ? $(sel) : null;
     const comportamiento = sinMovimiento.matches ? "auto" : "smooth";
@@ -156,6 +157,46 @@
   }
   actualizarResumen();
 
+  /* ---------- Oxalis triangularis de la portada ---------- */
+  // Posiciones pseudoaleatorias pero fijas: la composición no cambia entre
+  // visitas y no necesita imágenes ni peticiones adicionales.
+  function sembrarOxalis(capa, n, semilla) {
+    if (!capa || capa.childElementCount) return;
+    let s = semilla;
+    const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    const tipos = ["foliolo", "foliolo", "hoja"];
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < n; i++) {
+      const tipo = tipos[Math.floor(rnd() * tipos.length)];
+      const base = tipo === "hoja" ? 46 : 26;
+      const el = document.createElement("span");
+      el.className = "petalo p-" + tipo;
+      const valores = {
+        "--x": (rnd() * 100).toFixed(1) + "%",
+        "--y": (rnd() * 100).toFixed(1) + "%",
+        "--t": Math.round(base * (.6 + rnd() * .9)) + "px",
+        "--r": Math.round(rnd() * 360) + "deg",
+        "--o": (.18 + rnd() * .3).toFixed(2),
+        "--dx": Math.round(rnd() * 60 - 30) + "px",
+        "--dy": Math.round(rnd() * 50 + 10) + "px",
+        "--dr": Math.round(rnd() * 120 - 60) + "deg",
+        "--d": Math.round(14 + rnd() * 16) + "s",
+        "--retraso": -Math.round(rnd() * 30) + "s"
+      };
+      for (const clave in valores) el.style.setProperty(clave, valores[clave]);
+      frag.appendChild(el);
+    }
+    capa.appendChild(frag);
+  }
+
+  const hero = $("#hero");
+  const pocasHojas = window.matchMedia("(max-width: 700px)").matches;
+  sembrarOxalis($(".petalos-hero"), pocasHojas ? 2 : 4, 7919);
+  if (hero) {
+    requestAnimationFrame(() => hero.classList.add("listo"));
+    if (IO) new IO(([entrada]) => hero.classList.toggle("pausado", !entrada.isIntersecting)).observe(hero);
+  }
+
 
   /* ---------- Entrada escalonada de tarjetas nuevas ---------- */
   // Solo se anima lo que aparece por primera vez: al reordenar o repintar,
@@ -192,6 +233,7 @@
   // pasar de oscuro a claro (o al revés) se vuelven a pintar con el tema nuevo.
   document.addEventListener("temacambiado", () => {
     if (typeof window.temaGraficas === "function") window.temaGraficas();
+    if (typeof window.refrescarSparklines === "function") window.refrescarSparklines();
     const tend = $("#panelTendencias");
     if (tend && !tend.hidden && typeof window.pintarGrafico === "function") window.pintarGrafico();
   });

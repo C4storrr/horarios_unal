@@ -15,23 +15,28 @@
    corre al instante y usa funciones y estado definidos en los archivos anteriores.
    ========================================================================== */
 
-/* ================= Navegación por secciones =================
-   Todo vive en una sola página: Horario (con el catálogo al lado), Generador,
-   Mi avance, Planear, Tendencias y Herramientas, una sección tras otra. Los
-   enlaces de la barra superior bajan hasta cada sección y se resaltan solos
-   según la que esté en pantalla. irA() conserva su nombre porque el resto de
-   la planilla lo llama (p. ej. «Usar este horario» o «Ver horarios posibles»).
-   Los nombres viejos del hash (#horario, #generador, #cupos, #herramientas)
-   siguen funcionando, así los enlaces compartidos no se rompen. */
+/* ================= Navegación por vistas =================
+   Cada destino de la barra es una vista real. Horario muestra el catálogo y
+   la grilla en dos columnas; Generador, Avance, Planeador, Tendencias y
+   Herramientas muestran solo su panel, a todo el ancho. Se conservan los
+   hashes históricos (#plan y #cupos) para no romper enlaces compartidos. */
 const VISTAS = {
-  horario:      {panel:"#panelHorario"},
-  generador:    {panel:"#panelGenerador"},
-  avance:       {panel:"#panelAvance"},
-  plan:         {panel:"#panelPlaneador"},
-  cupos:        {panel:"#panelTendencias"},
-  herramientas: {panel:"#panelHerramientas"}
+  horario:      {panels:["#panelMaterias", "#panelHorario"], principal:"#panelHorario"},
+  generador:    {panels:["#panelGenerador"], principal:"#panelGenerador"},
+  avance:       {panels:["#panelAvance"], principal:"#panelAvance"},
+  plan:         {panels:["#panelPlaneador"], principal:"#panelPlaneador"},
+  cupos:        {panels:["#panelTendencias"], principal:"#panelTendencias"},
+  herramientas: {panels:["#panelHerramientas"], principal:"#panelHerramientas"}
 };
+const ALIAS_VISTA = {planeador:"plan", tendencias:"cupos", presentaciones:"herramientas"};
+const PANELES_VISTA = [...new Set(Object.values(VISTAS).flatMap(v=>v.panels))];
 let vistaActual = "horario";
+
+function normalizarVista(v){
+  const nombre = String(v||"").replace(/^#/, "").split("/")[0];
+  const canonica = ALIAS_VISTA[nombre] || nombre;
+  return VISTAS[canonica] ? canonica : "horario";
+}
 
 function marcarVista(v){
   vistaActual = v;
@@ -41,12 +46,39 @@ function marcarVista(v){
   });
 }
 
+function mostrarVista(v){
+  const activos = new Set(VISTAS[v].panels);
+  for(const selector of PANELES_VISTA){
+    const panel = $(selector);
+    if(panel) panel.hidden = !activos.has(selector);
+  }
+  const marco = $(".marco");
+  if(marco){
+    marco.dataset.vista = v;
+    marco.classList.toggle("ancho", v!=="horario");
+  }
+}
+
+/* Canvas, SVG y Chart.js necesitan medir un panel visible. Se refrescan un
+   frame después de quitar hidden; el resto de vistas no depende de medidas. */
+function refrescarVistaVisible(v){
+  requestAnimationFrame(()=>{
+    if(v==="avance" && typeof actualizarMalla2D==="function") actualizarMalla2D();
+    if(v==="cupos" && typeof pintarGrafico==="function"){
+      try{ pintarGrafico(); }catch(e){}
+    }
+    if(v==="herramientas") prepararHerramientaVisible();
+  });
+}
+
 function irA(v, {foco=false, guardar=true, desplazar=true}={}){
-  v = String(v||"").split("/")[0];
-  if(!VISTAS[v]) v = "horario";
+  v = normalizarVista(v);
   const cambioDeVista = v !== vistaActual;
+  mostrarVista(v);
   marcarVista(v);
-  const panel = $(VISTAS[v].panel);
+  refrescarVistaVisible(v);
+
+  const panel = $(VISTAS[v].principal);
   if(desplazar && panel){
     const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     panel.scrollIntoView({behavior: suave ? "smooth" : "auto", block:"start"});
@@ -55,10 +87,9 @@ function irA(v, {foco=false, guardar=true, desplazar=true}={}){
     const h = panel.querySelector(".titulo h2");
     if(h){ h.tabIndex = -1; h.focus({preventScroll:true}); }
   }
-  if(guardar && location.hash.slice(1).split("/")[0] !== v) history.replaceState(null,"","#"+v);
+  if(guardar && normalizarVista(location.hash) !== v) history.replaceState(null,"","#"+v);
   actualizarInsignias();
   if(cambioDeVista && typeof gtag === "function"){
-    // pageview virtual: cada sección se cuenta como una "página" propia
     gtag('event', 'page_view', {
       page_title: `Planilla de horario · ${v}`,
       page_location: location.origin + location.pathname + "#" + v,
@@ -68,8 +99,8 @@ function irA(v, {foco=false, guardar=true, desplazar=true}={}){
   }
 }
 
-/* Herramientas pesadas (plano del campus, mapa de calor…): se preparan la
-   primera vez que su sección aparece en pantalla, no al cargar la página. */
+/* Herramientas pesadas (plano del campus, mapa de calor…): se preparan solo
+   después de mostrar su vista, nunca dentro de display:none. */
 function prepararHerramientaVisible(){
   if(!$("#herrDelta").hidden) dlCargar();
   if(!$("#herrCal").hidden) privAbrir("herrCal","hmIniciar");
@@ -84,52 +115,21 @@ function actualizarInsignias(){
   $("#bdgHorario").textContent   = cred ? cred+" cr" : "";
   const cand = [...CANDIDATAS].filter(c=>MATERIAS.has(c)).length;
   $("#bdgGenerador").textContent = cand ? String(cand) : "";
+  $("#bdgAvance").textContent    = APROBADAS.size ? String(APROBADAS.size) : "";
+  $("#bdgPlan").textContent      = PLAN.length ? String(PLAN.length) : "";
   $("#bdgCupos").textContent     = "";
 }
 
 (function secciones(){
-  const botones = [...document.querySelectorAll(".tabs button")];
-  botones.forEach(b=>b.addEventListener("click", ()=>irA(b.dataset.vista)));
-  window.addEventListener("hashchange", ()=>irA(location.hash.slice(1), {guardar:false}));
+  document.querySelectorAll(".tabs button").forEach(b=>
+    b.addEventListener("click", ()=>irA(b.dataset.vista))
+  );
+  window.addEventListener("hashchange", ()=>irA(location.hash, {guardar:false}));
 
-  // Resalta en la barra la sección que ocupa el centro de la pantalla
-  const IO = window.IntersectionObserver;
-  if(IO){
-    const porPanel = new Map(Object.entries(VISTAS).map(([k,c])=>[$(c.panel),k]));
-    const espia = new IO(ents=>{
-      for(const en of ents) if(en.isIntersecting) marcarVista(porPanel.get(en.target));
-    }, {rootMargin:"-45% 0px -50% 0px"});
-    porPanel.forEach((_,el)=>{ if(el) espia.observe(el); });
-
-    // Herramientas se prepara la primera vez que se asoma
-    const herr = $("#panelHerramientas");
-    const verHerr = new IO(ents=>{
-      if(ents.some(en=>en.isIntersecting)){ verHerr.disconnect(); prepararHerramientaVisible(); }
-    }, {rootMargin:"200px 0px"});
-    verHerr.observe(herr);
-  } else {
-    prepararHerramientaVisible();
-  }
-
-  // Con un #seccion en el enlace, la página abre ahí; sin él, arriba.
-  const inicial = location.hash.slice(1).split("/")[0];
-  if(VISTAS[inicial]){
-    setTimeout(()=>irA(inicial, {guardar:false}), 60);
-    // Al llegar los datos las secciones de arriba crecen y la de destino se
-    // corre: se vuelve a bajar una vez, salvo que la persona ya se haya movido.
-    let movio = false;
-    const marcarMovio = ()=>{ movio = true; };
-    ["wheel","touchmove","keydown"].forEach(t=>window.addEventListener(t, marcarMovio, {once:true, passive:true}));
-    const info = $("#infoSnapshots");
-    if(info && window.MutationObserver){
-      const obs = new window.MutationObserver(()=>{
-        obs.disconnect();
-        setTimeout(()=>{ if(!movio) irA(inicial, {guardar:false}); }, 150);
-      });
-      obs.observe(info, {childList:true, characterData:true, subtree:true});
-    }
-  }
-  else marcarVista("horario");
+  const hash = location.hash.slice(1);
+  const nombre = hash.split("/")[0];
+  const esDestino = !!(VISTAS[nombre] || ALIAS_VISTA[nombre]);
+  irA(hash, {guardar:false, desplazar:esDestino});
 })();
 
 

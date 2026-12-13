@@ -122,7 +122,8 @@ function sparkline(canvas, datos){
   if(!datos||datos.length<2) return;
   const xs=datos.map(p=>+p.t), ys=datos.map(p=>p.cupos);
   const x0=Math.min(...xs), x1=Math.max(...xs), y1=Math.max(...ys,1);
-  ctx.lineWidth=2.5; ctx.strokeStyle="#8b5cf6"; ctx.beginPath();
+  const accent=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||"#22c55e";
+  ctx.lineWidth=2.5; ctx.strokeStyle=accent; ctx.beginPath();
   datos.forEach((p,i)=>{
     const x=4+(W-8)*((+p.t-x0)/((x1-x0)||1));
     const y=H-4-(H-8)*(p.cupos/y1);
