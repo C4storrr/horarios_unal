@@ -51,6 +51,12 @@ jobs:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
           tags: tag:ci
+          # Fijamos una versión moderna: en Tailscale viejo (1.42.0, que es la
+          # que resolvía la acción) las authkeys OAuth son "experimental" y
+          # `tailscale up` sale con código 1 ("oauth authkeys are in
+          # experimental status"), abortando el workflow. Desde ~1.60 OAuth es
+          # estable (GA). Sube este número cuando quieras actualizar.
+          version: "1.104.5"
 
       - name: Enrutar la salida por el dongle (exit node)
         env:
