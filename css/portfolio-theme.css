@@ -4615,8 +4615,8 @@ html[data-tema="claro"] .hero-planta { opacity: .36; }
   .cifra-pie { white-space: normal; }
 }
 
-/* Cada pestaña es una vista real. Horario conserva el par catálogo + grilla;
-   las demás vistas usan todo el ancho y solo dejan visible su panel. */
+/* Cada pestaña es una vista real. Horario agrupa catálogo, grilla, avance y
+   planeador; Generador, Tendencias y Herramientas usan todo el ancho. */
 .marco[data-vista]:not([data-vista="horario"]) {
   grid-template-columns: minmax(0, 1fr);
 }
