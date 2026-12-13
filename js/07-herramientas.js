@@ -315,7 +315,7 @@ function dlDibujar(){
   if(s>=1){ ctx.font='600 10px "IBM Plex Mono",monospace'; ctx.textAlign="center"; ctx.textBaseline="middle";
     for(const l of DL.lab){ if(l.x<vx0||l.x>vx1||l.y<vy0||l.y>vy1) continue;
       ctx.fillStyle="#147A46"; ctx.fillText(l.t,X(l.x),Y(l.y));
-      if(s>=4 && l.n){ ctx.font='500 10px "Archivo",sans-serif'; ctx.fillStyle="#5C6B60"; ctx.fillText(l.n,X(l.x),Y(l.y)+12); ctx.font='600 10px "IBM Plex Mono",monospace'; } } }
+      if(s>=4 && l.n){ ctx.font='500 10px "Inter",sans-serif'; ctx.fillStyle="#5C6B60"; ctx.fillText(l.n,X(l.x),Y(l.y)+12); ctx.font='600 10px "IBM Plex Mono",monospace'; } } }
   if(DL.resalte){ ctx.strokeStyle="#147A46"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(X(DL.resalte.x),Y(DL.resalte.y),16,0,6.2832); ctx.stroke(); }
   const o=DL.res;
   if(o && o.circ){
@@ -329,7 +329,7 @@ function dlDibujar(){
     ctx.textAlign="left"; ctx.textBaseline="alphabetic";
     if(o.estado==="ambiguo" && o.circ.length===2) (o.cand||[]).forEach((c,i)=>{
       ctx.strokeStyle="#2B5DA8"; ctx.lineWidth=2; rombo(X(c.x),Y(c.y),8); ctx.stroke();
-      ctx.fillStyle="#2B5DA8"; ctx.font='700 12px "Archivo",sans-serif'; ctx.fillText("AB"[i],X(c.x)+11,Y(c.y)-9); });
+      ctx.fillStyle="#2B5DA8"; ctx.font='700 12px "Inter",sans-serif'; ctx.fillText("AB"[i],X(c.x)+11,Y(c.y)-9); });
     if(o.R){
       ctx.fillStyle="#B3372E"; ctx.globalAlpha=.75;
       for(const q of o.R.inter){ ctx.beginPath(); ctx.arc(X(q.x),Y(q.y),3,0,6.2832); ctx.fill(); }
@@ -337,7 +337,7 @@ function dlDibujar(){
       if(o.estado==="ok"){ const m=o.R.prom, cx=X(m.x), cy=Y(m.y);
         if(o.R.inter.length>1){ ctx.strokeStyle="#2B5DA8"; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(cx,cy,Math.max(Math.hypot(m.sx,m.sy)*s,6),0,6.2832); ctx.stroke(); }
         ctx.fillStyle="#7fd6e6"; ctx.strokeStyle="#2B5DA8"; ctx.lineWidth=2; rombo(cx,cy,9); ctx.fill(); ctx.stroke();
-        ctx.fillStyle="#2B5DA8"; ctx.font='700 12px "Archivo",sans-serif'; ctx.fillText("Δ",cx+12,cy-10); }
+        ctx.fillStyle="#2B5DA8"; ctx.font='700 12px "Inter",sans-serif'; ctx.fillText("Δ",cx+12,cy-10); }
     }
   }
   ctx.textAlign="center"; ctx.textBaseline="middle";
@@ -490,8 +490,8 @@ function esSvg(r){
       g+=`<path d="M${x+16},${y} A16,16 0 1 ${m>0?0:1} ${x},${y-16}" fill="none" stroke="#B3372E" stroke-width="2"/><text x="${x+20}" y="${y-18}" font-size="11" fill="#B3372E" font-family="IBM Plex Mono,monospace">M=${esF(m)}</text>`; }
   }
   if(r.R) for(const a of r.R){ if(a.x!=null&&Math.abs(a.x)>1e-9) g+=flecha(a.n,a.x,0,"#147A46",`Rx=${esF(a.x)}`); if(a.y!=null&&Math.abs(a.y)>1e-9) g+=flecha(a.n,0,a.y,"#147A46",`Ry=${esF(a.y)}`); }
-  for(const [n,q] of pt) g+=`<circle data-p="${n}" cx="${X(q[0])}" cy="${Y(q[1])}" r="6.5" fill="#fff" stroke="#2a3b30" stroke-width="2" style="cursor:grab"/><text x="${X(q[0])+9}" y="${Y(q[1])-9}" font-size="13" font-weight="700" fill="#2a3b30" font-family="Archivo,sans-serif" pointer-events="none">${n}</text>`;
-  $("#esSvg").innerHTML=g || '<text x="380" y="190" text-anchor="middle" fill="#8a968e" font-family="Archivo,sans-serif">Doble clic para crear el primer punto</text>';
+  for(const [n,q] of pt) g+=`<circle data-p="${n}" cx="${X(q[0])}" cy="${Y(q[1])}" r="6.5" fill="#fff" stroke="#2a3b30" stroke-width="2" style="cursor:grab"/><text x="${X(q[0])+9}" y="${Y(q[1])-9}" font-size="13" font-weight="700" fill="#2a3b30" font-family="Inter,sans-serif" pointer-events="none">${n}</text>`;
+  $("#esSvg").innerHTML=g || '<text x="380" y="190" text-anchor="middle" fill="#8a968e" font-family="Inter,sans-serif">Doble clic para crear el primer punto</text>';
 }
 
 /* ---------- tablas y resultados ---------- */
@@ -611,8 +611,8 @@ function rotEjes(c,x,y,w,h,x0,x1,y0,y1,xl,yl,tit){
   c.textAlign="right"; c.textBaseline="middle";
   for(let v=Math.ceil(y0/sy)*sy; v<=y1+1e-9; v+=sy){ c.beginPath(); c.moveTo(x,Y(v)); c.lineTo(x+w,Y(v)); c.stroke(); c.fillText(+v.toFixed(3),x-4,Y(v)); }
   c.strokeStyle="#5C6B60"; c.strokeRect(x,y,w,h);
-  c.fillStyle="#1E2A24"; c.font='600 11px "Archivo",sans-serif'; c.textAlign="center"; c.textBaseline="bottom"; c.fillText(tit,x+w/2,y-4);
-  c.font='10px "Archivo",sans-serif'; c.textBaseline="top"; c.fillText(xl,x+w/2,y+h+15);
+  c.fillStyle="#1E2A24"; c.font='600 11px "Inter",sans-serif'; c.textAlign="center"; c.textBaseline="bottom"; c.fillText(tit,x+w/2,y-4);
+  c.font='10px "Inter",sans-serif'; c.textBaseline="top"; c.fillText(xl,x+w/2,y+h+15);
   c.save(); c.translate(x-34,y+h/2); c.rotate(-Math.PI/2); c.textBaseline="bottom"; c.fillText(yl,0,0); c.restore();
   c.restore(); return {X,Y};
 }
@@ -645,9 +645,9 @@ function rotDibujar(){
   // gravedad efectiva en un punto de la superficie y su perpendicular (tangente)
   const x0=0.72*P.R, zs0=rotZs(P,x0,w), n=Math.hypot(w*w*x0,P.g), dx=w*w*x0/n*0.11, dz=-P.g/n*0.11;
   rotFlecha(c,X(x0),Z(zs0),X(x0+dx),Z(zs0+dz),"#2ca02c",2.5);
-  c.fillStyle="#2ca02c"; c.font='600 11px "Archivo",sans-serif'; c.textAlign="center"; c.fillText("g_ef = g − a",X(x0+dx),Z(zs0+dz)+14);
+  c.fillStyle="#2ca02c"; c.font='600 11px "Inter",sans-serif'; c.textAlign="center"; c.fillText("g_ef = g − a",X(x0+dx),Z(zs0+dz)+14);
   const sl=w*w*x0/P.g, tl=0.045/Math.hypot(1,sl); c.setLineDash([2,3]); c.beginPath(); c.moveTo(X(x0-tl),Z(zs0-sl*tl)); c.lineTo(X(x0+tl),Z(zs0+sl*tl)); c.stroke(); c.setLineDash([]);
-  c.fillStyle="#1E2A24"; c.font='600 11px "Archivo",sans-serif'; c.textAlign="center"; c.fillText("Corte del cilindro: partículas (azul), a = −ω²r (rojo)",W1/2,16);
+  c.fillStyle="#1E2A24"; c.font='600 11px "Inter",sans-serif'; c.textAlign="center"; c.fillText("Corte del cilindro: partículas (azul), a = −ω²r (rojo)",W1/2,16);
   const rpm=w*60/6.2832, aB=w*w*P.R;
   const info=[`ω = ${w.toFixed(2)} rad/s  (${rpm.toFixed(1)} rpm)`,`a_borde = ω²R = ${aB.toFixed(1)} m/s²  (${(aB/P.g).toFixed(1)} g)`,`z_vértice = ${z0.toFixed(3)} m    z_borde = ${Math.min(zEdge,P.H).toFixed(3)} m`,est];
   c.fillStyle="#fffe"; c.strokeStyle="#8a968e"; c.lineWidth=1; c.beginPath(); c.roundRect?c.roundRect(40,H1-88,W1-80,76,6):c.rect(40,H1-88,W1-80,76); c.fill(); c.stroke();
@@ -668,13 +668,13 @@ function rotDibujar(){
   if(P.spills){ g.beginPath(); g.moveTo(B.X(P.wSpill),y2); g.lineTo(B.X(P.wSpill),y2+ph); g.stroke(); g.textAlign="left"; g.fillText("ω derrame "+P.wSpill.toFixed(1),B.X(P.wSpill)+3,y2+12); }
   g.beginPath(); g.moveTo(B.X(P.wBottom),y2); g.lineTo(B.X(P.wBottom),y2+ph); g.stroke(); g.textAlign="right"; g.fillText("ω fondo "+P.wBottom.toFixed(1),B.X(P.wBottom)-3,y2+ph-6); g.setLineDash([]);
   g.fillStyle="#d62728"; g.beginPath(); g.arc(B.X(w),B.Y(z0),4,0,6.2832); g.fill(); g.fillStyle="#1f77b4"; g.beginPath(); g.arc(B.X(w),B.Y(Math.min(zEdge,P.H)),4,0,6.2832); g.fill();
-  g.font='10px "Archivo",sans-serif'; g.textAlign="left"; g.fillStyle="#d62728"; g.fillText("— vértice (r=0)",px0+6,y2+14); g.fillStyle="#1f77b4"; g.fillText("— borde (r=R)",px0+6,y2+27);
+  g.font='10px "Inter",sans-serif'; g.textAlign="left"; g.fillStyle="#d62728"; g.fillText("— vértice (r=0)",px0+6,y2+14); g.fillStyle="#1f77b4"; g.fillText("— borde (r=R)",px0+6,y2+27);
   // presión en el fondo
   const y3=y2+ph+62, pmax=P.rho*P.g*Math.max(...ws.map(v=>rotZ0(P,v)+v*v*P.R*P.R/(2*P.g)))/1000*1.1;
   const C=rotEjes(g,px0,y3,pw,ph,0,P.R,0,pmax,"r [m]","p_fondo [kPa]","Presión manométrica en el fondo  p = ρ g z_s(r)");
   linea(C,v=>P.rho*P.g*Math.min(rotZs(P,v,P.wMax),10)/1000,"#c9d0cc",1); linea(C,v=>P.rho*P.g*P.h0/1000,"#c9d0cc",1,[4,3]);
   linea(C,v=>P.rho*P.g*rotZs(P,v,w)/1000,"#9467bd",2.5);
-  g.font='10px "Archivo",sans-serif'; g.textAlign="left"; g.fillStyle="#9467bd"; g.fillText("— actual",px0+6,y3+14); g.fillStyle="#8a968e"; g.fillText("— ω máx.   - - ω = 0",px0+6,y3+27);
+  g.font='10px "Inter",sans-serif'; g.textAlign="left"; g.fillStyle="#9467bd"; g.fillText("— actual",px0+6,y3+14); g.fillStyle="#8a968e"; g.fillText("— ω máx.   - - ω = 0",px0+6,y3+27);
   $("#rotWTxt").textContent=`${w.toFixed(2)} rad/s · ${rpm.toFixed(0)} rpm`;
 }
 
@@ -693,8 +693,8 @@ function rotIniciar(){
   if(!ROT.cargado){
     ROT.cargado=true; ROT.play=true;
     for(const id of ["#rotR","#rotH","#roth0","#rotRho","#rotG"]) $(id).addEventListener("input",rotReiniciar);
-    $("#rotPlay").addEventListener("click",()=>{ ROT.play=!ROT.play; $("#rotPlay").textContent=ROT.play?"⏸":"▶"; });
-    $("#rotAuto").addEventListener("change",()=>{ if(!$("#rotAuto").checked) ROT.play=true, $("#rotPlay").textContent="⏸"; });
+    $("#rotPlay").addEventListener("click",()=>{ ROT.play=!ROT.play; $("#rotPlay").textContent=ROT.play?"⏸":"▶"; $("#rotPlay").dataset.estado=ROT.play?"pausa":"play"; });
+    $("#rotAuto").addEventListener("change",()=>{ if(!$("#rotAuto").checked) ROT.play=true, $("#rotPlay").textContent="⏸", $("#rotPlay").dataset.estado="pausa"; });
     $("#rotW").addEventListener("input",()=>{ if($("#rotAuto").checked){ $("#rotAuto").checked=false; } ROT.w=parseFloat($("#rotW").value)||0; rotDibujar(); });
     rotReiniciar();
   }
@@ -1749,8 +1749,8 @@ function hmEventos(){
     $("#hmDias").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); hmActualizar(); });
   $("#hmHora").addEventListener("input",e=>{ HM.hora=+e.target.value; hmActualizar(); });
   $("#hmPlay").addEventListener("click",()=>{
-    if(HM.timer){ clearInterval(HM.timer); HM.timer=null; $("#hmPlay").textContent="▶"; return; }
-    $("#hmPlay").textContent="⏸";
+    if(HM.timer){ clearInterval(HM.timer); HM.timer=null; $("#hmPlay").textContent="▶"; $("#hmPlay").dataset.estado="play"; return; }
+    $("#hmPlay").textContent="⏸"; $("#hmPlay").dataset.estado="pausa";
     HM.timer=setInterval(()=>{ HM.hora = HM.hora>=HM.h1 ? HM.h0 : HM.hora+1; $("#hmHora").value=HM.hora; hmActualizar(); },900); });
   $("#hmD").addEventListener("change",e=>{ const n=parseInt(e.target.value,10); HM.Duser = n>0 ? n : null; hmInvalidar(); });
 }

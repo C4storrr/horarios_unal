@@ -74,15 +74,22 @@ function grupoCorto(g){
   return m1 ? `Grupo ${m1[1]}` : s;
 }
 
+/* Barrita del índice del docente (ver INDICE_DOC). Va sin texto a propósito. */
+function barraDocente(nombre){
+  const v = INDICE_DOC && INDICE_DOC.get(claveDocente(nombre));
+  return v == null ? "" : `<span class="ind-doc" style="--v:${Math.max(3, v)}%" aria-hidden="true"></span>`;
+}
+
 function enlacesDocentes(txt){
   const nombres = partirDocentes(txt);
-  if(!LOS_ESTUDIANTES || !nombres.length) return esc(txt || "Sin profesor asignado");
+  if(!nombres.length) return esc(txt || "Sin profesor asignado");
+  if(!LOS_ESTUDIANTES) return nombres.map(n => esc(n) + barraDocente(n)).join(" · ");
   return nombres.map(n =>
     `<a class="prof-link" href="${LOS_ESTUDIANTES}${encodeURIComponent(babel(n))}" target="_blank"
         rel="noopener noreferrer"
         title="Ver calificaciones de ${esc(n)} en Los Estudiantes (puede que no tenga ficha)"
         onclick="evento('clic_docente_los_estudiantes',{docente:${JSON.stringify(n)}})"
-     >${esc(n)}<span class="prof-flecha" aria-hidden="true">↗</span></a>`
+     >${esc(n)}<span class="prof-flecha" aria-hidden="true">↗</span></a>${barraDocente(n)}`
   ).join(" · ");
 }
 
@@ -115,7 +122,7 @@ function sparkline(canvas, datos){
   if(!datos||datos.length<2) return;
   const xs=datos.map(p=>+p.t), ys=datos.map(p=>p.cupos);
   const x0=Math.min(...xs), x1=Math.max(...xs), y1=Math.max(...ys,1);
-  ctx.lineWidth=2.5; ctx.strokeStyle="#2B5DA8"; ctx.beginPath();
+  ctx.lineWidth=2.5; ctx.strokeStyle="#8b5cf6"; ctx.beginPath();
   datos.forEach((p,i)=>{
     const x=4+(W-8)*((+p.t-x0)/((x1-x0)||1));
     const y=H-4-(H-8)*(p.cupos/y1);
@@ -123,7 +130,7 @@ function sparkline(canvas, datos){
   });
   ctx.stroke();
   const u=datos[datos.length-1];
-  ctx.fillStyle=u.cupos<=0?"#B3372E":"#147A46";
+  ctx.fillStyle=u.cupos<=0?"#f43f5e":"#22c55e";
   ctx.beginPath(); ctx.arc(W-4,H-4-(H-8)*(u.cupos/y1),4,0,7); ctx.fill();
 }
 
@@ -451,7 +458,8 @@ function pintarHorario(){
       const b=document.createElement("div"); b.className="bloque"+(choques.has(i)?" choque":"");
       b.style.top=((s.ini-minH)/total*100)+"%";
       b.style.height=((s.fin-s.ini)/total*100)+"%";
-      b.style.borderColor=s.color; b.style.background=s.color+"1A"; b.style.color=s.color;
+      // El CSS mezcla --c con el tema (fondo y texto legibles en claro y oscuro)
+      b.style.setProperty("--c", s.color);
       b.title=`${s.nombre}${s.etq?" · "+s.etq:""} ${s.grupo} · ${deMin(s.ini)}–${deMin(s.fin)}${s.salon?" · "+s.salon:""}`;
       b.innerHTML=`<b>${s.nombre}</b>${s.etq?`<span class="etq">${s.etq}</span>`:""}<span class="mono">${deMin(s.ini)}–${deMin(s.fin)}${s.salon?"<br>"+s.salon:""}</span>`;
       col.appendChild(b);

@@ -5,7 +5,7 @@
  * IBM Plex Mono para las etiquetas [ entre corchetes ], un único acento
  * morado (el rojo queda para errores y cupos agotados) y líneas finas de
  * retícula. Movimiento: navbar que se difumina, menú a pantalla completa,
- * hero con texto que sube, carrusel infinito, revelado al hacer scroll y la
+ * portada compacta con tu resumen, revelado al hacer scroll y la
  * línea de tiempo en escalera (ver js/10-animaciones.js).
  * Esta capa se carga después del CSS estructural incluido en index.html.
  */
@@ -305,7 +305,7 @@ html[data-tema="claro"] .fondo-brillo-3 { opacity: .22; }
 html[data-tema="claro"] .fondo-grano { opacity: .08; filter: invert(1); }
 
 /* ---------- Navbar fija ---------- */
-/* Transparente sobre el hero; al bajar se vuelve casi opaca con una línea
+/* Transparente sobre la portada; al bajar se vuelve casi opaca con una línea
    fina, como en Wordtex. Una sola fila: marca, pestañas, estado, tema, menú. */
 body > header {
   position: fixed;
@@ -562,7 +562,7 @@ html[data-tema="oscuro"] #theme-toggle .ico-luna {
 }
 
 .tabs button:hover,
-.tabs button[aria-selected="true"] {
+.tabs button[aria-current="true"] {
   background: transparent;
   color: var(--title);
 }
@@ -572,7 +572,7 @@ html[data-tema="oscuro"] #theme-toggle .ico-luna {
   transform-origin: left;
 }
 
-.tabs button[aria-selected="true"]::after {
+.tabs button[aria-current="true"]::after {
   height: 2px;
   background: var(--accent);
   transform: scaleX(1);
@@ -599,7 +599,7 @@ html[data-tema="oscuro"] #theme-toggle .ico-luna {
 .tabs .bdg:not(:empty)::before { content: "["; margin-right: .2em; }
 .tabs .bdg:not(:empty)::after { content: "]"; margin-left: .2em; }
 
-.tabs button[aria-selected="true"] .bdg {
+.tabs button[aria-current="true"] .bdg {
   background: none;
   color: var(--acento-fuerte);
 }
@@ -703,249 +703,6 @@ html[data-tema="oscuro"] #theme-toggle .ico-luna {
 .menu-overlay.abierto .menu-sociales a:nth-child(4) { transition-delay: 625ms; }
 .menu-overlay.abierto .menu-links a:hover,
 .menu-overlay.abierto .menu-sociales a:hover { transition-delay: 0ms; }
-
-/* ---------- Hero (pantalla completa, como Wordtex) ---------- */
-.app-hero.hero {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: none;
-  height: 100svh;
-  min-height: 40rem;
-  max-height: 68rem;
-  margin: 0 0 clamp(4rem, 9vw, 6.5rem);
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-  background: var(--card);
-}
-
-.hero-lineas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: .05;
-  pointer-events: none;
-}
-
-.hero-lineas line { stroke: var(--lineas); stroke-width: 2; }
-html[data-tema="claro"] .hero-lineas { opacity: .07; }
-
-.hero-contenido {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex: 1;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: calc(var(--header-h) + 2rem) var(--pad-x) clamp(2rem, 5vh, 3.5rem);
-}
-
-.hero-nombre {
-  margin: 0;
-  color: var(--fg);
-  font-size: clamp(3.75rem, 11vw, 8rem);
-  font-weight: 600;
-  letter-spacing: -.045em;
-  line-height: .9;
-}
-
-.hero-linea { display: block; overflow: hidden; padding-bottom: .06em; }
-.hero-linea > span { display: inline-block; }
-
-.hero-rol {
-  margin: 0;
-  padding-bottom: .4rem;
-  overflow: hidden;
-  color: var(--fg);
-  font-size: clamp(1.5rem, 3.5vw, 3.125rem);
-  font-weight: 500;
-  letter-spacing: -.05em;
-  white-space: nowrap;
-}
-
-.hero-rol > span { display: inline-block; }
-
-/* Oxalis triangularis (trébol mariposa) como parte del fondo, igual que en
-   Wordtex: un solo morado, solo hojas de tres folíolos. */
-html { --ox-1: var(--accent); }
-
-.hero-planta {
-  position: absolute;
-  z-index: 0;
-  top: calc(var(--header-h) + clamp(1rem, 5vh, 3.5rem));
-  right: clamp(1.5rem, 8vw, 9rem);
-  width: min(22vw, 19rem);
-  aspect-ratio: 400 / 448;
-  opacity: .55;
-  pointer-events: none;
-  transform-origin: 70% 100%;
-  will-change: transform;
-  animation: planta-vaiven 11s ease-in-out infinite alternate;
-}
-
-html[data-tema="claro"] .hero-planta { opacity: .42; }
-.hero-planta svg { display: block; width: 100%; height: 100%; overflow: visible; }
-@keyframes planta-vaiven { from { transform: rotate(-.6deg); } to { transform: rotate(.8deg); } }
-.hero.pausado .hero-planta { animation-play-state: paused; }
-
-.ox-hoja path { fill: var(--ox-1); }
-.ox-hoja.atras path { fill-opacity: .45; }
-.ox-hoja { transform-box: fill-box; transform-origin: 50% 50%; }
-
-.js-anim .ox-hoja {
-  opacity: 0;
-  transform: scale(.2) rotate(-25deg);
-  transition: transform 1s var(--ease), opacity .6s ease-out;
-  transition-delay: calc(.45s + var(--i, 0) * .1s);
-}
-
-.js-anim .hero.listo .ox-hoja { opacity: 1; transform: none; }
-
-/* Hojas y folíolos sueltos (los siembra js/10-animaciones.js) */
-.petalos { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.petalos-hero { z-index: 0; }
-
-.petalo {
-  position: absolute;
-  top: var(--y);
-  left: var(--x);
-  width: var(--t);
-  height: var(--t);
-  -webkit-mask: var(--forma) center / contain no-repeat;
-  mask: var(--forma) center / contain no-repeat;
-  opacity: var(--o);
-  transform: rotate(var(--r));
-  animation: petalo-flotar var(--d) ease-in-out var(--retraso) infinite alternate;
-}
-
-@keyframes petalo-flotar {
-  from { transform: translate3d(0, 0, 0) rotate(var(--r)); }
-  to { transform: translate3d(var(--dx), var(--dy), 0) rotate(calc(var(--r) + var(--dr))); }
-}
-
-.petalo.p-foliolo { --forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -66 80 70'%3E%3Cpath d='M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z'/%3E%3C/svg%3E"); background: var(--ox-1); }
-.petalo.p-hoja { --forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-66 -66 132 132'%3E%3Cpath transform='rotate(0)' d='M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z'/%3E%3Cpath transform='rotate(120)' d='M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z'/%3E%3Cpath transform='rotate(240)' d='M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z'/%3E%3C/svg%3E"); background: var(--ox-1); }
-.hero.pausado .petalo { animation-play-state: paused; }
-
-/* Estado inicial de las animaciones (solo si el JS de animaciones corre) */
-.js-anim .hero-linea > span { transform: translateY(105%); transition: transform 1s var(--ease); }
-.js-anim .hero-linea:nth-child(2) > span { transition-delay: .12s; }
-.js-anim .hero-rol > span { transform: translateY(110%); transition: transform .9s var(--ease) .35s; }
-.js-anim .hero-carrusel { opacity: 0; transform: translateY(2rem); transition: opacity 1s, transform 1.2s var(--ease); transition-delay: .5s; }
-.js-anim .hero.listo .hero-linea > span,
-.js-anim .hero.listo .hero-rol > span,
-.js-anim .hero.listo .hero-carrusel { opacity: 1; transform: none; }
-
-/* Carrusel infinito con las secciones de la planilla */
-.hero-carrusel { position: relative; z-index: 1; overflow: hidden; padding-bottom: 1.5rem; }
-
-.hero-pista {
-  display: flex;
-  gap: 1.5rem;
-  width: max-content;
-  will-change: transform;
-  animation: desplazar var(--duracion, 48s) linear infinite;
-}
-
-.hero-pista:hover,
-.hero-pista:focus-within,
-.hero.pausado .hero-pista { animation-play-state: paused; }
-
-@keyframes desplazar { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-.hero-item {
-  position: relative;
-  display: block;
-  flex: 0 0 auto;
-  width: clamp(15rem, 22vw, 20rem);
-  height: clamp(15rem, 30vh, 22rem);
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--border-suave);
-  background: var(--bg);
-  color: var(--title);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.hero-item-fondo {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background:
-    linear-gradient(var(--border-suave) 1px, transparent 1px) 0 0 / 2.5rem 2.5rem,
-    linear-gradient(90deg, var(--border-suave) 1px, transparent 1px) 0 0 / 2.5rem 2.5rem,
-    radial-gradient(circle at 70% 25%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
-    var(--subtle);
-  transition: transform .5s var(--ease), filter .5s;
-}
-
-.hero-item-glifo {
-  color: var(--fg);
-  font-size: clamp(6.5rem, 11vw, 9.5rem);
-  font-weight: 300;
-  line-height: 1;
-  opacity: .35;
-}
-
-.hero-item:hover .hero-item-fondo,
-.hero-item:focus-visible .hero-item-fondo { transform: scale(1.05); }
-
-.hero-item-num,
-.hero-item-desc {
-  position: absolute;
-  right: 1rem;
-  left: 1rem;
-  color: var(--muted);
-  font-family: var(--f-mono);
-  font-size: .75rem;
-}
-
-.hero-item-num { top: 1rem; }
-
-.hero-item-desc {
-  top: 2.6rem;
-  display: -webkit-box;
-  overflow: hidden;
-  opacity: 0;
-  transform: translateY(.5rem);
-  transition: opacity .4s, transform .4s var(--ease);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-}
-
-.hero-item:hover .hero-item-desc,
-.hero-item:focus-visible .hero-item-desc { opacity: 1; transform: none; }
-
-.hero-item-pie {
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  left: 1rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-}
-
-.hero-item-chip {
-  max-width: 100%;
-  overflow: hidden;
-  padding: .5rem 1rem;
-  background: var(--card);
-  color: var(--title);
-  font-size: .875rem;
-  font-weight: 500;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.hero-item-chip + .hero-item-chip { padding-inline: .75rem; color: var(--fg); }
 
 /* ---------- Encabezado de la planilla ---------- */
 .encabezado {
@@ -2300,6 +2057,696 @@ svg {
   background: var(--superficie);
 }
 
+/* =====================================================================
+   Capa de color y bloques internos (Horario, Generador, Tendencias y
+   Herramientas) con los principios de Wordtex:
+     · un acento morado, el azul de los brillos como segundo color y tonos
+       de la misma luminosidad para todo lo demás;
+     · títulos en Inter 500 con tracking negativo y en frase (sin MAYÚSCULAS),
+       etiquetas en IBM Plex Mono y textos de ayuda apagados;
+     · tarjetas rectas con borde #333, fondo translúcido y el tramo de acento
+       que aparece arriba al pasar el cursor.
+   ===================================================================== */
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Tokens de contenido ---------- */
+:root,
+html[data-tema="oscuro"] {
+  /* Componentes del plan de estudios (borde izquierdo de cada materia) */
+  --comp-B: #0593f9;   /* fundamentación: el azul de Wordtex */
+  --comp-C: #8b5cf6;   /* disciplinar: el morado del acento */
+  --comp-L: #d946ef;   /* libre elección */
+  --comp-P: #8a8794;   /* nivelación */
+  --ok: #4ade80;
+  --enlace-prereq: #a78bfa;
+  --enlace-desbloquea: #38a9fb;
+  /* Los diagramas de Herramientas se dibujan con tinta oscura: en el tema
+     oscuro van sobre un panel claro, como los TikZ de color en Wordtex. */
+  --papel-diagrama: #ececea;
+}
+
+html[data-tema="claro"] {
+  --comp-B: #0284c7;
+  --comp-C: #7c3aed;
+  --comp-L: #c026d3;
+  --comp-P: #77757d;
+  --ok: #168449;
+  --enlace-prereq: #7c3aed;
+  --enlace-desbloquea: #0284c7;
+  --papel-diagrama: #ffffff;
+}
+
+/* ---------- Tipografía común de los bloques ---------- */
+/* Subtítulos: Inter 500 en frase, como los nombres de las tarjetas */
+.gen-lado h3,
+.gen-prof h3,
+.malla2d-cab h3,
+.plan-dashboard h3,
+.plan-inspector h3,
+.malla2d-detalle h4,
+.avance3d-cab h3,
+.hm-lado h4,
+.mov-h {
+  margin: 0 0 .4rem;
+  color: var(--title);
+  font: 500 1.125rem/1.25 var(--fuente-ui);
+  letter-spacing: -.025em;
+  text-transform: none;
+}
+
+.es-card h4 {
+  margin: 0 0 .75rem;
+  color: var(--title);
+  font: 500 1rem/1.25 var(--fuente-ui);
+  letter-spacing: -.02em;
+  text-transform: none;
+}
+
+/* Textos de ayuda: Inter apagado, interlineado cómodo */
+.gen-ayuda,
+.malla2d-cab p,
+.malla2d-resumen,
+.plan-dashboard p,
+.plan-inspector-meta,
+.avance-acciones > span,
+.leyenda,
+.malla2d-leyenda {
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.6;
+}
+
+.gen-ayuda b,
+.gen-ayuda strong {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+/* Etiquetas y metadatos: IBM Plex Mono */
+.malla2d-meta,
+.malla .caja .c,
+.plan-item .pi-t span,
+.gen-card header span,
+.elec-cod,
+.snap-fila .d,
+.pc-disponible {
+  color: var(--muted);
+  font-family: var(--fuente-mono);
+}
+
+/* «Evitar» y «Priorizar» como etiquetas [ entre corchetes ] */
+.gen-prof-col label {
+  margin-bottom: .5rem;
+  font: 400 .8125rem var(--fuente-mono);
+  letter-spacing: .01em;
+  text-transform: none;
+}
+
+.gen-prof-col label::before { content: "[ "; }
+.gen-prof-col label::after { content: " ]"; }
+.gen-prof-col.evitar label { color: var(--peligro); }
+.gen-prof-col.priorizar label { color: var(--ok); }
+
+/* ---------- Chips (materias del horario, candidatas, docentes) ---------- */
+.resumen .chip,
+.gen-chip {
+  gap: .5rem;
+  padding: .4rem .55rem .4rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--sec-10);
+  color: var(--fg);
+  font: 500 .8125rem var(--fuente-ui);
+  transition: background-color .3s, color .3s;
+}
+
+.resumen .chip:hover,
+.gen-chip:hover {
+  background: var(--sec-20);
+  color: var(--title);
+}
+
+.resumen .chip i,
+.gen-chip i {
+  width: .55rem;
+  height: .55rem;
+  border-radius: 0;
+}
+
+.resumen .chip b {
+  color: var(--muted);
+  font: 400 .72rem var(--fuente-mono);
+}
+
+.gen-chip .n {
+  color: var(--muted);
+  font: 400 .72rem var(--fuente-mono);
+}
+
+.gen-prof-col.evitar .gen-chip {
+  border-color: color-mix(in srgb, var(--peligro) 45%, var(--border));
+  background: var(--rojo-claro);
+  color: var(--peligro);
+}
+
+.gen-prof-col.priorizar .gen-chip {
+  border-color: color-mix(in srgb, var(--ok) 45%, var(--border));
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+  color: var(--ok);
+}
+
+/* ---------- Horario: grilla y bloques de clase ---------- */
+.columna.hoy {
+  background-color: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+/* El color de la materia llega en --c (02-catalogo.js). Se mezcla con la
+   superficie y con el color del título del tema, así el bloque se lee igual
+   sobre negro que sobre blanco. */
+.bloque {
+  --c: var(--accent);
+  left: 3px;
+  right: 3px;
+  padding: .35rem .45rem;
+  border: 0;
+  border-left: 3px solid var(--c);
+  background: color-mix(in srgb, var(--c) 18%, var(--surface));
+  color: color-mix(in srgb, var(--c) 40%, var(--title));
+  box-shadow: none;
+  transition: background-color .3s;
+}
+
+.bloque:hover {
+  background: color-mix(in srgb, var(--c) 28%, var(--surface));
+}
+
+.bloque b {
+  color: color-mix(in srgb, var(--c) 18%, var(--title));
+  font: 500 .74rem/1.2 var(--fuente-ui);
+  letter-spacing: -.01em;
+}
+
+.bloque .mono {
+  color: color-mix(in srgb, var(--c) 35%, var(--muted));
+  font: 400 .62rem/1.35 var(--fuente-mono);
+  opacity: 1;
+}
+
+.bloque .etq {
+  color: color-mix(in srgb, var(--c) 55%, var(--title));
+  font: 500 .6rem var(--fuente-mono);
+  letter-spacing: .04em;
+}
+
+.bloque.fantasma {
+  border: 1px dashed var(--c);
+  border-left: 3px solid var(--c);
+  background: color-mix(in srgb, var(--c) 8%, transparent);
+}
+
+#avisoConflicto:not(:empty) {
+  border: 0;
+  border-left: 3px solid var(--peligro);
+  border-radius: 0;
+  background: var(--rojo-claro);
+  color: var(--peligro);
+  font: 500 .875rem/1.55 var(--fuente-ui);
+}
+
+/* ---------- Mi avance: barras y malla ---------- */
+.barra .riel { height: 3px; }
+.barra.comp-B .relleno { background: var(--comp-B); }
+.barra.comp-C .relleno { background: var(--comp-C); }
+.barra.comp-L .relleno { background: var(--comp-L); }
+
+.barra .rot {
+  color: var(--muted);
+  font-size: .8125rem;
+}
+
+.barra .rot b,
+.barra b {
+  color: var(--title);
+  font-family: var(--fuente-mono);
+  font-weight: 500;
+}
+
+.malla2d {
+  border-color: var(--border);
+  background: transparent;
+}
+
+.malla-scroll,
+.malla-red {
+  background: transparent;
+}
+
+.malla2d-detalle {
+  border-color: var(--border);
+  background: var(--sec-10);
+}
+
+/* Encabezados de semestre: [ SEM I ] en mono, sin la barra invertida */
+.malla .cab {
+  padding: .45rem .15rem .5rem;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 500 .68rem var(--fuente-mono);
+  letter-spacing: .04em;
+}
+
+.malla .cab::before { content: "[ "; }
+.malla .cab::after { content: " ]"; }
+
+.malla .caja {
+  padding: .45rem .5rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+  color: var(--title);
+  transition: background-color .3s, border-color .3s;
+}
+
+.malla .caja:hover {
+  border-color: color-mix(in srgb, var(--border) 50%, var(--fg));
+  background: var(--subtle);
+}
+
+.malla .caja .n {
+  color: var(--title);
+  font: 500 .72rem/1.25 var(--fuente-ui);
+  letter-spacing: -.01em;
+}
+
+.malla .caja .c { font-size: .6rem; }
+
+.malla .caja.comp-B { border-left-color: var(--comp-B); }
+.malla .caja.comp-C { border-left-color: var(--comp-C); }
+.malla .caja.comp-P { border-left-color: var(--comp-P); }
+.malla .caja.ranura.comp-L { border-left-color: var(--comp-L); }
+
+.malla .caja.ranura {
+  border-style: dashed;
+  border-left-style: solid;
+  background: transparent;
+}
+
+.malla .caja.ranura .n { color: var(--fg); }
+
+.malla .caja.ok {
+  border-color: color-mix(in srgb, var(--ok) 50%, var(--border));
+  border-left-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 12%, var(--surface));
+}
+
+.malla .caja.ok .n { color: color-mix(in srgb, var(--ok) 35%, var(--title)); }
+.malla .caja[disabled] .c { color: var(--ok); }
+.malla .caja.lista { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 55%, transparent); }
+
+.malla .caja.encurso {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+  border-left-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+}
+
+.malla .caja.seleccionada {
+  outline: 2px solid var(--title);
+  outline-offset: 2px;
+}
+
+.malla .caja.prerrequisito {
+  border-color: var(--enlace-prereq);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--enlace-prereq) 30%, transparent);
+}
+
+.malla .caja.desbloqueada {
+  border-color: var(--enlace-desbloquea);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--enlace-desbloquea) 30%, transparent);
+}
+
+/* Semestres planeados (P1, P2…): el color de colorPlan() mezclado con la
+   superficie, en vez del tono blanqueado que solo servía sobre blanco. */
+.malla .caja.en-plan,
+.malla .caja.en-plan.ok,
+.malla .caja.en-plan.encurso {
+  border-right: 3px solid var(--plan-color);
+  background: color-mix(in srgb, var(--plan-color) 16%, var(--surface));
+}
+
+.malla .caja.en-plan::after {
+  border-radius: 0;
+  font-family: var(--fuente-mono);
+  font-weight: 500;
+}
+
+.malla-conexiones path.prerrequisito { stroke: var(--enlace-prereq); }
+.malla-conexiones path.desbloquea { stroke: var(--enlace-desbloquea); }
+.malla2d-leyenda i.ley-prereq { border-top-color: var(--enlace-prereq); }
+.malla2d-leyenda i.ley-desbloquea { border-top-color: var(--enlace-desbloquea); }
+.malla2d-leyenda i.ley-alternativa { border-top: 2px dashed var(--muted); }
+
+.leyenda i {
+  border-radius: 0;
+  border-width: 1px;
+}
+
+/* ---------- Planear lo que falta ---------- */
+.plan-recomendadas,
+.plan-inspector {
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+}
+
+.plan-inspector { border-left: 3px solid var(--border); }
+.plan-inspector.valida { border-left-color: var(--ok); }
+
+.plan-col {
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--plan-color, var(--border));
+  border-radius: 0;
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+}
+
+.plan-col .pc-cab {
+  padding: .7rem .75rem;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.plan-col .pc-cab input.pc-nombre {
+  color: var(--title);
+  font: 500 1.05rem var(--fuente-ui);
+  letter-spacing: -.025em;
+}
+
+.plan-col .pc-cab .pc-dot {
+  width: .55rem;
+  height: .55rem;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.plan-col .pc-cred .pc-actual { color: var(--title); font-weight: 500; }
+
+.plan-item {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: 0;
+  background: var(--sec-10);
+  transition: background-color .3s, border-color .3s;
+}
+
+.plan-item:hover { background: var(--sec-20); }
+.plan-item.comp-B { border-left-color: var(--comp-B); }
+.plan-item.comp-C { border-left-color: var(--comp-C); }
+.plan-item.comp-L { border-left-color: var(--comp-L); }
+
+.plan-item.valida {
+  border-color: var(--border);
+  background: var(--sec-10);
+}
+
+.plan-item.comp-B.valida { border-left-color: var(--comp-B); }
+.plan-item.comp-C.valida { border-left-color: var(--comp-C); }
+.plan-item.comp-L.valida { border-left-color: var(--comp-L); }
+
+.plan-item .pi-t b {
+  color: var(--title);
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+
+.plan-rec {
+  border-color: var(--border);
+  background: var(--sec-10);
+}
+
+/* ---------- Generador ---------- */
+.gen-lista {
+  border-color: var(--border);
+  background: transparent;
+}
+
+.gen-lista label {
+  border-color: var(--border);
+  font-size: .8125rem;
+}
+
+.gen-lista label:hover { background: var(--sec-10); }
+
+/* Rejilla de franjas ocupadas */
+.gen-rejilla {
+  border: 1px solid var(--border);
+  background: var(--border);
+}
+
+.gen-rejilla .gh,
+.gen-rejilla .gr {
+  background: var(--subtle);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.gen-rejilla .gc {
+  background: var(--surface);
+  transition: background-color .2s;
+}
+
+.gen-rejilla .gc:hover { background: var(--sec-20); }
+
+.gen-rejilla .gc.off {
+  background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--peligro) 35%, transparent) 0 3px, color-mix(in srgb, var(--peligro) 10%, transparent) 3px 6px);
+}
+
+/* Tarjetas de opciones: las tarjetas de Wordtex */
+.gen-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+  transition: border-color .4s, background-color .4s;
+}
+
+.gen-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .6s var(--ease);
+}
+
+.gen-card:hover,
+.gen-card.en-cmp {
+  border-color: color-mix(in srgb, var(--border) 50%, var(--fg));
+  background: var(--subtle);
+}
+
+.gen-card.puesto {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--card));
+}
+
+.gen-card:hover::before,
+.gen-card.puesto::before { transform: scaleX(1); }
+
+.gen-card header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .4rem;
+  margin-bottom: .9rem;
+}
+
+.gen-card header span { text-align: left; }
+
+.gen-card header b {
+  color: var(--title);
+  font: 500 1.35rem/1.1 var(--fuente-ui);
+  letter-spacing: -.035em;
+}
+
+.gen-card header span {
+  font-size: .7rem;
+  line-height: 1.5;
+}
+
+.gen-card ul { font-size: .8rem; }
+
+.gen-card ul b {
+  color: var(--title);
+  font-weight: 500;
+}
+
+.gen-card ul li i { border-radius: 0; }
+
+.gen-mini {
+  border-color: var(--border);
+  background: var(--border);
+}
+
+.gen-mini .mcol { background: var(--surface); }
+.gen-mini .mses { border-radius: 0; }
+.gen-mini .mbloq { background: repeating-linear-gradient(45deg, var(--sec-20) 0 3px, transparent 3px 6px); }
+.gen-mini .mdia { font-family: var(--fuente-mono); }
+
+#genEstado {
+  font: 400 .8125rem/1.6 var(--fuente-mono);
+}
+
+/* ---------- Tendencias ---------- */
+.lienzo,
+.elec-tendencia {
+  background: transparent;
+}
+
+.lienzo .msj,
+.elec-tendencia .msj {
+  background: transparent;
+  font: 400 .8125rem var(--fuente-mono);
+}
+
+.snap-cab b,
+.elec-nom {
+  color: var(--title);
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+
+.snap-cab i { border-radius: 0; }
+
+.snap-cab:hover b {
+  color: var(--title);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: .25em;
+}
+
+.snap-mat,
+.elec-fila {
+  border-color: var(--border);
+}
+
+.snap-fila .g { color: var(--fg); }
+
+/* ---------- Herramientas ---------- */
+.herr-cab h3 {
+  margin: .6rem 0 .6rem;
+  color: var(--title);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.08;
+}
+
+.herr-cab .gen-ayuda { max-width: 72rem; }
+
+.es-card {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+}
+
+/* Diagramas dibujados con tinta oscura: panel claro con su marco */
+.es-lienzo,
+.rot-grid canvas,
+#hmBarras,
+#movBarras {
+  border: 1px solid var(--border);
+  background: var(--papel-diagrama);
+}
+
+.herr-tabla-w {
+  border-color: var(--border);
+  background: transparent;
+}
+
+.herr-tabla th {
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font: 500 .72rem var(--fuente-mono);
+  letter-spacing: .02em;
+  text-transform: none;
+}
+
+.herr-tabla td {
+  border-color: var(--border-suave);
+  background: transparent;
+}
+
+.herr-tabla tbody tr:hover td { background: var(--sec-10); }
+
+.herr-res {
+  border-color: var(--border);
+  background: transparent;
+}
+
+.herr-res h4,
+.herr-res b:first-child {
+  color: var(--title);
+  font-weight: 500;
+}
+
+.herr-cifra {
+  background: var(--card);
+}
+
+.herr-cifra b {
+  color: var(--title);
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+
+.hm-dias button,
+#hmPlay,
+#rotPlay {
+  min-height: 2.35rem;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--sec-10);
+  color: var(--fg);
+  font: 500 .8125rem var(--fuente-ui);
+}
+
+.hm-dias button:hover,
+#hmPlay:hover,
+#rotPlay:hover {
+  background: var(--sec-20);
+  color: var(--title);
+}
+
+.hm-dias button[aria-pressed="true"] {
+  border-color: var(--boton-bg);
+  background: var(--boton-bg);
+  color: var(--boton-ink);
+}
+
+.hm-top i { background: var(--accent); }
+
+.hm-d,
+.dl-opc label,
+.herr-form label {
+  font-size: .8125rem;
+}
+
 /* ---------- Línea de tiempo «Cómo funciona» ---------- */
 .timeline {
   position: relative;
@@ -2650,22 +3097,9 @@ html.js-ready textarea {
     transition-delay: 0ms !important;
   }
 
-  .hero-pista,
-  .petalo,
-  .hero-planta {
-    animation: none !important;
-  }
-
-  .hero-carrusel {
-    overflow-x: auto;
-  }
-
   .js-anim [data-reveal],
   .js-anim .timeline-paso,
-  .js-anim .hero-linea > span,
-  .js-anim .hero-rol > span,
-  .js-anim .hero-carrusel,
-  .js-anim .ox-hoja {
+  .js-anim .cifra {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -2748,22 +3182,11 @@ html.js-ready textarea {
   }
 
   .tabs button::after,
-  .tabs button[aria-selected="true"]::after {
+  .tabs button[aria-current="true"]::after {
     bottom: 0;
   }
 
-  .hero-contenido {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-end;
-  }
 
-  .hero-planta {
-    top: calc(var(--header-h) + 1rem);
-    right: 1rem;
-    width: 34vw;
-    opacity: .4;
-  }
 
   .pie-columnas { grid-template-columns: 1fr 1fr; }
   .pie-columnas .pie-col:first-child { grid-column: 1 / -1; }
@@ -2916,20 +3339,7 @@ html.js-ready textarea {
     font-size: .8125rem;
   }
 
-  .app-hero.hero {
-    min-height: 36rem;
-  }
-
-  .hero-nombre {
-    font-size: clamp(3.25rem, 17vw, 5rem);
-  }
-
-  .hero-item {
-    width: 13.5rem;
-    height: 15rem;
-  }
-
-  .panel > .titulo {
+.panel > .titulo {
     padding: 1.1rem 1rem .9rem;
   }
 
@@ -3066,7 +3476,7 @@ html.js-ready textarea {
   }
 
   .fondo-deco,
-  .app-hero,
+  .portada,
   .encabezado,
   .menu-overlay,
   .timeline,
@@ -3302,3 +3712,1001 @@ html.js-ready textarea {
 body:has(.menu-overlay.abierto) #barraMovil {
   visibility: hidden;
 }
+:root {
+  --i-cerrar: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M6.5 6.5l11 11M17.5 6.5l-11 11%27/%3E%3C/svg%3E");
+  --i-izq: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M14.5 6 8.5 12l6 6%27/%3E%3C/svg%3E");
+  --i-der: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M9.5 6l6 6-6 6%27/%3E%3C/svg%3E");
+  --i-mas: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 5.5v13M5.5 12h13%27/%3E%3C/svg%3E");
+  --i-menos: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5.5 12h13%27/%3E%3C/svg%3E");
+  --i-ajustar: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5%27/%3E%3C/svg%3E");
+  --i-al-final: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M4 12h11M11 7.5l4.5 4.5-4.5 4.5M19.5 5v14%27/%3E%3C/svg%3E");
+  --i-play: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27black%27%3E%3Cpath d=%27M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z%27/%3E%3C/svg%3E");
+  --i-pausa: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27black%27%3E%3Crect x=%276.5%27 y=%275%27 width=%273.8%27 height=%2714%27 rx=%271%27/%3E%3Crect x=%2713.7%27 y=%275%27 width=%273.8%27 height=%2714%27 rx=%271%27/%3E%3C/svg%3E");
+  --i-arrastre: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27black%27%3E%3Ccircle cx=%279%27 cy=%276%27 r=%271.6%27/%3E%3Ccircle cx=%2715%27 cy=%276%27 r=%271.6%27/%3E%3Ccircle cx=%279%27 cy=%2712%27 r=%271.6%27/%3E%3Ccircle cx=%2715%27 cy=%2712%27 r=%271.6%27/%3E%3Ccircle cx=%279%27 cy=%2718%27 r=%271.6%27/%3E%3Ccircle cx=%2715%27 cy=%2718%27 r=%271.6%27/%3E%3C/svg%3E");
+  --i-deshacer: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M9 14 4.5 9.5 9 5%27/%3E%3Cpath d=%27M4.5 9.5H15a5 5 0 0 1 0 10h-3%27/%3E%3C/svg%3E");
+  --i-imprimir: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M7 9V3.5h10V9%27/%3E%3Crect x=%273.5%27 y=%279%27 width=%2717%27 height=%278%27 rx=%272%27/%3E%3Cpath d=%27M7 14h10v6.5H7z%27/%3E%3C/svg%3E");
+  --i-enlace: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1%27/%3E%3Cpath d=%27M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1%27/%3E%3C/svg%3E");
+  --i-calendario: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect x=%273.5%27 y=%275%27 width=%2717%27 height=%2715.5%27 rx=%272.5%27/%3E%3Cpath d=%27M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5%27/%3E%3C/svg%3E");
+  --i-chispa: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z%27/%3E%3Cpath d=%27M18.5 16v4M16.5 18h4%27/%3E%3C/svg%3E");
+  --i-basura: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13%27/%3E%3C/svg%3E");
+  --i-varita: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M4 20 14.5 9.5M13 8l3 3M17.5 2.5v4M15.5 4.5h4M20 10.5v3M18.5 12h3%27/%3E%3C/svg%3E");
+  --i-suma: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 5.5v13M5.5 12h13%27/%3E%3C/svg%3E");
+}
+
+/* =====================================================================
+   Íconos, distribución y esquinas redondeadas
+   ===================================================================== */
+
+/* ---------- Radios por nivel ---------- */
+:root {
+  --r-panel: 14px;   /* paneles, pie y tarjetas grandes */
+  --r-card: 10px;    /* tarjetas y lienzos dentro de un panel */
+  --r-ctrl: 8px;     /* botones, campos y grupos de botones */
+  --r-chip: 6px;     /* chips, materias de la malla, ítems del plan */
+  --r-mini: 4px;     /* insignias y bloques de clase */
+  --gut: 1.5rem;     /* margen interior común de los paneles */
+}
+
+/* Íconos de línea (sprite de index.html) */
+.ico {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+
+/* Íconos en la línea de tiempo */
+.timeline-panel { position: relative; }
+
+.timeline-ico.ico {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--muted);
+  stroke-width: 1.4;
+  transition: color .3s, transform .5s var(--ease);
+}
+
+.timeline-col:hover .timeline-ico.ico {
+  color: var(--accent);
+  transform: translateY(-.2rem);
+}
+
+/* ---------- Íconos de máscara (reemplazan ✕ ◀ ▶ + − ⤢ ⇥ ⏸ ⠿) ---------- */
+/* El carácter original se queda en el HTML para lectores y para el JS; se
+   oculta y en su lugar se dibuja el SVG con el color del texto. */
+.resumen .chip button,
+.gen-chip button,
+.plan-col .pc-quitar,
+.plan-item .pi-x,
+.plan-item .pi-ant,
+.plan-item .pi-sig,
+.herr-tabla [data-del],
+#snapPrev,
+#snapNext,
+#btnHoyFin,
+.dl-zoom button,
+#rotPlay,
+#hmPlay {
+  display: inline-grid;
+  place-items: center;
+  font-size: 0 !important;
+  line-height: 0;
+  color: inherit;
+}
+
+.resumen .chip button::before,
+.gen-chip button::before,
+.plan-col .pc-quitar::before,
+.plan-item .pi-x::before,
+.plan-item .pi-ant::before,
+.plan-item .pi-sig::before,
+.herr-tabla [data-del]::before,
+#snapPrev::before,
+#snapNext::before,
+#btnHoyFin::before,
+.dl-zoom button::before,
+#rotPlay::before,
+#hmPlay::before,
+.materia .flecha::before,
+.plan-item .pi-drag::before,
+#btnImprimir::before,
+#btnCopiarEnlace::before,
+#btnExportarICS::before,
+#btnGenerar::before,
+#btnPlanAuto::before,
+#btnPlanSemestre::before,
+#btnPlanDeshacer::before,
+#btnPlanVaciar::before,
+#btnImprimirPlan::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  background: currentColor;
+  -webkit-mask: var(--ico) center / contain no-repeat;
+  mask: var(--ico) center / contain no-repeat;
+}
+
+.resumen .chip button,
+.gen-chip button,
+.plan-col .pc-quitar,
+.plan-item .pi-x,
+.herr-tabla [data-del] { --ico: var(--i-cerrar); }
+.plan-item .pi-ant,
+#snapPrev { --ico: var(--i-izq); }
+.plan-item .pi-sig,
+#snapNext { --ico: var(--i-der); }
+#btnHoyFin { --ico: var(--i-al-final); }
+#dlMas, #hmMas { --ico: var(--i-mas); }
+#dlMenos, #hmMenos { --ico: var(--i-menos); }
+#dlAjustar, #hmAjustar { --ico: var(--i-ajustar); }
+#rotPlay[data-estado="pausa"], #hmPlay[data-estado="pausa"] { --ico: var(--i-pausa); }
+#rotPlay[data-estado="play"], #hmPlay[data-estado="play"] { --ico: var(--i-play); }
+#btnImprimir, #btnImprimirPlan { --ico: var(--i-imprimir); }
+#btnCopiarEnlace { --ico: var(--i-enlace); }
+#btnExportarICS { --ico: var(--i-calendario); }
+#btnGenerar { --ico: var(--i-chispa); }
+#btnPlanAuto { --ico: var(--i-varita); }
+#btnPlanSemestre { --ico: var(--i-suma); }
+#btnPlanDeshacer { --ico: var(--i-deshacer); }
+#btnPlanVaciar { --ico: var(--i-basura); }
+
+/* Botones con texto + ícono */
+#btnImprimir,
+#btnCopiarEnlace,
+#btnExportarICS,
+#btnGenerar,
+#btnPlanAuto,
+#btnPlanSemestre,
+#btnPlanDeshacer,
+#btnPlanVaciar,
+#btnImprimirPlan {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+/* Tamaños de los botones que solo llevan ícono */
+.resumen .chip button,
+.gen-chip button {
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  border-radius: var(--r-mini);
+  opacity: .6;
+  transition: opacity .2s, background-color .2s;
+}
+
+.resumen .chip button::before,
+.gen-chip button::before { width: .8rem; height: .8rem; }
+
+.resumen .chip button:hover,
+.gen-chip button:hover {
+  background: var(--sec-20);
+  opacity: 1;
+}
+
+.plan-col .pc-quitar,
+.plan-item .pi-x,
+.plan-item .pi-ant,
+.plan-item .pi-sig,
+.herr-tabla [data-del] {
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-mini);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+
+.plan-col .pc-quitar:hover,
+.plan-item .pi-x:hover,
+.herr-tabla [data-del]:hover {
+  background: var(--rojo-claro);
+  color: var(--peligro);
+}
+
+.plan-item .pi-ant:hover:not(:disabled),
+.plan-item .pi-sig:hover:not(:disabled) {
+  background: var(--sec-20);
+  color: var(--title);
+}
+
+.plan-item .pi-ant::before,
+.plan-item .pi-sig::before,
+.plan-item .pi-x::before,
+.plan-col .pc-quitar::before { width: .9rem; height: .9rem; }
+
+#snapPrev,
+#snapNext,
+#btnHoyFin {
+  width: 2.35rem;
+  min-width: 2.35rem;
+  height: 2.35rem;
+  padding: 0;
+}
+
+.dl-zoom button {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-ctrl);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--title);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.dl-zoom button:hover {
+  border-color: var(--border);
+  background: var(--subtle);
+}
+
+#rotPlay,
+#hmPlay {
+  width: 2.35rem;
+  height: 2.35rem;
+  padding: 0;
+}
+
+#rotPlay::before,
+#hmPlay::before { width: .85rem; height: .85rem; }
+
+/* Flecha de cada materia del catálogo (gira al abrirse) y asa de arrastre */
+.materia .flecha {
+  display: inline-grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  font-size: 0;
+  color: var(--muted);
+  transition: transform .3s var(--ease), color .2s;
+  --ico: var(--i-der);
+}
+
+.materia .flecha::before { width: .85rem; height: .85rem; }
+.materia > button:hover .flecha { color: var(--title); }
+
+.plan-item .pi-drag {
+  display: inline-grid;
+  place-items: center;
+  width: .9rem;
+  height: 1.25rem;
+  padding: 0;
+  font-size: 0;
+  letter-spacing: 0;
+  color: var(--muted);
+  --ico: var(--i-arrastre);
+}
+
+.plan-item .pi-drag::before { width: .9rem; height: .9rem; }
+
+@media screen {
+  /* ---------- Distribución ---------- */
+  /* Todo el contenido de un panel arranca en la misma línea que su título */
+  .panel > .titulo { padding-inline: var(--gut); }
+  .panel > .titulo::after { left: var(--gut); right: var(--gut); }
+
+  .buscador,
+  .filtros,
+  .resumen,
+  .ics-barra,
+  .avance-barras,
+  .avance-acciones,
+  .malla2d-cab,
+  .malla2d-detalle,
+  .malla2d-leyenda,
+  .leyenda,
+  .controles-tend,
+  .snap-barra,
+  .gen-lado,
+  .gen-prof,
+  .gen-barra,
+  .herr-tool {
+    padding-inline: var(--gut);
+  }
+
+  .grilla-envoltura { padding: 1rem var(--gut) var(--gut); }
+  .malla { padding: 1rem var(--gut) 1.25rem; }
+  .lienzo { padding: 1rem var(--gut) 1.25rem; }
+  .materia > button { padding-inline: var(--gut); }
+  .grupo { padding-inline: var(--gut); }
+  .snap-lista,
+  .elec-lista,
+  #snapLista,
+  #elecLista { padding-inline: var(--gut); }
+
+  /* Barras de controles: misma altura, mismo espacio y alineadas al centro */
+  .controles-tend,
+  .snap-barra,
+  .avance-acciones,
+  .ics-barra {
+    gap: .75rem 1rem;
+    padding-block: 1rem;
+  }
+
+  .avance-acciones > span { flex: 1 1 22rem; }
+  .avance-barras { gap: 1rem 2rem; padding-block: 1.25rem; }
+
+  /* Generador: barra de generar con «Más opciones» al final de la fila */
+  .gen-barra {
+    gap: .75rem 1.25rem;
+    margin: 0;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .gen-lado { padding-block: 1.5rem; }
+  .gen-prof { padding-block: 1.5rem; border-top: 1px solid var(--border); }
+  .gen-prof-cols { gap: 1.5rem; }
+  #genEstado { padding: 0 var(--gut); }
+
+  .gen-res {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+    gap: 1rem;
+    padding: 1rem var(--gut) var(--gut);
+  }
+
+  /* Planeador: tablero con más aire y columnas algo más anchas */
+  .plan-dashboard {
+    gap: 1rem;
+    padding: 1.25rem var(--gut) 0;
+  }
+
+  .plan-cols {
+    gap: 1rem;
+    padding: 1.25rem var(--gut);
+  }
+
+  .plan-col {
+    min-width: 13.5rem;
+    max-width: 16rem;
+  }
+
+  .plan-item { margin: .5rem .6rem 0; padding: .55rem .6rem; gap: .45rem; }
+  .plan-item .pi-acc { display: flex; flex-direction: column; gap: 0; }
+  .plan-item .pi-acc button { width: 1.4rem; height: 1.4rem; min-height: 0; }
+
+  /* Acciones del plan: construir a la izquierda, deshacer/vaciar/imprimir a la derecha */
+  .plan-acciones {
+    gap: .75rem;
+    padding: 0 var(--gut) var(--gut);
+  }
+
+  .plan-acciones-sep { flex: 1 1 auto; }
+
+  /* Tendencias y Herramientas */
+  .herr-nav {
+    gap: .5rem;
+    padding: 1.25rem var(--gut) 0;
+    border-bottom: 0;
+  }
+
+  .herr-nav button {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .herr-tool { padding-block: 1.5rem; }
+  .es-grid { gap: 1rem; }
+  .hm-ctl { gap: .75rem 1.25rem; }
+
+  .ayuda-plegable { padding: 1rem var(--gut) 0 !important; }
+
+  /* ---------- Esquinas redondeadas ---------- */
+  section.panel,
+  .pie-tarjeta,
+  .encabezado-panel {
+    border-radius: var(--r-panel);
+  }
+
+  /* La cabecera y la rejilla de la línea de tiempo forman una sola caja */
+  .timeline-cabecera { border-radius: var(--r-panel) var(--r-panel) 0 0; }
+  .timeline-grid { border-radius: 0 0 var(--r-panel) var(--r-panel); }
+
+  .gen-card,
+  .plan-recomendadas,
+  .plan-inspector,
+  .plan-col,
+  .es-card,
+  .priv-gate,
+  .herr-tabla-w,
+  .herr-res,
+  .herr-cifras,
+  .es-lienzo,
+  .rot-grid canvas,
+  .dl-mapa,
+  .gen-lista,
+  .gen-rejilla,
+  .malla2d-detalle,
+  #avisoConflicto:not(:empty),
+  .vacio,
+  .snap-nada,
+  .gen-vacio,
+  .herr-vacio,
+  .plan-col .pc-vacia,
+  .lienzo canvas {
+    border-radius: var(--r-card);
+  }
+
+  .grilla {
+    overflow: hidden;
+    border-radius: var(--r-card);
+  }
+
+  .gen-rejilla,
+  .gen-lista,
+  .herr-tabla-w,
+  .herr-cifras,
+  .dl-mapa,
+  .gen-card,
+  .plan-col {
+    overflow: hidden;
+  }
+
+  .malla2d-detalle {
+    margin: 1rem var(--gut) 0;
+    border: 1px solid var(--border);
+  }
+
+  /* Controles */
+  .btnAdd,
+  .btn-ics,
+  .ics-barra button,
+  .avance-acciones button,
+  .gen-opciones button,
+  .gen-prof-add button,
+  .cmp-btn,
+  .gen-card .usar,
+  .plan-acciones button,
+  .plan-dash-cab button,
+  .plan-col .pc-vergen,
+  .snap-barra button,
+  .elec-ver,
+  .herr-acc button,
+  .malla2d-controles button,
+  .malla2d-detalle button,
+  .resp-btn,
+  .estado button,
+  .controles-tend .fechas button,
+  .hm-dias button,
+  #barraMovil button,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    border-radius: var(--r-ctrl);
+  }
+
+  /* Grupos de botones: la caja se redondea y los botones quedan rectos dentro */
+  .controles-tend .modo {
+    overflow: hidden;
+    border-radius: var(--r-ctrl);
+  }
+
+  .controles-tend .modo button { border-radius: 0; }
+
+  /* Pestañas de herramientas como segmentos sueltos */
+  .herr-nav button { border-radius: var(--r-ctrl); }
+
+  /* Chips, materias e ítems */
+  .resumen .chip,
+  .gen-chip,
+  .plan-rec,
+  .malla .caja,
+  .plan-item,
+  .gen-lista label {
+    border-radius: var(--r-chip);
+  }
+
+  .gen-lista label { border-radius: 0; }
+
+  .cupos,
+  .sello,
+  .dem,
+  .gen-card ul .comp,
+  .bloque,
+  .gen-mini .mses,
+  .resumen .chip i,
+  .gen-chip i,
+  .plan-col .pc-cab .pc-dot,
+  .malla .caja.en-plan::after,
+  .leyenda i,
+  .gen-card ul li i {
+    border-radius: var(--r-mini);
+  }
+
+  .resumen .chip i,
+  .gen-chip i,
+  .gen-card ul li i,
+  .plan-col .pc-cab .pc-dot { border-radius: 2px; }
+
+  .gen-mini { border-radius: var(--r-chip); overflow: hidden; }
+  .barra .riel,
+  .barra .relleno,
+  .plan-col .pc-progreso,
+  .plan-col .pc-progreso i { border-radius: 99px; }
+
+  /* Plan: el borde superior de color convive con las esquinas redondeadas */
+  .plan-col { border-top-width: 3px; }
+}
+
+@media screen and (max-width: 600px) {
+  :root { --gut: 1rem; }
+  /* Acciones del título: el dato arriba y los botones repartidos en filas parejas */
+  .titulo-acciones .dato { flex-basis: 100%; }
+  .titulo-acciones .btn-ics { flex: 1 1 9rem; justify-content: center; }
+  .plan-acciones > button,
+  .plan-acciones .plan-tope { flex: 1 1 9rem; justify-content: center; }
+  .plan-acciones-sep { display: none; }
+}
+
+/* =====================================================================
+   Una sola página con secciones abiertas (sin recuadros) y portada compacta
+   ===================================================================== */
+
+/* ---------- Portada compacta con resumen ---------- */
+.portada {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 2rem clamp(2rem, 5vw, 4.5rem);
+  max-width: var(--ancho);
+  margin: 0 auto clamp(3.5rem, 7vw, 5rem);
+  padding: calc(var(--header-h) + clamp(2.5rem, 6vw, 4.5rem)) var(--pad-x) 0;
+}
+
+.portada .etq-seccion { margin-bottom: 1rem; }
+
+.portada-titulo {
+  max-width: 13ch;
+  margin: 0;
+  color: var(--title);
+  font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -.05em;
+  line-height: 1;
+}
+
+.portada .sub {
+  max-width: 36rem;
+  margin: 1.1rem 0 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.portada-cifras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+
+/* Cada cifra es un acceso a su sección (las tarjetas de estadísticas de Wordtex) */
+.cifra {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: .4rem;
+  min-height: 8.25rem;
+  padding: 1rem 1.25rem 1.1rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--sec-10);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color .3s, background-color .3s;
+}
+
+.cifra::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .6s var(--ease);
+}
+
+.cifra:hover,
+.cifra:focus-visible {
+  border-color: color-mix(in srgb, var(--border) 50%, var(--fg));
+  background: var(--sec-20);
+}
+
+.cifra:hover::before,
+.cifra:focus-visible::before { transform: scaleX(1); }
+
+.cifra-etq {
+  position: absolute;
+  top: .95rem;
+  left: 1.25rem;
+  color: var(--muted);
+  font: 400 .75rem var(--fuente-mono);
+}
+
+.cifra-num {
+  background: linear-gradient(to bottom, var(--title) 0%, color-mix(in srgb, var(--fg) 55%, transparent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1;
+  -webkit-text-fill-color: transparent;
+}
+
+.cifra-pie {
+  overflow: hidden;
+  color: var(--muted);
+  font: 400 .75rem var(--fuente-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media screen {
+  /* ---------- Secciones abiertas ---------- */
+  /* Cada sección se apoya directamente sobre la página: título grande con su
+     regla de acento, como «Asignaturas» en Wordtex. Las cajas quedan solo para
+     lo que de verdad es una tarjeta (grilla, opciones, columnas del plan…). */
+  .marco {
+    row-gap: clamp(4rem, 8vw, 6rem);
+    column-gap: clamp(1.5rem, 3vw, 2.5rem);
+    padding-top: 0;
+  }
+
+  section.panel {
+    --gut: 0px;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  section.panel::before { display: none; }
+
+  section.panel:hover {
+    border: 0;
+    box-shadow: none;
+  }
+
+  section.panel > .titulo {
+    align-items: flex-end;
+    margin-bottom: 1.5rem;
+    padding: 0 0 1.25rem;
+    border: 0;
+    background: transparent;
+  }
+
+  section.panel > .titulo::after {
+    right: 0;
+    left: 0;
+    background: linear-gradient(to right, var(--accent) 0 4rem, var(--border) 4rem 100%);
+  }
+
+  section.panel > .titulo h2 {
+    color: var(--title);
+    font-size: clamp(1.85rem, 3.4vw, 2.85rem);
+    font-weight: 500;
+    letter-spacing: -.045em;
+    line-height: 1.02;
+  }
+
+  section.panel > .titulo h2::before {
+    margin-bottom: .8rem;
+    font-size: .875rem;
+  }
+
+  #panelMaterias { align-self: start; }
+
+  #panelMaterias > .titulo h2,
+  #panelHorario > .titulo h2 {
+    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  }
+
+  /* Bandas internas: sin fondos ni separadores de caja, solo aire */
+  .buscador,
+  .filtros,
+  .resumen,
+  .ics-barra,
+  .avance-barras,
+  .avance-acciones,
+  .controles-tend,
+  .snap-barra,
+  .malla2d,
+  .malla2d-cab,
+  .malla2d-leyenda,
+  .leyenda,
+  .herr-nav,
+  .herr-tool,
+  .gen-lado,
+  .gen-prof,
+  .gen-barra {
+    border: 0;
+    background: transparent;
+  }
+
+  .buscador { padding: 0 0 .75rem; }
+  .filtros { padding: 0 0 1rem; }
+  .resumen { padding: 0 0 1rem; }
+  .avance-barras { padding: 0 0 1.25rem; }
+  .avance-acciones { padding: 0 0 1.25rem; }
+  .malla2d-cab { padding: 1.5rem 0 .5rem; }
+  .malla2d-detalle { margin: 1rem 0 0; }
+  .malla { padding: 1.25rem 0; }
+  .malla2d-leyenda { padding: .5rem 0; }
+  .leyenda { padding: .5rem 0 0; }
+  .grilla-envoltura { padding: 0; }
+  .lienzo { padding: 0; }
+  .controles-tend { padding: 0 0 1.25rem; }
+  .snap-barra { padding: 1rem 0; }
+  .herr-nav { padding: 0; }
+  .herr-tool { padding: 1.75rem 0 0; }
+  .ayuda-plegable { padding: 0 0 1rem !important; }
+  .plan-dashboard { padding: 0; }
+  .plan-cols { padding: 1.25rem 0; }
+  .plan-acciones { padding: 0; }
+  #genEstado { padding: 0; }
+  .gen-res { padding: 1rem 0 0; }
+
+  /* Lo que se desplaza por dentro sí lleva marco */
+  #listaMaterias,
+  .lienzo,
+  .snap-lista,
+  .elec-tendencia,
+  .malla-scroll {
+    border: 1px solid var(--border);
+    border-radius: var(--r-card);
+  }
+
+  #listaMaterias { overflow: auto; }
+  .materia:last-child { border-bottom: 0; }
+  .lienzo { padding: 1rem 1.25rem; }
+  .elec-tendencia { padding: 1rem 1.25rem .5rem; margin-bottom: 1rem; }
+  .snap-lista { padding: .5rem 1.25rem; }
+  .materia > button,
+  .grupo { padding-inline: 1.1rem; }
+  .malla-scroll { background: color-mix(in srgb, var(--card) 50%, transparent); }
+  .malla { padding: 1.25rem; }
+
+  /* Generador: dos columnas separadas por aire en vez de una línea */
+  .gen-cols {
+    gap: 2rem clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .gen-lado { padding: 0; }
+  .gen-prof { padding: 2rem 0 0; }
+  .gen-barra { padding: 2rem 0 1rem; }
+
+  /* Herramientas: pestañas internas como una fila de botones */
+  .herr-nav button { border-bottom: 1px solid var(--border); }
+}
+
+/* ---------- Responsive de la portada y las secciones ---------- */
+@media (max-width: 980px) {
+  .portada {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .portada {
+    margin-bottom: 3rem;
+    padding-top: calc(var(--header-h) + 2rem);
+  }
+
+  .portada-cifras { gap: .5rem; }
+
+  .cifra {
+    min-height: 7rem;
+    padding: .85rem 1rem .95rem;
+  }
+
+  .cifra-etq { top: .8rem; left: 1rem; }
+  .cifra-pie { white-space: normal; }
+}
+
+/* En la página única, todo lo que no es el par catálogo + horario ocupa el ancho completo */
+#panelGenerador,
+#panelAvance,
+#panelPlaneador,
+#panelTendencias,
+#panelHerramientas {
+  grid-column: 1 / -1;
+}
+
+/* El estado de los datos se reduce al punto de color (y «reintentar» si falla):
+   la fecha de la última lectura ya aparece en la portada, en «Cupos». */
+.estado { font-size: 0; }
+.estado .punto { margin-right: 0; }
+.estado button { font-size: .7rem; }
+@media (min-width: 981px) {
+  .head-top { flex-wrap: nowrap; }
+  .nav-izq { min-width: 0; flex: 1 1 auto; }
+  .tabs { min-width: 0; }
+}
+
+/* Sin la caja, nada de una sección debe ensanchar la página en el celular */
+@media screen {
+  section.panel { min-width: 0; overflow-x: clip; }
+  .leyenda span,
+  .malla2d-leyenda span { white-space: normal; flex-wrap: wrap; }
+}
+
+@media screen and (max-width: 760px) {
+  section.panel > .titulo { align-items: flex-start; }
+}
+
+/* ---------- Fondo sencillo ---------- */
+/* Solo dos cosas: un tinte morado muy leve arriba que se funde con el negro,
+   y una rejilla de puntos tenue y pareja. Sin brillos sueltos ni grano. Las
+   tarjetas y los campos son opacos, así los puntos no se ven a través. */
+.fondo-deco {
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 7%, var(--fondo)) 0, var(--fondo) 38rem);
+}
+
+html[data-tema="claro"] .fondo-deco {
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 4%, var(--fondo)) 0, var(--fondo) 30rem);
+}
+
+.fondo-reticula {
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--lineas) 9%, transparent) 1px, transparent 1.3px) 0 0 / 28px 28px;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+html[data-tema="claro"] .fondo-reticula {
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--lineas) 11%, transparent) 1px, transparent 1.3px) 0 0 / 28px 28px;
+}
+
+.fondo-brillo,
+.fondo-grano {
+  display: none;
+}
+
+/* Superficies opacas sobre el fondo */
+.cifra,
+#listaMaterias,
+.grilla,
+.lienzo,
+.snap-lista,
+.elec-tendencia,
+.malla-scroll,
+.malla2d-detalle,
+.gen-card,
+.gen-lista,
+.plan-col,
+.plan-recomendadas,
+.plan-inspector,
+.es-card,
+.herr-tabla-w,
+.herr-res,
+.resumen .chip,
+.gen-chip,
+.timeline-cabecera,
+.timeline-grid,
+.pie-tarjeta {
+  background-color: var(--surface);
+}
+
+.cifra:hover,
+.cifra:focus-visible,
+.gen-card:hover,
+.gen-card.en-cmp { background-color: var(--subtle); }
+.gen-card.puesto { background-color: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  background-color: var(--surface);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):hover,
+select:hover,
+textarea:hover,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+select:focus,
+textarea:focus {
+  background-color: var(--subtle);
+}
+
+.btnAdd.quitar,
+.btn-ics,
+.ics-barra button,
+.avance-acciones button,
+.gen-opciones button,
+.gen-prof-add button,
+.cmp-btn,
+.plan-acciones button:not(.primario),
+.plan-dash-cab button,
+.plan-col .pc-vergen,
+.snap-barra button,
+.elec-ver,
+.herr-acc button:not(.pri),
+.malla2d-controles button,
+.estado button,
+.controles-tend .modo,
+.herr-nav button {
+  background-color: var(--surface);
+}
+
+/* El color de fondo vive en <html>: así el body no tapa la capa decorativa
+   (.fondo-deco va detrás de todo con z-index -1). */
+html { background: var(--fondo); }
+body { background: transparent; }
+
+@media screen {
+  .malla2d-detalle { padding: 1rem 1.25rem; }
+  .malla-scroll { margin-top: 1rem; }
+}
+
+/* ---------- Fondo: solo un degradado tenue ---------- */
+/* Sin puntos ni brillos: morado muy suave arriba a la izquierda que pasa por
+   el negro y termina en un azul apenas visible abajo a la derecha. Va fijo
+   detrás de todo, así el degradado no se estira con lo largo de la página. */
+.fondo-reticula { display: none; }
+
+.fondo-deco,
+html[data-tema="claro"] .fondo-deco {
+  background:
+    linear-gradient(155deg,
+      color-mix(in srgb, var(--accent) 11%, var(--fondo)) 0%,
+      var(--fondo) 45%,
+      var(--fondo) 60%,
+      color-mix(in srgb, #0593f9 7%, var(--fondo)) 100%);
+}
+
+html[data-tema="claro"] .fondo-deco {
+  background:
+    linear-gradient(155deg,
+      color-mix(in srgb, var(--accent) 6%, var(--fondo)) 0%,
+      var(--fondo) 45%,
+      var(--fondo) 60%,
+      color-mix(in srgb, #0593f9 5%, var(--fondo)) 100%);
+}
+
+/* ---- Barrita del índice por docente (sin texto a propósito) ----
+   Pista corta junto al nombre; el relleno es --v (0-100 %). */
+.ind-doc {
+  display: inline-block;
+  position: relative;
+  width: 2.25rem;
+  height: 4px;
+  margin-left: .45rem;
+  vertical-align: middle;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fg) 14%, transparent);
+  overflow: hidden;
+}
+.ind-doc::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--v, 0%);
+  border-radius: inherit;
+  background: var(--accent);
+}
+.gen-chip .ind-doc { margin-right: .1rem; }
+@media print { .ind-doc { display: none; } }

@@ -15,46 +15,50 @@
    corre al instante y usa funciones y estado definidos en los archivos anteriores.
    ========================================================================== */
 
-/* ================= Navegación por pestañas =================
-   Una sola vista visible a la vez. El catálogo de asignaturas se queda fijo
-   en las vistas donde se usa (armar el horario a mano y elegir candidatas), y
-   se retira en las panorámicas (la malla y las gráficas de cupos), que
-   agradecen todo el ancho. */
+/* ================= Navegación por secciones =================
+   Todo vive en una sola página: Horario (con el catálogo al lado), Generador,
+   Mi avance, Planear, Tendencias y Herramientas, una sección tras otra. Los
+   enlaces de la barra superior bajan hasta cada sección y se resaltan solos
+   según la que esté en pantalla. irA() conserva su nombre porque el resto de
+   la planilla lo llama (p. ej. «Usar este horario» o «Ver horarios posibles»).
+   Los nombres viejos del hash (#horario, #generador, #cupos, #herramientas)
+   siguen funcionando, así los enlaces compartidos no se rompen. */
 const VISTAS = {
-  horario:   {paneles:["#panelHorario","#panelAvance","#panelPlaneador"], lado:true },
-  generador: {paneles:["#panelGenerador"],              lado:false},
-  cupos:     {paneles:["#panelTendencias"],             lado:false},
-  herramientas: {paneles:["#panelHerramientas"],         lado:false}
+  horario:      {panel:"#panelHorario"},
+  generador:    {panel:"#panelGenerador"},
+  avance:       {panel:"#panelAvance"},
+  plan:         {panel:"#panelPlaneador"},
+  cupos:        {panel:"#panelTendencias"},
+  herramientas: {panel:"#panelHerramientas"}
 };
 let vistaActual = "horario";
 
-function irA(v, {foco=false, guardar=true}={}){
+function marcarVista(v){
+  vistaActual = v;
+  document.querySelectorAll(".tabs button").forEach(b=>{
+    if(b.dataset.vista===v) b.setAttribute("aria-current","true");
+    else b.removeAttribute("aria-current");
+  });
+}
+
+function irA(v, {foco=false, guardar=true, desplazar=true}={}){
   v = String(v||"").split("/")[0];
   if(!VISTAS[v]) v = "horario";
   const cambioDeVista = v !== vistaActual;
-  vistaActual = v;
-  for(const [k,cfg] of Object.entries(VISTAS))
-    for(const sel of cfg.paneles) $(sel).hidden = (k!==v);
-  document.querySelectorAll(".tabs button").forEach(b=>{
-    const act = b.dataset.vista===v;
-    b.setAttribute("aria-selected", act ? "true" : "false");
-    b.tabIndex = act ? 0 : -1;
-    if(act && foco) b.focus();
-  });
-  $(".marco").classList.toggle("ancho", !VISTAS[v].lado);
-  if(guardar){
-    try{ localStorage.setItem("vistaUNAL", v); }catch(e){}
-    if(location.hash.slice(1).split("/")[0] !== v) history.replaceState(null,"","#"+v);
+  marcarVista(v);
+  const panel = $(VISTAS[v].panel);
+  if(desplazar && panel){
+    const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    panel.scrollIntoView({behavior: suave ? "smooth" : "auto", block:"start"});
   }
-  // El lienzo de Chart.js mide mal si nace oculto: hay que redibujarlo al mostrarlo
-  if(v==="cupos") pintarGrafico();
-  if(v==="herramientas" && !$("#herrDelta").hidden) dlCargar();
-  if(v==="herramientas" && !$("#herrCal").hidden) privAbrir("herrCal","hmIniciar");
-  if(v==="herramientas" && !$("#herrMov").hidden) privAbrir("herrMov","movIniciar");
-  if(v==="herramientas" && !$("#herrPob").hidden) privAbrir("herrPob","pobIniciar");
+  if(foco && panel){
+    const h = panel.querySelector(".titulo h2");
+    if(h){ h.tabIndex = -1; h.focus({preventScroll:true}); }
+  }
+  if(guardar && location.hash.slice(1).split("/")[0] !== v) history.replaceState(null,"","#"+v);
   actualizarInsignias();
   if(cambioDeVista && typeof gtag === "function"){
-    // pageview virtual: cada pestaña se cuenta como una "página" propia
+    // pageview virtual: cada sección se cuenta como una "página" propia
     gtag('event', 'page_view', {
       page_title: `Planilla de horario · ${v}`,
       page_location: location.origin + location.pathname + "#" + v,
@@ -62,6 +66,15 @@ function irA(v, {foco=false, guardar=true}={}){
     });
     evento('cambio_vista', {vista: v});
   }
+}
+
+/* Herramientas pesadas (plano del campus, mapa de calor…): se preparan la
+   primera vez que su sección aparece en pantalla, no al cargar la página. */
+function prepararHerramientaVisible(){
+  if(!$("#herrDelta").hidden) dlCargar();
+  if(!$("#herrCal").hidden) privAbrir("herrCal","hmIniciar");
+  if(!$("#herrMov").hidden) privAbrir("herrMov","movIniciar");
+  if(!$("#herrPob").hidden) privAbrir("herrPob","pobIniciar");
 }
 
 /* Contadores en las pestañas, para saber qué hay en cada una sin entrar. */
@@ -74,24 +87,49 @@ function actualizarInsignias(){
   $("#bdgCupos").textContent     = "";
 }
 
-(function pestanas(){
+(function secciones(){
   const botones = [...document.querySelectorAll(".tabs button")];
   botones.forEach(b=>b.addEventListener("click", ()=>irA(b.dataset.vista)));
-  // Flechas, Inicio y Fin, como manda el patrón de tablist
-  $(".tabs").addEventListener("keydown", e=>{
-    const i = botones.findIndex(b=>b.dataset.vista===vistaActual);
-    let j = null;
-    if(e.key==="ArrowRight") j = (i+1)%botones.length;
-    else if(e.key==="ArrowLeft") j = (i-1+botones.length)%botones.length;
-    else if(e.key==="Home") j = 0;
-    else if(e.key==="End") j = botones.length-1;
-    if(j===null) return;
-    e.preventDefault(); irA(botones[j].dataset.vista, {foco:true});
-  });
   window.addEventListener("hashchange", ()=>irA(location.hash.slice(1), {guardar:false}));
-  let inicial = location.hash.slice(1).split("/")[0];
-  if(!VISTAS[inicial]){ try{ inicial = localStorage.getItem("vistaUNAL"); }catch(e){} }
-  irA(inicial || "horario", {guardar:false});
+
+  // Resalta en la barra la sección que ocupa el centro de la pantalla
+  const IO = window.IntersectionObserver;
+  if(IO){
+    const porPanel = new Map(Object.entries(VISTAS).map(([k,c])=>[$(c.panel),k]));
+    const espia = new IO(ents=>{
+      for(const en of ents) if(en.isIntersecting) marcarVista(porPanel.get(en.target));
+    }, {rootMargin:"-45% 0px -50% 0px"});
+    porPanel.forEach((_,el)=>{ if(el) espia.observe(el); });
+
+    // Herramientas se prepara la primera vez que se asoma
+    const herr = $("#panelHerramientas");
+    const verHerr = new IO(ents=>{
+      if(ents.some(en=>en.isIntersecting)){ verHerr.disconnect(); prepararHerramientaVisible(); }
+    }, {rootMargin:"200px 0px"});
+    verHerr.observe(herr);
+  } else {
+    prepararHerramientaVisible();
+  }
+
+  // Con un #seccion en el enlace, la página abre ahí; sin él, arriba.
+  const inicial = location.hash.slice(1).split("/")[0];
+  if(VISTAS[inicial]){
+    setTimeout(()=>irA(inicial, {guardar:false}), 60);
+    // Al llegar los datos las secciones de arriba crecen y la de destino se
+    // corre: se vuelve a bajar una vez, salvo que la persona ya se haya movido.
+    let movio = false;
+    const marcarMovio = ()=>{ movio = true; };
+    ["wheel","touchmove","keydown"].forEach(t=>window.addEventListener(t, marcarMovio, {once:true, passive:true}));
+    const info = $("#infoSnapshots");
+    if(info && window.MutationObserver){
+      const obs = new window.MutationObserver(()=>{
+        obs.disconnect();
+        setTimeout(()=>{ if(!movio) irA(inicial, {guardar:false}); }, 150);
+      });
+      obs.observe(info, {childList:true, characterData:true, subtree:true});
+    }
+  }
+  else marcarVista("horario");
 })();
 
 
@@ -386,7 +424,7 @@ window.addEventListener("afterprint", ()=>{ document.title = TITULO_ORIGINAL; })
         if(top < t+hh && t < top+h) choca = true;
       });
       const d = document.createElement("div"); d.className = "bloque fantasma"+(choca?" choque":"");
-      d.style.top = top+"%"; d.style.height = h+"%"; d.style.borderColor = color; d.style.color = color;
+      d.style.top = top+"%"; d.style.height = h+"%"; d.style.setProperty("--c", color);
       d.innerHTML = `<b>${mat.nombre}</b><span class="mono">${deMin(s.ini)}–${deMin(s.fin)}</span>`;
       col.appendChild(d);
     }

@@ -21,7 +21,8 @@
   "use strict";
 
   /* ---------------- Color de los semestres del plan (OKLCH) ---------------- */
-  const GRADIENTE_PLAN = { h0: 135, h1: 308, L: 0.60, C: 0.19 };
+  // Del azul de Wordtex (h≈240) al fucsia (h≈330), pasando por el morado del acento
+  const GRADIENTE_PLAN = { h0: 240, h1: 330, L: 0.62, C: 0.19 };
 
   /* OKLCH -> RGB lineal (sin recortar). Devuelve [r,g,b] que pueden salirse de
      [0,1] si el color no cabe en la pantalla; de eso se encarga colorPlan(). */
