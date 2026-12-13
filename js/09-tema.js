@@ -47,6 +47,8 @@
     HTML.setAttribute("data-tema", temaValido);
     if (META_COLOR) META_COLOR.setAttribute("content", THEME_COLORS[temaValido]);
     actualizarControlTema(temaValido);
+    // Aviso para lo que se dibuja con colores fijos (gráficas de Chart.js)
+    document.dispatchEvent(new window.CustomEvent("temacambiado", { detail: { tema: temaValido } }));
   }
 
   function toggleTema() {

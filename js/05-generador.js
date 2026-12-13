@@ -562,7 +562,7 @@ function pintarProfesores(){
     for(const nombre of set){
       const ch = document.createElement("span"); ch.className = "gen-chip";
       const n = gruposDeDocente(nombre);
-      ch.innerHTML = `${esc(nombre)} <span class="n" title="Grupos suyos entre las materias elegidas">${n} gr.</span>`+
+      ch.innerHTML = `${esc(nombre)}${barraDocente(nombre)} <span class="n" title="Grupos suyos entre las materias elegidas">${n} gr.</span>`+
         `<button type="button" aria-label="Quitar a ${esc(nombre)}">✕</button>`;
       ch.querySelector("button").addEventListener("click", ()=>{
         set.delete(nombre); $("#profMsg").textContent = "";
@@ -831,16 +831,17 @@ function pintarDocentes(){
     const n=f.nombre.length>34? f.nombre.slice(0,32)+"…" : f.nombre;
     return `${n} · ${Math.round(f.ocup*100)}%`;
   });
+  temaGraficas();
   grafico=new Chart(ctx,{
     type:"bar",
     data:{labels:et, datasets:[
-      {label:"Inscritos (aprox.)", data:filas.map(f=>f.inscritos), backgroundColor:"#2B5DA8"},
-      {label:"Cupos disponibles", data:filas.map(f=>f.actual), backgroundColor:"#B7CDBB"}
+      {label:"Inscritos (aprox.)", data:filas.map(f=>f.inscritos), backgroundColor:colorTema("--accent")},
+      {label:"Cupos disponibles", data:filas.map(f=>f.actual), backgroundColor:colorTema("--sec-30")}
     ]},
     options:{
       indexAxis:"y", maintainAspectRatio:false, animation:false,
       plugins:{
-        legend:{labels:{font:{family:"Archivo", size:11}, boxWidth:14}},
+        legend:{labels:{font:{family:"Inter", size:11}, boxWidth:14}},
         tooltip:{callbacks:{
           afterBody:its=>{
             const f=filas[its[0].dataIndex];
@@ -852,9 +853,9 @@ function pintarDocentes(){
         }}
       },
       scales:{
-        x:{stacked:true, beginAtZero:true, title:{display:true, text:"Cupos", font:{family:"Archivo", size:11}},
-           ticks:{font:{family:"IBM Plex Mono", size:10}, precision:0}, grid:{color:"#EEF2EA"}},
-        y:{stacked:true, ticks:{font:{family:"Archivo", size:11}}, grid:{display:false}}
+        x:{stacked:true, beginAtZero:true, title:{display:true, text:"Cupos", font:{family:"Inter", size:11}},
+           ticks:{font:{family:"IBM Plex Mono", size:10}, precision:0}},
+        y:{stacked:true, ticks:{font:{family:"Inter", size:11}}, grid:{display:false}}
       }
     }
   });
@@ -1045,12 +1046,13 @@ function pintarGraficoElectivas(){
   }
   msjGraficoElectivas(null);
 
+  temaGraficas();
   graficoElectivas = new Chart(ctx, {
     type: "line",
     data: {datasets: [{
       label: "Total de cupos en electivas",
       data: serie.map(p=>({x:+p.t, y:p.cupos, n:p.n})),
-      borderColor: "#8A4FBF", backgroundColor: "#8A4FBF29",
+      borderColor: colorTema("--acento-fuerte"), backgroundColor: colorTema("--acento-suave"),
       tension:.2, pointRadius: serie.length>60?0:2, borderWidth:2, fill:true
     }]},
     options: {
@@ -1067,9 +1069,9 @@ function pintarGraficoElectivas(){
         x:{type:"linear",
            ticks:{font:{family:"IBM Plex Mono", size:10}, maxRotation:0, autoSkip:true, maxTicksLimit:8,
                   callback:v=>new Date(v).toLocaleDateString("es-CO",{timeZone:"America/Bogota", day:"2-digit", month:"short"})},
-           grid:{color:"#EEF2EA"}},
-        y:{beginAtZero:true, title:{display:true, text:"Cupos disponibles", font:{family:"Archivo", size:11}},
-           ticks:{font:{family:"IBM Plex Mono", size:10}, precision:0}, grid:{color:"#E4EADF"}}
+           },
+        y:{beginAtZero:true, title:{display:true, text:"Cupos disponibles", font:{family:"Inter", size:11}},
+           ticks:{font:{family:"IBM Plex Mono", size:10}, precision:0}}
       }
     }
   });
@@ -1111,6 +1113,7 @@ function pintarGrafico(){
   if(grafico) grafico.destroy();
   if(!datasets.length){ grafico=null; return; }
   const vent=ventana();
+  temaGraficas();
   grafico=new Chart(ctx,{
     type:"line",
     data:{datasets},
@@ -1118,7 +1121,7 @@ function pintarGrafico(){
       maintainAspectRatio:false, animation:false,
       interaction:{mode:"nearest", intersect:false},
       plugins:{
-        legend:{labels:{font:{family:"Archivo", size:11}, boxWidth:14}},
+        legend:{labels:{font:{family:"Inter", size:11}, boxWidth:14}},
         tooltip:{callbacks:{
           title:its=>fmtFecha(new Date(its[0].parsed.x)),
           label:c=>` ${c.dataset.label}: ${c.parsed.y} cupos` + (c.raw && c.raw.anc ? ` (sin lecturas en el rango; \u00faltima: ${fmtFecha(new Date(c.raw.anc))})` : "")
@@ -1128,9 +1131,9 @@ function pintarGrafico(){
         x:{type:"linear", min:vent.desde, max:vent.hasta,
            ticks:{font:{family:"IBM Plex Mono", size:10}, maxRotation:60, autoSkip:true, maxTicksLimit:10,
                   callback:fmtEje},
-           grid:{color:"#EEF2EA"}},
-        y:{beginAtZero:true, title:{display:true, text:"Cupos disponibles", font:{family:"Archivo", size:11}},
-           ticks:{font:{family:"IBM Plex Mono", size:10}, precision:0}, grid:{color:"#E4EADF"}}
+           },
+        y:{beginAtZero:true, title:{display:true, text:"Cupos disponibles", font:{family:"Inter", size:11}},
+           ticks:{font:{family:"IBM Plex Mono", size:10}, precision:0}}
       }
     }
   });

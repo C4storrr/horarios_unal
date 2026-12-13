@@ -140,7 +140,7 @@ function pintarSnapshots(){
     const cab = document.createElement("button");
     cab.type = "button"; cab.className = "snap-cab";
     cab.title = "Ver la tendencia de esta asignatura";
-    cab.innerHTML = `<i style="background:${MATERIAS.has(m.cod)?colorDe(m.cod):"#B7CDBB"}"></i>` +
+    cab.innerHTML = `<i style="background:${MATERIAS.has(m.cod)?colorDe(m.cod):"var(--muted)"}"></i>` +
       `<b>${nombreDe(m.cod)}</b>` +
       `<span class="tot ${signo}">${m.neto>0?"+":""}${m.neto} cupos</span>`;
     cab.addEventListener("click", ()=>{
