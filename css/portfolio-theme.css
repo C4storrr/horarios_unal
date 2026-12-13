@@ -154,7 +154,14 @@ html {
 body {
   min-height: 100vh;
   overflow-x: clip;
-  background: var(--fondo);
+  background:
+    radial-gradient(ellipse 85% 62% at -10% -5%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 68%),
+    radial-gradient(ellipse 72% 58% at 110% 42%, color-mix(in srgb, var(--azul-seleccion) 13%, transparent), transparent 72%),
+    linear-gradient(145deg,
+      color-mix(in srgb, var(--fondo) 92%, var(--accent)) 0%,
+      var(--fondo) 44%,
+      color-mix(in srgb, var(--fondo) 95%, var(--azul-seleccion)) 100%);
+  background-attachment: fixed;
   color: var(--text);
   font-family: var(--fuente-ui);
   font-size: .9375rem;
@@ -243,8 +250,8 @@ section.panel[hidden],
 
 /* ---------- Fondo con profundidad ---------- */
 /* Capa fija detrás de todo: retícula que se desvanece hacia los bordes, tres
-   brillos difusos (morado y azul) y un grano fino para quitarle lo «plano» al
-   negro. Es puramente decorativa. */
+   brillos difusos verdes y azules, y un grano fino. El degradado base también
+   vive en body para que siga visible aunque el navegador aísle z-index:-1. */
 .fondo-deco {
   position: fixed;
   inset: 0;
@@ -4264,6 +4271,8 @@ body:has(.menu-overlay.abierto) #barraMovil {
    ===================================================================== */
 
 /* ---------- Portada compacta con resumen ---------- */
+body[data-vista]:not([data-vista="horario"]) .portada { display: none; }
+
 .portada {
   position: relative;
   display: grid;
