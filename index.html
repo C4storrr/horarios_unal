@@ -54,14 +54,14 @@
   --sombra:0 1px 2px rgba(24,39,32,.08), 0 4px 14px rgba(24,39,32,.06);
   /* Tipografía de los encabezados de día del horario. Cambia aquí para
      probar otra: cualquier fuente de Google Fonts sirve. */
-  --fuente-dias:"Bebas Neue","Archivo",sans-serif;
+  --fuente-dias:"Bebas Neue","Inter",sans-serif;
 }
 *{box-sizing:border-box; margin:0; padding:0}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important; animation:none!important} }
 
 body{
-  font-family:"Archivo", system-ui, sans-serif;
+  font-family:"Inter", system-ui, sans-serif;
   background:
     linear-gradient(var(--cuadricula) 1px, transparent 1px) 0 0/100% 28px,
     linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px) 0 0/28px 100%,
@@ -117,7 +117,7 @@ section.panel{
 /* ---------- Buscador y lista de materias ---------- */
 .buscador{padding:12px 16px; border-bottom:1px solid var(--cuadricula)}
 .buscador input{
-  width:100%; font:500 .95rem "Archivo",sans-serif; color:var(--tinta);
+  width:100%; font:500 .95rem "Inter",sans-serif; color:var(--tinta);
   padding:10px 12px; border:1.5px solid var(--cuadricula); border-radius:var(--radio);
   background:var(--papel); outline:none;
 }
@@ -145,7 +145,7 @@ section.panel{
   border-top:1px dashed var(--cuadricula)}
 .multi-aviso b{font-weight:700}
 .fam-cab{display:flex; justify-content:space-between; align-items:baseline; gap:8px;
-  padding:6px 16px 4px; font:700 .7rem "Archivo",sans-serif; letter-spacing:.1em; text-transform:uppercase;
+  padding:6px 16px 4px; font:700 .7rem "Inter",sans-serif; letter-spacing:.1em; text-transform:uppercase;
   color:var(--tinta-suave); background:var(--blanco); border-top:1px solid var(--cuadricula)}
 .fam-cab span{font-family:"IBM Plex Mono",monospace; font-size:.66rem; font-weight:500; letter-spacing:0; text-transform:none}
 .bloque .etq{display:block; font-size:.6rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; opacity:.9}
@@ -177,7 +177,7 @@ section.panel{
 .vel.sube{color:var(--verde)}
 .spark{width:84px; height:22px}
 .btnAdd{
-  font:600 .78rem "Archivo",sans-serif; letter-spacing:.04em;
+  font:600 .78rem "Inter",sans-serif; letter-spacing:.04em;
   border:1.5px solid var(--azul); color:var(--azul); background:var(--blanco);
   border-radius:var(--radio); padding:5px 12px; cursor:pointer;
 }
@@ -220,7 +220,7 @@ section.panel{
 }
 .ics-barra input[type="date"]:focus{outline:none; border-color:var(--azul)}
 .ics-barra button{
-  font:600 .76rem "Archivo",sans-serif; padding:6px 12px; cursor:pointer;
+  font:600 .76rem "Inter",sans-serif; padding:6px 12px; cursor:pointer;
   border:1.5px solid var(--tinta); border-radius:var(--radio); background:var(--tinta); color:var(--papel);
 }
 .ics-barra button:hover{opacity:.88}
@@ -262,12 +262,12 @@ section.panel{
 /* ---------- Tendencias ---------- */
 .controles-tend{display:flex; flex-wrap:wrap; gap:10px; padding:14px 16px; border-bottom:1px solid var(--cuadricula); align-items:center}
 .controles-tend select{
-  font:500 .88rem "Archivo",sans-serif; color:var(--tinta);
+  font:500 .88rem "Inter",sans-serif; color:var(--tinta);
   padding:8px 10px; border:1.5px solid var(--cuadricula); border-radius:var(--radio); background:var(--papel);
 }
 .controles-tend .modo{display:flex; border:1.5px solid var(--cuadricula); border-radius:var(--radio); overflow:hidden}
 .controles-tend .modo button{
-  font:600 .8rem "Archivo",sans-serif; padding:8px 14px; border:none; background:var(--blanco);
+  font:600 .8rem "Inter",sans-serif; padding:8px 14px; border:none; background:var(--blanco);
   color:var(--tinta-suave); cursor:pointer;
 }
 .controles-tend .modo button.activo{background:var(--tinta); color:var(--papel)}
@@ -345,7 +345,7 @@ section.panel{
 .elec-cod{font-weight:500; font-size:.68rem; color:var(--tinta-suave)}
 .elec-grupos{font-size:.72rem; color:var(--tinta-suave); margin-top:2px}
 .elec-der{display:flex; flex-direction:column; align-items:flex-end; gap:5px; flex:0 0 auto}
-.elec-ver{font:600 .68rem "Archivo",sans-serif; cursor:pointer; padding:3px 9px; white-space:nowrap;
+.elec-ver{font:600 .68rem "Inter",sans-serif; cursor:pointer; padding:3px 9px; white-space:nowrap;
   border:1.5px solid var(--cuadricula); border-radius:99px; background:var(--papel); color:var(--tinta-suave)}
 .elec-ver:hover{border-color:var(--tinta-suave); color:var(--tinta)}
 .elec-tendencia{position:relative; height:180px; padding:14px 16px 6px; border-bottom:1px solid var(--cuadricula)}
@@ -374,7 +374,7 @@ footer a{color:var(--azul)}
 }
 .filtros label{display:inline-flex; align-items:center; gap:6px; cursor:pointer}
 .filtros select{
-  font:500 .78rem "Archivo",sans-serif; color:var(--tinta);
+  font:500 .78rem "Inter",sans-serif; color:var(--tinta);
   padding:3px 6px; border:1.5px solid var(--cuadricula); border-radius:var(--radio); background:var(--blanco);
 }
 
@@ -399,7 +399,7 @@ footer a{color:var(--azul)}
 .plan .cadena{color:var(--tinta-suave)}
 .plan .acciones{margin-top:6px; display:flex; gap:8px; flex-wrap:wrap}
 .plan button{
-  font:600 .72rem "Archivo",sans-serif; cursor:pointer;
+  font:600 .72rem "Inter",sans-serif; cursor:pointer;
   border:1.5px solid var(--cuadricula); background:var(--papel); color:var(--tinta-suave);
   border-radius:var(--radio); padding:3px 9px;
 }
@@ -433,7 +433,7 @@ footer a{color:var(--azul)}
 .avance-acciones{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center;
   padding:10px 16px; border-bottom:1px solid var(--cuadricula); font-size:.8rem; color:var(--tinta-suave)}
 .avance-acciones select, .avance-acciones button{
-  font:600 .76rem "Archivo",sans-serif; padding:4px 10px;
+  font:600 .76rem "Inter",sans-serif; padding:4px 10px;
   border:1.5px solid var(--cuadricula); border-radius:var(--radio); background:var(--papel); color:var(--tinta); cursor:pointer;
 }
 .avance-acciones button:hover{border-color:var(--tinta-suave)}
@@ -444,10 +444,10 @@ footer a{color:var(--azul)}
 .avance3d-cab h3{font-size:.86rem; letter-spacing:.08em; text-transform:uppercase; margin:0 0 2px}
 .avance3d-cab p{font-size:.76rem; color:var(--tinta-suave); margin:0; max-width:620px}
 .avance3d-controles{display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:6px}
-.avance3d-controles select{max-width:min(310px,70vw); font:600 .74rem "Archivo",sans-serif; padding:6px 9px;
+.avance3d-controles select{max-width:min(310px,70vw); font:600 .74rem "Inter",sans-serif; padding:6px 9px;
   border:1.5px solid var(--cuadricula); border-radius:var(--radio); background:var(--blanco); color:var(--tinta)}
 .avance3d-cab button,.avance3d-detalle button,.avance3d-estado button{
-  flex:0 0 auto; font:600 .74rem "Archivo",sans-serif; padding:6px 10px; cursor:pointer;
+  flex:0 0 auto; font:600 .74rem "Inter",sans-serif; padding:6px 10px; cursor:pointer;
   border:1.5px solid var(--cuadricula); border-radius:var(--radio); background:var(--blanco); color:var(--tinta)
 }
 .avance3d-cab button:hover,.avance3d-detalle button:hover:not(:disabled),.avance3d-estado button:hover{border-color:var(--tinta-suave)}
@@ -460,7 +460,7 @@ footer a{color:var(--azul)}
   font:500 .66rem "IBM Plex Mono",monospace; color:var(--tinta-suave); background:rgba(255,255,255,.9);
   border:1px solid var(--cuadricula); border-radius:99px; padding:3px 8px}
 .avance3d-tooltip{position:absolute; z-index:4; max-width:250px; pointer-events:none; transform:translate(10px,-105%);
-  font:600 .72rem/1.35 "Archivo",sans-serif; color:var(--tinta); background:rgba(255,255,255,.96);
+  font:600 .72rem/1.35 "Inter",sans-serif; color:var(--tinta); background:rgba(255,255,255,.96);
   border:1px solid var(--cuadricula); border-radius:var(--radio); box-shadow:var(--sombra); padding:6px 8px}
 .avance3d-tooltip[hidden]{display:none}
 .avance3d-estado{position:absolute; inset:0; z-index:3; display:flex; flex-direction:column; gap:9px;
@@ -500,7 +500,7 @@ footer a{color:var(--azul)}
 .malla2d-cab p{font-size:.76rem; color:var(--tinta-suave); margin:0}
 .malla2d-controles{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
 .malla2d-controles select,.malla2d-controles button,.malla2d-detalle button{
-  font:600 .74rem "Archivo",sans-serif; color:var(--tinta); background:var(--blanco);
+  font:600 .74rem "Inter",sans-serif; color:var(--tinta); background:var(--blanco);
   border:1.5px solid var(--cuadricula); border-radius:var(--radio); padding:6px 9px}
 .malla2d-controles select{max-width:min(340px,76vw)}
 .malla2d-controles button,.malla2d-detalle button{cursor:pointer}
@@ -607,7 +607,7 @@ footer a{color:var(--azul)}
 .gen-chip button{border:0; background:none; cursor:pointer; color:var(--tinta-suave); font-size:.9rem; line-height:1; padding:0 2px}
 .gen-chip button:hover{color:var(--rojo)}
 .gen-vacio{font-size:.8rem; color:var(--tinta-suave); font-style:italic}
-#genBuscar{width:100%; font:400 .82rem "Archivo",sans-serif; color:var(--tinta);
+#genBuscar{width:100%; font:400 .82rem "Inter",sans-serif; color:var(--tinta);
   padding:6px 10px; border:1.5px solid var(--cuadricula); border-radius:var(--radio); background:var(--blanco)}
 #genBuscar:focus{outline:none; border-color:var(--tinta-suave)}
 .gen-lista{margin-top:6px; max-height:260px; overflow-y:auto;
@@ -639,7 +639,7 @@ footer a{color:var(--azul)}
 .gen-rejilla .gc.off{background:repeating-linear-gradient(45deg,#E9D9D6,#E9D9D6 3px,#F5EAE8 3px,#F5EAE8 6px)}
 
 .gen-opciones{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:12px; font-size:.8rem; color:var(--tinta-suave)}
-.gen-opciones select, .gen-opciones button{font:600 .78rem "Archivo",sans-serif; padding:5px 12px;
+.gen-opciones select, .gen-opciones button{font:600 .78rem "Inter",sans-serif; padding:5px 12px;
   border:1.5px solid var(--cuadricula); border-radius:var(--radio); background:var(--papel); color:var(--tinta); cursor:pointer}
 .gen-opciones label{display:inline-flex; align-items:center; gap:6px; cursor:pointer}
 #btnGenerar{background:var(--tinta); color:var(--papel); border-color:var(--tinta)}
@@ -672,7 +672,7 @@ footer a{color:var(--azul)}
 .gen-card ul .comp.prof-ok{background:var(--verde-claro); color:var(--verde)}
 
 /* ---------- Comparar horarios ---------- */
-.cmp-btn{width:100%; margin-top:6px; font:600 .78rem "Archivo",sans-serif; padding:6px; cursor:pointer;
+.cmp-btn{width:100%; margin-top:6px; font:600 .78rem "Inter",sans-serif; padding:6px; cursor:pointer;
   border:1.5px solid var(--cuadricula); border-radius:var(--radio); background:var(--papel); color:var(--tinta-suave)}
 .cmp-btn:hover{border-color:var(--tinta-suave)}
 .cmp-btn.on{border-color:var(--azul); background:var(--azul-claro); color:var(--azul)}
@@ -687,7 +687,7 @@ footer a{color:var(--azul)}
 .cmp-tabla thead th{text-align:center}
 .cmp-tabla td.mejor{background:var(--verde-claro); color:var(--verde); font-weight:600}
 .cmp-tabla .gen-mini{min-width:150px; margin:0}
-.cmp-tabla button{font:600 .72rem "Archivo",sans-serif; padding:3px 9px; cursor:pointer; margin:4px 2px 0;
+.cmp-tabla button{font:600 .72rem "Inter",sans-serif; padding:3px 9px; cursor:pointer; margin:4px 2px 0;
   border:1.5px solid var(--cuadricula); border-radius:var(--radio); background:var(--papel); color:var(--tinta-suave)}
 .cmp-tabla button:hover{border-color:var(--tinta-suave); color:var(--tinta)}
 .cmp-tabla button.usar-cmp{border-color:var(--azul); color:var(--azul)}
@@ -698,16 +698,16 @@ footer a{color:var(--azul)}
 .gen-prof h3{font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; color:var(--tinta-suave); margin:0 0 8px}
 .gen-prof-cols{display:grid; grid-template-columns:1fr 1fr; gap:14px 22px}
 @media(max-width:900px){ .gen-prof-cols{grid-template-columns:1fr} }
-.gen-prof-col label{display:block; font:700 .74rem "Archivo",sans-serif; letter-spacing:.06em; text-transform:uppercase; margin-bottom:5px}
+.gen-prof-col label{display:block; font:700 .74rem "Inter",sans-serif; letter-spacing:.06em; text-transform:uppercase; margin-bottom:5px}
 .gen-prof-col.evitar label{color:var(--rojo)}
 .gen-prof-col.priorizar label{color:var(--verde)}
 .gen-prof-add{display:flex; gap:6px; margin-bottom:8px}
 .gen-prof-add input{
-  flex:1; min-width:0; font:400 .82rem "Archivo",sans-serif; color:var(--tinta);
+  flex:1; min-width:0; font:400 .82rem "Inter",sans-serif; color:var(--tinta);
   padding:6px 10px; border:1.5px solid var(--cuadricula); border-radius:var(--radio); background:var(--blanco)}
 .gen-prof-add input:focus{outline:none; border-color:var(--azul)}
 .gen-prof-add button{
-  font:600 .78rem "Archivo",sans-serif; padding:5px 12px; cursor:pointer;
+  font:600 .78rem "Inter",sans-serif; padding:5px 12px; cursor:pointer;
   border:1.5px solid var(--cuadricula); border-radius:var(--radio); background:var(--papel); color:var(--tinta)}
 .gen-prof-add button:hover{border-color:var(--tinta-suave)}
 .gen-prof-col.evitar .gen-chip{border-color:var(--rojo); background:var(--rojo-claro); color:var(--rojo)}
@@ -723,7 +723,7 @@ footer a{color:var(--azul)}
 .gen-card ul .comp{display:inline-block; font-size:.62rem; font-weight:700; letter-spacing:.04em;
   text-transform:uppercase; color:var(--tinta-suave); background:var(--papel);
   border-radius:99px; padding:0 6px; margin-right:5px}
-.gen-card .usar{width:100%; font:600 .76rem "Archivo",sans-serif; cursor:pointer; padding:5px;
+.gen-card .usar{width:100%; font:600 .76rem "Inter",sans-serif; cursor:pointer; padding:5px;
   border:1.5px solid var(--cuadricula); border-radius:var(--radio); background:var(--papel); color:var(--tinta)}
 .gen-card .usar:hover{border-color:var(--tinta-suave)}
 .gen-card.puesto .usar{background:var(--azul-claro); border-color:var(--azul); color:var(--azul)}
@@ -734,7 +734,7 @@ footer a{color:var(--azul)}
   display:flex; gap:3px; flex-wrap:wrap; position:relative; z-index:1;
 }
 .tabs button{
-  font:700 .78rem "Archivo",sans-serif; letter-spacing:.08em; text-transform:uppercase;
+  font:700 .78rem "Inter",sans-serif; letter-spacing:.08em; text-transform:uppercase;
   display:inline-flex; align-items:center; gap:7px; cursor:pointer;
   background:none; border:0; border-radius:6px 6px 0 0; padding:9px 15px 11px;
   color:#9DB3A5; transition:background .15s, color .15s;
@@ -769,7 +769,7 @@ section.panel[hidden]{display:none!important}
   border:1.5px solid var(--cuadricula); border-radius:var(--radio); background:var(--papel)}
 .plan-col .pc-cab{display:flex; align-items:center; gap:6px; padding:8px 10px;
   border-bottom:1px solid var(--cuadricula); background:var(--blanco); border-radius:var(--radio) var(--radio) 0 0}
-.plan-col .pc-cab input.pc-nombre{flex:1; min-width:0; font:700 .8rem "Archivo",sans-serif; border:0; background:none; color:var(--tinta)}
+.plan-col .pc-cab input.pc-nombre{flex:1; min-width:0; font:700 .8rem "Inter",sans-serif; border:0; background:none; color:var(--tinta)}
 .plan-col .pc-cab input.pc-nombre:focus{outline:none}
 
 /* El puntito de color de la cabecera del semestre planeado. Se rellena desde
@@ -816,7 +816,7 @@ section.panel[hidden]{display:none!important}
 .plan-item .pi-x:hover{color:var(--rojo)}
 
 /* El selector de "+ agregar materia…" del planeador y sus mensajes */
-.plan-col select{margin:8px; font:500 .74rem "Archivo",sans-serif; padding:5px 6px;
+.plan-col select{margin:8px; font:500 .74rem "Inter",sans-serif; padding:5px 6px;
   border:1.5px solid var(--cuadricula); border-radius:var(--radio); background:var(--blanco); color:var(--tinta)}
 .plan-col select:disabled{opacity:.65; cursor:not-allowed; font-style:italic}
 
@@ -825,7 +825,7 @@ section.panel[hidden]{display:none!important}
    fondo de la tarjeta (la columna es flex-column) sin importar cuántos
    ítems tenga arriba, así todas las columnas quedan parejas. */
 .plan-col .pc-vergen{
-  margin:8px; margin-top:auto; font:600 .74rem "Archivo",sans-serif; padding:7px 8px;
+  margin:8px; margin-top:auto; font:600 .74rem "Inter",sans-serif; padding:7px 8px;
   border:1.5px solid var(--azul); border-radius:var(--radio);
   background:var(--azul-claro); color:var(--azul); cursor:pointer; text-align:center;
 }
@@ -836,7 +836,7 @@ section.panel[hidden]{display:none!important}
 }
 
 .plan-acciones{display:flex; gap:8px; flex-wrap:wrap; padding:0 16px 14px; align-items:center}
-.plan-acciones button{font:600 .78rem "Archivo",sans-serif; padding:6px 12px;
+.plan-acciones button{font:600 .78rem "Inter",sans-serif; padding:6px 12px;
   border:1.5px solid var(--cuadricula); border-radius:var(--radio); background:var(--papel); color:var(--tinta); cursor:pointer}
 .plan-acciones button:hover{border-color:var(--tinta-suave)}
 .plan-acciones button.primario{background:var(--tinta); color:var(--papel); border-color:var(--tinta)}
@@ -845,7 +845,7 @@ section.panel[hidden]{display:none!important}
 /* Input del tope global junto a los botones del planeador */
 .plan-acciones .plan-tope{
   display:inline-flex; align-items:center; gap:6px;
-  font:600 .78rem "Archivo",sans-serif; color:var(--tinta-suave);
+  font:600 .78rem "Inter",sans-serif; color:var(--tinta-suave);
 }
 .plan-acciones .plan-tope input{
   width:56px; font:700 .78rem "IBM Plex Mono",monospace;
@@ -863,12 +863,12 @@ section.panel[hidden]{display:none!important}
 .plan-dash-cab{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
 .plan-dashboard h3{font-size:.84rem; margin:0 0 3px}
 .plan-dashboard p{font-size:.74rem; color:var(--tinta-suave); margin:0}
-.plan-dash-cab button{font:600 .74rem "Archivo",sans-serif; border:1.5px solid var(--azul); color:var(--azul);
+.plan-dash-cab button{font:600 .74rem "Inter",sans-serif; border:1.5px solid var(--azul); color:var(--azul);
   background:var(--azul-claro); border-radius:var(--radio); padding:6px 10px; cursor:pointer; white-space:nowrap}
 .plan-dash-cab button:hover:not(:disabled){background:var(--azul); color:#fff}
 .plan-dash-cab button:disabled{opacity:.5; cursor:not-allowed}
 .plan-rec-lista{display:flex; gap:6px; flex-wrap:wrap; margin-top:10px}
-.plan-rec{font:600 .72rem "Archivo",sans-serif; text-align:left; color:var(--tinta); background:var(--papel);
+.plan-rec{font:600 .72rem "Inter",sans-serif; text-align:left; color:var(--tinta); background:var(--papel);
   border:1px solid var(--cuadricula); border-radius:99px; padding:5px 9px; cursor:pointer}
 .plan-rec:hover,.plan-rec.activa{border-color:var(--azul); color:var(--azul); background:var(--azul-claro)}
 .plan-rec small{font:500 .63rem "IBM Plex Mono",monospace; color:var(--tinta-suave); margin-left:4px}
@@ -937,7 +937,7 @@ h1 small{text-transform:none; letter-spacing:.02em; font-size:.86rem; font-weigh
 
 /* ---- Pestañas tipo carpeta: la activa se funde con la hoja ---- */
 .tabs{margin-top:20px; gap:4px}
-.tabs button{text-transform:none; letter-spacing:.005em; font:600 .95rem "Archivo",sans-serif; padding:10px 18px 12px; border-radius:10px 10px 0 0; color:#B7C7BC}
+.tabs button{text-transform:none; letter-spacing:.005em; font:600 .95rem "Inter",sans-serif; padding:10px 18px 12px; border-radius:10px 10px 0 0; color:#B7C7BC}
 .tabs button[aria-selected="true"]{background:var(--papel); color:var(--tinta)}
 .tabs button[aria-selected="true"] .bdg{background:var(--azul); color:#fff}
 .tabs .bdg{font-size:.72rem}
@@ -967,7 +967,7 @@ section.panel > .titulo h2{font-size:1.02rem; font-weight:700; letter-spacing:0;
 .btnAdd,.btn-ics,.avance-acciones button,.avance-acciones select,.snap-barra button,
 .gen-opciones button,.plan-acciones button,.ics-barra button{
   min-height:34px; padding:0 14px; border:1px solid var(--linea-fuerte); border-radius:var(--radio);
-  background:var(--blanco); color:var(--tinta); font:600 .85rem "Archivo",sans-serif;
+  background:var(--blanco); color:var(--tinta); font:600 .85rem "Inter",sans-serif;
   text-transform:none; letter-spacing:0; cursor:pointer;
   transition:background .12s, border-color .12s, color .12s;
 }
@@ -987,8 +987,8 @@ section.panel > .titulo h2{font-size:1.02rem; font-weight:700; letter-spacing:0;
 .btnAdd.quitar{background:var(--blanco); color:var(--rojo); border-color:#E3B9B5}
 .btnAdd.quitar:hover{background:var(--rojo-claro); border-color:var(--rojo); color:var(--rojo)}
 /* chicos */
-.plan button,.elec-ver{min-height:28px; padding:0 11px; border-radius:var(--radio); font:600 .78rem "Archivo",sans-serif}
-.btn-ics{font-family:"Archivo",sans-serif; text-transform:none; letter-spacing:0; font-size:.82rem}
+.plan button,.elec-ver{min-height:28px; padding:0 11px; border-radius:var(--radio); font:600 .78rem "Inter",sans-serif}
+.btn-ics{font-family:"Inter",sans-serif; text-transform:none; letter-spacing:0; font-size:.82rem}
 .btn-ics:disabled{background:var(--papel); color:var(--tinta-suave); border-color:var(--linea)}
 
 /* ---- Inputs ---- */
@@ -1052,7 +1052,7 @@ details.gen-avanzado[open] summary::before{content:"– "}
   }
   #barraMovil.oculta{display:none}
   #barraMovil .bm-cred{flex:1; font:600 .9rem "IBM Plex Mono",monospace}
-  #barraMovil button{min-height:42px; padding:0 16px; border-radius:var(--radio); border:1px solid #52645A; background:none; color:var(--papel); font:600 .9rem "Archivo",sans-serif}
+  #barraMovil button{min-height:42px; padding:0 16px; border-radius:var(--radio); border:1px solid #52645A; background:none; color:var(--papel); font:600 .9rem "Inter",sans-serif}
   #barraMovil button.pri{background:var(--azul); border-color:var(--azul)}
 }
 @media (max-width:600px){
@@ -1069,7 +1069,7 @@ details.gen-avanzado[open] summary::before{content:"– "}
 .cmp-cab{align-items:center; margin-bottom:12px; font-size:.86rem}
 .cmp-cab b{font-size:1.05rem; letter-spacing:0; text-transform:none}
 .cmp-cab > span{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
-.cmp-x{border:0; background:none; cursor:pointer; color:var(--azul); font:600 .86rem "Archivo",sans-serif; text-decoration:underline; padding:2px 0}
+.cmp-x{border:0; background:none; cursor:pointer; color:var(--azul); font:600 .86rem "Inter",sans-serif; text-decoration:underline; padding:2px 0}
 .cmp-x:hover{color:var(--azul-oscuro)}
 
 .cmp-scroll{background:var(--blanco); border:1px solid var(--linea); border-radius:12px; box-shadow:var(--sombra)}
@@ -1092,7 +1092,7 @@ details.gen-avanzado[open] summary::before{content:"– "}
   font-size:.74rem; font-weight:700; color:var(--verde); background:var(--verde-claro)}
 .cmp-gan.cero{color:var(--tinta-suave); background:#EAEFE7}
 .cmp-acc{display:flex; gap:6px; justify-content:center}
-.cmp-tabla button{min-height:30px; padding:0 12px; margin:0; font:600 .8rem "Archivo",sans-serif;
+.cmp-tabla button{min-height:30px; padding:0 12px; margin:0; font:600 .8rem "Inter",sans-serif;
   border:1px solid var(--linea-fuerte); border-radius:var(--radio); background:var(--blanco); color:var(--tinta)}
 .cmp-tabla button:hover{background:var(--papel); border-color:var(--tinta-suave)}
 .cmp-tabla button.usar-cmp{background:var(--azul); border-color:var(--azul); color:#fff}
@@ -1130,11 +1130,11 @@ details.gen-avanzado[open] summary::before{content:"– "}
 .gen-mini .mdia{font-size:.6rem}
 .gen-card ul{font-size:.82rem}
 .gen-card.en-cmp{background:#F6F9FE; border-color:var(--azul)}
-.cmp-btn{min-height:34px; margin-top:8px; border-radius:var(--radio); font:600 .85rem "Archivo",sans-serif;
+.cmp-btn{min-height:34px; margin-top:8px; border-radius:var(--radio); font:600 .85rem "Inter",sans-serif;
   border:1px solid var(--linea-fuerte); background:var(--blanco); color:var(--tinta)}
 .cmp-btn:hover{background:var(--papel); border-color:var(--tinta-suave)}
 .cmp-btn.on{background:var(--azul-claro); border-color:var(--azul); color:var(--azul)}
-.gen-card .usar{min-height:36px; border-radius:var(--radio); font:600 .86rem "Archivo",sans-serif;
+.gen-card .usar{min-height:36px; border-radius:var(--radio); font:600 .86rem "Inter",sans-serif;
   background:var(--azul); border:1px solid var(--azul); color:#fff}
 .gen-card .usar:hover{background:var(--azul-oscuro); border-color:var(--azul-oscuro); color:#fff}
 .gen-card.puesto .usar{background:var(--azul-claro); border-color:var(--azul); color:var(--azul)}
@@ -1260,13 +1260,13 @@ details.gen-avanzado[open] summary::before{content:"– "}
 @media (max-width:980px){ .herr-grid{grid-template-columns:1fr} }
 .herr-form{display:grid; gap:10px}
 .herr-fila{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
-.herr-form label{display:grid; gap:3px; font:600 .72rem "Archivo",sans-serif; color:var(--tinta-suave)}
+.herr-form label{display:grid; gap:3px; font:600 .72rem "Inter",sans-serif; color:var(--tinta-suave)}
 .herr-form input, .herr-form textarea{width:100%; font:.82rem "IBM Plex Mono",monospace; color:var(--tinta);
   border:1px solid var(--linea-fuerte,#C3CEC6); border-radius:var(--radio); padding:7px 9px; background:var(--blanco)}
 .herr-form textarea{min-height:230px; resize:vertical; line-height:1.45; white-space:pre}
 .herr-acc{display:flex; flex-wrap:wrap; gap:8px}
 .herr-acc button{min-height:34px; padding:0 12px; border:1px solid var(--linea-fuerte,#C3CEC6); border-radius:var(--radio);
-  background:var(--blanco); color:var(--tinta); font:600 .82rem "Archivo",sans-serif; cursor:pointer}
+  background:var(--blanco); color:var(--tinta); font:600 .82rem "Inter",sans-serif; cursor:pointer}
 .herr-acc button:hover{background:var(--verde-claro)}
 .herr-acc button.pri{background:var(--tinta); color:var(--papel); border-color:var(--tinta)}
 .herr-acc button:disabled{opacity:.45; cursor:default}
@@ -1284,32 +1284,32 @@ details.gen-avanzado[open] summary::before{content:"– "}
 .herr-cifra.dest b{color:var(--azul)}
 .herr-tabla-w{overflow-x:auto; border:1px solid var(--linea,#DCE4D8); border-radius:10px}
 .herr-tabla{width:100%; border-collapse:collapse; font:.76rem "IBM Plex Mono",monospace}
-.herr-tabla th{text-align:left; font:600 .68rem "Archivo",sans-serif; letter-spacing:.04em; text-transform:uppercase;
+.herr-tabla th{text-align:left; font:600 .68rem "Inter",sans-serif; letter-spacing:.04em; text-transform:uppercase;
   color:var(--tinta-suave); padding:8px 10px; border-bottom:1px solid var(--linea,#DCE4D8); background:var(--papel)}
 .herr-tabla td{padding:6px 10px; border-bottom:1px solid var(--cuadricula); white-space:nowrap}
 .herr-vacio{padding:14px; border:1px dashed var(--linea-fuerte,#C3CEC6); border-radius:10px; color:var(--tinta-suave); font-size:.86rem}
 .herr-nav{display:flex; gap:6px; padding:12px 18px 0; flex-wrap:wrap}
 .herr-nav button{min-height:34px; padding:0 14px; border:1px solid var(--linea-fuerte,#C3CEC6); border-radius:99px; background:var(--blanco);
-  color:var(--tinta); font:600 .84rem "Archivo",sans-serif; cursor:pointer}
+  color:var(--tinta); font:600 .84rem "Inter",sans-serif; cursor:pointer}
 .herr-nav button[aria-selected="true"]{background:var(--tinta); color:var(--papel); border-color:var(--tinta)}
 .herr-tool[hidden]{display:none}
-.herr-form select,.dl-opc select{width:100%; font:.82rem "Archivo",sans-serif; color:var(--tinta); min-height:34px;
+.herr-form select,.dl-opc select{width:100%; font:.82rem "Inter",sans-serif; color:var(--tinta); min-height:34px;
   border:1px solid var(--linea-fuerte,#C3CEC6); border-radius:var(--radio); padding:6px 8px; background:var(--blanco)}
 .dl-barra{display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:8px}
 .dl-barra input[type=text],.dl-barra input:not([type]){flex:1 1 240px; min-height:36px; border:1px solid var(--linea-fuerte,#C3CEC6);
-  border-radius:var(--radio); padding:0 10px; font:.86rem "Archivo",sans-serif; background:var(--blanco)}
-.dl-snap{display:flex; gap:6px; align-items:center; font:600 .8rem "Archivo",sans-serif; color:var(--tinta-suave)}
+  border-radius:var(--radio); padding:0 10px; font:.86rem "Inter",sans-serif; background:var(--blanco)}
+.dl-snap{display:flex; gap:6px; align-items:center; font:600 .8rem "Inter",sans-serif; color:var(--tinta-suave)}
 .dl-mapa{position:relative; height:min(64vh,560px); min-height:320px; border:1px solid var(--linea,#DCE4D8); border-radius:10px;
   overflow:hidden; background:var(--papel); margin-bottom:12px}
 .dl-mapa canvas{position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:crosshair}
 .dl-zoom{position:absolute; top:10px; right:10px; display:grid; gap:4px}
 .dl-zoom button{width:34px; height:34px; border:1px solid var(--linea-fuerte,#C3CEC6); border-radius:8px; background:#fffe;
-  font:600 1.05rem "Archivo",sans-serif; cursor:pointer; color:var(--tinta)}
+  font:600 1.05rem "Inter",sans-serif; cursor:pointer; color:var(--tinta)}
 .dl-zoom button:hover{background:var(--verde-claro)}
 .dl-estado{position:absolute; left:0; right:0; bottom:0; padding:5px 10px; background:#fffd; font:.72rem "IBM Plex Mono",monospace;
   color:var(--tinta-suave); pointer-events:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .dl-opc{grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin-bottom:6px}
-.dl-opc label{display:grid; gap:3px; font:600 .72rem "Archivo",sans-serif; color:var(--tinta-suave)}
+.dl-opc label{display:grid; gap:3px; font:600 .72rem "Inter",sans-serif; color:var(--tinta-suave)}
 .dl-opc input{width:100%; min-height:34px; font:.82rem "IBM Plex Mono",monospace; border:1px solid var(--linea-fuerte,#C3CEC6);
   border-radius:var(--radio); padding:0 9px; background:var(--blanco)}
 .dl-tabla input{width:100%; min-width:84px; font:.78rem "IBM Plex Mono",monospace; border:1px solid var(--linea,#DCE4D8);
@@ -1324,19 +1324,19 @@ details.gen-avanzado[open] summary::before{content:"– "}
 .es-card{border:1px solid var(--linea,#DCE4D8); border-radius:10px; padding:10px}
 .es-card h4{margin:0 0 6px; font:600 .78rem "IBM Plex Mono",monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--tinta-suave)}
 .es-card .herr-acc{margin-top:8px}
-.es-card select{font:.78rem "Archivo",sans-serif; min-height:30px; border:1px solid var(--linea,#DCE4D8); border-radius:5px; background:var(--blanco); color:var(--tinta)}
+.es-card select{font:.78rem "Inter",sans-serif; min-height:30px; border:1px solid var(--linea,#DCE4D8); border-radius:5px; background:var(--blanco); color:var(--tinta)}
 .es-card .dl-tabla input{min-width:56px}
-.es-res h4{margin:14px 0 6px; font:600 .8rem "Archivo",sans-serif}
-#esEjemplo{font:.84rem "Archivo",sans-serif; min-height:34px; border:1px solid var(--linea-fuerte,#C3CEC6); border-radius:var(--radio); padding:0 8px; background:var(--blanco)}
+.es-res h4{margin:14px 0 6px; font:600 .8rem "Inter",sans-serif}
+#esEjemplo{font:.84rem "Inter",sans-serif; min-height:34px; border:1px solid var(--linea-fuerte,#C3CEC6); border-radius:var(--radio); padding:0 8px; background:var(--blanco)}
 .hm-ctl{display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; margin-bottom:10px}
 .hm-dias{display:flex; gap:4px; flex-wrap:wrap}
 .hm-dias button,#hmPlay{min-height:34px; min-width:40px; padding:0 10px; border:1px solid var(--linea-fuerte,#C3CEC6); border-radius:8px; background:var(--blanco);
-  color:var(--tinta); font:600 .82rem "Archivo",sans-serif; cursor:pointer}
+  color:var(--tinta); font:600 .82rem "Inter",sans-serif; cursor:pointer}
 .hm-dias button[aria-pressed="true"]{background:var(--tinta); color:var(--papel); border-color:var(--tinta)}
 .hm-hora{display:flex; gap:8px; align-items:center; flex:1 1 260px}
 .hm-hora input[type=range]{flex:1; min-width:120px}
 .hm-hora b{min-width:104px; font-size:.82rem}
-.hm-d{display:grid; gap:3px; font:600 .72rem "Archivo",sans-serif; color:var(--tinta-suave)}
+.hm-d{display:grid; gap:3px; font:600 .72rem "Inter",sans-serif; color:var(--tinta-suave)}
 .hm-d input{width:110px; min-height:32px; font:.82rem "IBM Plex Mono",monospace; border:1px solid var(--linea-fuerte,#C3CEC6); border-radius:var(--radio); padding:0 8px; background:var(--blanco)}
 .hm-grid{display:grid; grid-template-columns:1fr minmax(250px,310px); gap:12px; align-items:start}
 @media (max-width:980px){ .hm-grid{grid-template-columns:1fr} }
@@ -1355,7 +1355,7 @@ details.gen-avanzado[open] summary::before{content:"– "}
 .mov-h{margin:0 0 6px; font:600 .78rem "IBM Plex Mono",monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--tinta-suave)}
 .mov-ref{margin:0; padding-left:18px; display:grid; gap:6px; font-size:.82rem; line-height:1.4}
 .mov-ref a{color:var(--azul)}
-#herrMov .hm-d select{font:.82rem "Archivo",sans-serif; border:1px solid var(--linea-fuerte,#C3CEC6); border-radius:var(--radio); background:var(--blanco); padding:0 8px}
+#herrMov .hm-d select{font:.82rem "Inter",sans-serif; border:1px solid var(--linea-fuerte,#C3CEC6); border-radius:var(--radio); background:var(--blanco); padding:0 8px}
 .pob-barras{display:grid; gap:5px; margin-bottom:6px}
 .pob-barras div{display:grid; grid-template-columns:150px 1fr 52px; gap:8px; align-items:center; font-size:.8rem; position:relative}
 .pob-barras i{display:block; height:12px; background:var(--verde); border-radius:3px; min-width:1px}
@@ -2053,19 +2053,19 @@ body.imprimiendo #printAll{display:block}
 /* PRESENTACION:CSS:fin */
 /* ---------- Respuestas del libro (sin spoilers) ---------- */
 #panelRespuestas .resp-barra{display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; padding:12px 16px; border-bottom:1px solid var(--cuadricula)}
-#panelRespuestas .resp-barra input[type=search]{flex:1 1 190px; min-width:160px; font:500 .92rem "Archivo",sans-serif; color:var(--tinta);
+#panelRespuestas .resp-barra input[type=search]{flex:1 1 190px; min-width:160px; font:500 .92rem "Inter",sans-serif; color:var(--tinta);
   padding:8px 11px; border:1.5px solid var(--cuadricula); border-radius:var(--radio); background:var(--papel); outline:none}
 #panelRespuestas .resp-barra input[type=search]:focus{border-color:var(--azul); box-shadow:0 0 0 3px var(--azul-claro)}
-#panelRespuestas .resp-barra select{font:600 .85rem "Archivo",sans-serif; padding:8px 10px; border:1.5px solid var(--cuadricula); border-radius:var(--radio); background:var(--papel); color:var(--tinta)}
-#panelRespuestas .resp-btn{font:600 .8rem "Archivo",sans-serif; padding:7px 13px; border:1.5px solid var(--cuadricula); border-radius:99px; background:var(--blanco); color:var(--tinta); cursor:pointer}
+#panelRespuestas .resp-barra select{font:600 .85rem "Inter",sans-serif; padding:8px 10px; border:1.5px solid var(--cuadricula); border-radius:var(--radio); background:var(--papel); color:var(--tinta)}
+#panelRespuestas .resp-btn{font:600 .8rem "Inter",sans-serif; padding:7px 13px; border:1.5px solid var(--cuadricula); border-radius:99px; background:var(--blanco); color:var(--tinta); cursor:pointer}
 #panelRespuestas .resp-btn:hover{border-color:var(--tinta-suave)}
 #panelRespuestas .resp-prog{font:500 .78rem "IBM Plex Mono",monospace; color:var(--tinta-suave); margin-left:auto}
 #panelRespuestas .resp-aviso{padding:9px 16px; font-size:.82rem; color:var(--tinta-suave); background:var(--papel); border-bottom:1px solid var(--cuadricula)}
 #panelRespuestas .resp-chips{display:flex; flex-wrap:wrap; gap:6px; padding:12px 16px 0}
-#panelRespuestas .resp-chip{font:600 .78rem "Archivo",sans-serif; padding:6px 12px; border:1.5px solid var(--cuadricula); border-radius:99px; background:var(--blanco); color:var(--tinta-suave); cursor:pointer}
+#panelRespuestas .resp-chip{font:600 .78rem "Inter",sans-serif; padding:6px 12px; border:1.5px solid var(--cuadricula); border-radius:99px; background:var(--blanco); color:var(--tinta-suave); cursor:pointer}
 #panelRespuestas .resp-chip[aria-pressed="true"]{background:var(--tinta); border-color:var(--tinta); color:var(--papel)}
 #panelRespuestas .resp-sec{padding:18px 16px 6px}
-#panelRespuestas .resp-sec h3{font:700 .8rem "Archivo",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--tinta-suave); margin-bottom:10px; display:flex; gap:10px; align-items:baseline}
+#panelRespuestas .resp-sec h3{font:700 .8rem "Inter",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--tinta-suave); margin-bottom:10px; display:flex; gap:10px; align-items:baseline}
 #panelRespuestas .resp-sec h3 b{font-family:"IBM Plex Mono",monospace; color:var(--azul); letter-spacing:0}
 #panelRespuestas .resp-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; padding-bottom:10px}
 #panelRespuestas .resp-card{border:1.5px solid var(--cuadricula); border-radius:8px; background:var(--blanco); padding:10px 12px 12px; display:flex; flex-direction:column; gap:8px}
@@ -2082,12 +2082,12 @@ body.imprimiendo #printAll{display:block}
 #panelRespuestas .resp-part.on{background:var(--blanco); border:1px solid var(--azul); cursor:pointer}
 #panelRespuestas .resp-val{font:500 .9rem/1.45 "IBM Plex Mono",monospace; overflow-wrap:anywhere; animation:respIn .18s ease-out}
 @keyframes respIn{from{opacity:0; transform:translateY(-3px)}to{opacity:1; transform:none}}
-#panelRespuestas .resp-todo{align-self:flex-start; font:600 .72rem "Archivo",sans-serif; color:var(--tinta-suave); background:none; border:0; padding:2px 0; cursor:pointer; text-decoration:underline}
+#panelRespuestas .resp-todo{align-self:flex-start; font:600 .72rem "Inter",sans-serif; color:var(--tinta-suave); background:none; border:0; padding:2px 0; cursor:pointer; text-decoration:underline}
 #panelRespuestas .resp-todo:hover{color:var(--tinta)}
 #panelRespuestas .resp-vacio{padding:28px 16px; color:var(--tinta-suave); text-align:center}
 </style>
 <!-- Tema portfolio: sobreescribe los estilos inline de arriba -->
-<link rel="stylesheet" href="css/portfolio-theme.css?v=2026.12-wordtex">
+<link rel="stylesheet" href="css/portfolio-theme.css?v=2026.12-wordtex2">
 <!--PRESENTACION:IMPORTMAP:ini-->
 <script type="importmap">
 {
@@ -2100,6 +2100,17 @@ body.imprimiendo #printAll{display:block}
 <!--PRESENTACION:IMPORTMAP:fin-->
 </head>
 <body>
+<!-- Íconos de la planilla: trazos redondeados sobre una rejilla de 24 px.
+     Se usan con <svg class="ico"><use href="#i-…"/></svg>. -->
+<svg class="sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-horario" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M7.5 13.5h3v3h-3z"/><path d="M13.5 13.5h3"/><path d="M13.5 16.5h3"/></symbol>
+  <symbol id="i-generador" viewBox="0 0 24 24"><path d="M4 20 14.5 9.5"/><path d="m13 8 3 3"/><path d="M17.5 2.5v4M15.5 4.5h4"/><path d="M20 10.5v3M18.5 12h3"/><path d="M8.5 3.5v3M7 5h3"/></symbol>
+  <symbol id="i-malla" viewBox="0 0 24 24"><circle cx="5.5" cy="6" r="2.5"/><circle cx="5.5" cy="18" r="2.5"/><circle cx="18.5" cy="12" r="2.5"/><path d="M8 6.8 16 11M8 17.2 16 13"/><path d="m16.8 5.2 1.4 1.4 2.8-2.8"/></symbol>
+  <symbol id="i-planear" viewBox="0 0 24 24"><path d="M3 20.5h5v-5h5v-5h5v-5h3"/><path d="M3 20.5h18"/><path d="M15.5 3.5h5.5v5.5"/></symbol>
+  <symbol id="i-tendencias" viewBox="0 0 24 24"><path d="M3.5 3.5v17h17"/><path d="m7.5 15 3.5-4 3 2.5 5.5-6.5"/><path d="M15.5 7h4v4"/></symbol>
+  <symbol id="i-herramientas" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M11 6.2 6 20.5M13 6.2l5 14.3"/><path d="M7.5 15.5q4.5 2.5 9 0"/></symbol>
+  <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+</svg>
 <!-- Fondo decorativo: retícula tenue, brillos difusos y grano (solo estética) -->
 <div class="fondo-deco" aria-hidden="true">
   <span class="fondo-reticula"></span>
@@ -2119,12 +2130,14 @@ body.imprimiendo #printAll{display:block}
   <div class="head-top">
     <div class="nav-izq">
     <h1 class="marca"><small>Ingeniería Civil · </small>planilla de horario<a class="guino" href="https://www.youtube.com/watch?v=1rxYw7Y45Eo&amp;t=175s" target="_blank" rel="noopener noreferrer" aria-label="Minuto 2:55">♪</a></h1>
-    <nav class="tabs" role="tablist" aria-label="Secciones de la página">
-    <button id="tab-horario" type="button" role="tab" data-vista="horario" aria-controls="panelHorario panelAvance panelPlaneador" aria-selected="true">Horario <span class="bdg" id="bdgHorario"></span></button>
-    <button id="tab-generador" type="button" role="tab" data-vista="generador" aria-controls="panelGenerador" aria-selected="false" tabindex="-1">Generador horario <span class="bdg" id="bdgGenerador"></span></button>
-    <button id="tab-cupos" type="button" role="tab" data-vista="cupos" aria-controls="panelTendencias" aria-selected="false" tabindex="-1">Tendencias <span class="bdg" id="bdgCupos"></span></button>
-    <button id="tab-herramientas" type="button" role="tab" data-vista="herramientas" aria-controls="panelHerramientas" aria-selected="false" tabindex="-1">Herramientas</button>
-  </nav>
+    <nav class="tabs" aria-label="Secciones de la página">
+      <button id="tab-horario" type="button" data-vista="horario" aria-current="true">Horario <span class="bdg" id="bdgHorario"></span></button>
+      <button id="tab-generador" type="button" data-vista="generador">Generador <span class="bdg" id="bdgGenerador"></span></button>
+      <button id="tab-avance" type="button" data-vista="avance">Avance</button>
+      <button id="tab-plan" type="button" data-vista="plan">Plan</button>
+      <button id="tab-cupos" type="button" data-vista="cupos">Tendencias <span class="bdg" id="bdgCupos"></span></button>
+      <button id="tab-herramientas" type="button" data-vista="herramientas">Herramientas</button>
+    </nav>
     </div>
     <div class="head-acciones">
       <div class="estado mono" id="estado"><span class="punto"></span>Cargando datos…</div>
@@ -2146,8 +2159,8 @@ body.imprimiendo #printAll{display:block}
   <div class="menu-contenido">
     <nav class="menu-links" aria-label="Menú">
       <a href="#horario" data-accion="horario">Horario</a>
-      <a href="#horario" data-accion="avance">Mi avance</a>
-      <a href="#horario" data-accion="planear">Planear lo que falta</a>
+      <a href="#avance" data-accion="avance">Mi avance</a>
+      <a href="#plan" data-accion="plan">Planear lo que falta</a>
       <a href="#generador" data-accion="generador">Generador</a>
       <a href="#cupos" data-accion="cupos">Tendencias</a>
       <a href="#herramientas" data-accion="herramientas">Herramientas</a>
@@ -2161,37 +2174,38 @@ body.imprimiendo #printAll{display:block}
   </div>
 </div>
 
-<section class="app-hero hero" id="hero" aria-labelledby="app-hero-title">
-  <svg class="hero-lineas" viewBox="0 0 1440 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <line x1="720.854" y1="-536" x2="720.854" y2="1127.17" />
-    <line x1="-0.845764" y1="710.497" x2="1439.5" y2="-121.088" />
-    <line x1="1439.49" y1="712.252" x2="721.495" y2="291.863" />
-  </svg>
-  <!-- Hojas de oxalis (SVG propio) y hojas sueltas que siembra js/10-animaciones.js -->
-  <div class="hero-planta" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 448" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false"><g transform="translate(300 250)"><g class="ox-hoja atras" style="--i:0"><g transform="rotate(24) scale(0.95 0.76)"><path transform="rotate(1.0)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(121.9)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(242.4)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/></g></g></g><g transform="translate(200 300)"><g class="ox-hoja" style="--i:1"><g transform="rotate(-8) scale(1.25 1.19)"><path transform="rotate(3.5)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(121.9)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(243.4)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/></g></g></g><g transform="translate(318 370)"><g class="ox-hoja" style="--i:2"><g transform="rotate(18) scale(0.85 0.68)"><path transform="rotate(-3.8)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(119.7)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(243.5)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/></g></g></g></svg></div>
-  <div class="petalos petalos-hero" aria-hidden="true"></div>
-  <div class="hero-contenido">
-    <h2 class="hero-nombre" id="app-hero-title"><span class="hero-linea"><span>Planilla de</span></span><span class="hero-linea"><span>horario</span></span></h2>
-    <p class="hero-rol"><span>[ Semestre sin choques ]</span></p>
+<!-- Portada compacta: título a la izquierda y, a la derecha, el resumen de
+     lo que llevas (lo rellena js/10-animaciones.js leyendo la propia planilla).
+     Cada cifra lleva a su sección. -->
+<section class="portada" id="hero" aria-labelledby="portada-titulo">
+  <div class="portada-texto">
+    <span class="etq-seccion">[ Ingeniería Civil · UNAL Bogotá ]</span>
+    <h2 class="portada-titulo" id="portada-titulo">Diseña tu semestre sin choques</h2>
+    <p class="sub">Busca materias, arma tu horario, marca tu avance y planea lo que falta. Los cupos se leen del SIA cada 30 minutos.</p>
   </div>
-  <!-- Carrusel infinito con las secciones de la planilla (lo arma js/10-animaciones.js) -->
-  <div class="hero-carrusel" id="hero-carrusel" aria-label="Secciones de la planilla">
-    <div class="hero-pista" id="hero-pista"></div>
+  <div class="portada-cifras" role="list" aria-label="Tu resumen">
+    <a class="cifra" role="listitem" href="#horario" data-accion="horario">
+      <span class="cifra-etq">[ Horario ]</span>
+      <b class="cifra-num" id="resCred">0</b>
+      <span class="cifra-pie" id="resCredPie">créditos inscritos</span>
+    </a>
+    <a class="cifra" role="listitem" href="#avance" data-accion="avance">
+      <span class="cifra-etq">[ Avance ]</span>
+      <b class="cifra-num" id="resAvance">0%</b>
+      <span class="cifra-pie" id="resAvancePie">del plan aprobado</span>
+    </a>
+    <a class="cifra" role="listitem" href="#plan" data-accion="plan">
+      <span class="cifra-etq">[ Plan ]</span>
+      <b class="cifra-num" id="resPlan">0</b>
+      <span class="cifra-pie" id="resPlanPie">semestres planeados</span>
+    </a>
+    <a class="cifra" role="listitem" href="#cupos" data-accion="cupos">
+      <span class="cifra-etq">[ Cupos ]</span>
+      <b class="cifra-num" id="resSnap">—</b>
+      <span class="cifra-pie" id="resSnapPie">lecturas del SIA</span>
+    </a>
   </div>
 </section>
-
-<div class="encabezado" id="inicio-planilla">
-  <div>
-    <span class="etq-seccion" data-reveal>[ Planeación académica · UNAL ]</span>
-    <p class="encabezado-titulo" data-reveal>Diseña tu semestre sin choques</p>
-    <p class="sub" data-reveal>Compara grupos, ordena tu avance y convierte un catálogo complejo en un plan que sí puedes ejecutar.</p>
-  </div>
-  <ul class="encabezado-meta" aria-label="Funciones principales" data-reveal>
-    <li>[ Horarios en tiempo real ]</li>
-    <li>[ Prerrequisitos visibles ]</li>
-    <li>[ Plan semestral exportable ]</li>
-  </ul>
-</div>
 
 <main class="marco" id="contenido">
 
@@ -2228,7 +2242,7 @@ body.imprimiendo #printAll{display:block}
   </section>
 
   <!-- Grilla semanal -->
-  <section class="panel" id="panelHorario" aria-label="Mi horario semanal" role="tabpanel" aria-labelledby="tab-horario">
+  <section class="panel" id="panelHorario" aria-label="Mi horario semanal">
     <div class="titulo"><h2>Mi horario</h2>
       <div class="titulo-acciones">
         <button type="button" id="btnMostrarCatalogo" class="btn-ics" hidden
@@ -2276,7 +2290,7 @@ body.imprimiendo #printAll{display:block}
   </section>
 
   <!-- Generador de horarios posibles -->
-  <section class="panel" id="panelGenerador" aria-label="Generador de horarios" role="tabpanel" aria-labelledby="tab-generador">
+  <section class="panel" id="panelGenerador" aria-label="Generador de horarios">
     <div class="titulo"><h2>Armar horario automáticamente</h2><span class="dato" id="genResumen"></span></div>
     <div class="gen-cols">
       <div class="gen-lado">
@@ -2324,7 +2338,7 @@ body.imprimiendo #printAll{display:block}
       <datalist id="listaDocentes"></datalist>
       <div id="profMsg" role="status"></div>
     </div>
-    <div class="gen-opciones" style="padding:12px 16px; border-top:1px solid var(--cuadricula)">
+    <div class="gen-opciones gen-barra">
       <button type="button" id="btnGenerar">Generar horarios</button>
       <label for="genOrden">Ordenar por
         <select id="genOrden">
@@ -2392,8 +2406,8 @@ body.imprimiendo #printAll{display:block}
         <div class="malla-red" id="mallaRed">
           <svg class="malla-conexiones" id="mallaConexiones" aria-hidden="true">
             <defs>
-              <marker id="flechaPrereq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#147A46"/></marker>
-              <marker id="flechaDesbloquea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2B72B8"/></marker>
+              <marker id="flechaPrereq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a78bfa"/></marker>
+              <marker id="flechaDesbloquea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0593f9"/></marker>
             </defs>
             <g id="mallaLineas"></g>
           </svg>
@@ -2401,9 +2415,9 @@ body.imprimiendo #printAll{display:block}
         </div>
       </div>
       <div class="malla2d-leyenda">
-        <span><i style="border-color:#147A46"></i>Cadena de prerrequisitos</span>
-        <span><i style="border-color:#2B72B8"></i>Materias que desbloquea</span>
-        <span><i style="border-color:#718078;border-style:dashed"></i>Línea discontinua: alternativa «o»</span>
+        <span><i class="ley-prereq"></i>Cadena de prerrequisitos</span>
+        <span><i class="ley-desbloquea"></i>Materias que desbloquea</span>
+        <span><i class="ley-alternativa"></i>Línea discontinua: alternativa «o»</span>
         <span>Las conexiones aparecen únicamente al hacer doble clic.</span>
       </div>
     </section>
@@ -2412,7 +2426,7 @@ body.imprimiendo #printAll{display:block}
       <span><i style="background:var(--azul-claro);border-color:var(--azul)"></i>En este horario</span>
       <span><i style="box-shadow:inset 0 0 0 1px var(--verde)"></i>Puedes inscribirla</span>
       <span><i style="opacity:.55"></i>Te falta prerrequisito</span>
-      <span class="mono">Borde: <b style="color:var(--ambar)">■</b> fundamentación · <b style="color:var(--azul)">■</b> disciplinar · <b style="color:#00A5E0">■</b> libre elección · <b style="color:#8A4FBF">■</b> nivelación</span>
+      <span class="mono">Borde: <b style="color:var(--comp-B)">■</b> fundamentación · <b style="color:var(--comp-C)">■</b> disciplinar · <b style="color:var(--comp-L)">■</b> libre elección · <b style="color:var(--comp-P)">■</b> nivelación</span>
       <span><i style="border-style:dashed"></i>Casilla flexible (electiva u optativa)</span>
       <span class="mono">Planeada: la etiqueta <b>P1</b>, <b>P2</b>… marca el semestre en «Planear lo que falta».</span>
     </div>
@@ -2439,20 +2453,21 @@ body.imprimiendo #printAll{display:block}
     <div class="plan-cols" id="planCols"></div>
     <div class="plan-acciones">
       <button type="button" id="btnPlanAuto">Autocompletar plan</button>
-      <button type="button" id="btnPlanDeshacer" disabled>↶ Deshacer</button>
-      <button type="button" id="btnImprimirPlan" class="primario" title="Imprime solo el plan; en el diálogo puedes elegir «Guardar como PDF»">Imprimir plan</button>
+      <button type="button" id="btnPlanSemestre">Agregar semestre</button>
       <label class="plan-tope" for="planTopeGlobal">
         Máx. créditos/semestre
         <input type="number" id="planTopeGlobal" min="1" max="60" step="1" value="24"
                inputmode="numeric" aria-label="Tope de créditos por semestre">
       </label>
-      <button type="button" id="btnPlanSemestre">+ Agregar semestre</button>
+      <span class="plan-acciones-sep" aria-hidden="true"></span>
+      <button type="button" id="btnPlanDeshacer" disabled>Deshacer</button>
       <button type="button" id="btnPlanVaciar">Vaciar plan</button>
+      <button type="button" id="btnImprimirPlan" class="primario" title="Imprime solo el plan; en el diálogo puedes elegir «Guardar como PDF»">Imprimir plan</button>
     </div>
   </section>
 
   <!-- Tendencias de cupos -->
-  <section class="panel" id="panelTendencias" aria-label="Tendencia de cupos por grupo" role="tabpanel" aria-labelledby="tab-cupos">
+  <section class="panel" id="panelTendencias" aria-label="Tendencia de cupos por grupo">
     <div class="titulo"><h2>Tendencia de cupos</h2><span class="dato" id="infoSnapshots"></span></div>
     <div class="controles-tend">
       <div class="modo" role="tablist">
@@ -2504,7 +2519,7 @@ body.imprimiendo #printAll{display:block}
   </section>
 
   <!-- Herramientas -->
-  <section class="panel" id="panelHerramientas" aria-label="Herramientas" role="tabpanel" aria-labelledby="tab-herramientas" hidden>
+  <section class="panel" id="panelHerramientas" aria-label="Herramientas">
     <div class="titulo"><h2>Herramientas</h2><span class="dato">Utilidades para materias que las piden</span></div>
     <div class="herr-nav" role="tablist" aria-label="Herramientas disponibles">
       <button type="button" role="tab" data-herr="herrDelta" aria-selected="true">Delta perdido</button>
@@ -2611,7 +2626,7 @@ body.imprimiendo #printAll{display:block}
         <label class="hm-d">Gravedad g (m/s²)<input id="rotG" inputmode="decimal" value="9.81"></label>
       </div>
       <div class="hm-ctl">
-        <button type="button" id="rotPlay" aria-label="Pausar o reproducir">⏸</button>
+        <button type="button" id="rotPlay" aria-label="Pausar o reproducir" data-estado="pausa">⏸</button>
         <label class="dl-snap"><input type="checkbox" id="rotAuto" checked> Rampa automática de ω</label>
         <div class="hm-hora"><input type="range" id="rotW" min="0" max="1" step="0.01" value="0" aria-label="Velocidad angular ω"><b id="rotWTxt" class="mono"></b></div>
       </div>
@@ -2635,7 +2650,7 @@ body.imprimiendo #printAll{display:block}
       </div>
       <div class="hm-ctl">
         <div class="hm-dias" id="hmDias" role="group" aria-label="Día de la semana"></div>
-        <div class="hm-hora"><button type="button" id="hmPlay" aria-label="Reproducir horas">▶</button>
+        <div class="hm-hora"><button type="button" id="hmPlay" aria-label="Reproducir horas" data-estado="play">▶</button>
           <input type="range" id="hmHora" min="6" max="21" step="1" value="8" aria-label="Hora"><b id="hmHoraTxt" class="mono"></b></div>
         <label class="hm-d">Estudiantes por grupo sin dato medido<input id="hmD" inputmode="numeric" placeholder="auto"></label>
       </div>
@@ -2738,10 +2753,10 @@ body.imprimiendo #printAll{display:block}
     <h2 id="timeline-titulo" data-reveal>Del catálogo al semestre: busca, arma, marca tu avance y planea lo que falta en un mismo lugar.</h2>
   </div>
   <ol class="timeline-grid">
-    <li class="timeline-col"><div class="timeline-paso"><span class="timeline-num">[ 01 ]</span><div class="timeline-panel"><h3>Busca la<br>asignatura</h3><p>[ nombre, código o profesor ]</p></div></div></li>
-    <li class="timeline-col"><div class="timeline-paso"><span class="timeline-num">[ 02 ]</span><div class="timeline-panel"><h3>Arma tu<br>horario</h3><p>[ a mano o con el generador ]</p></div></div></li>
-    <li class="timeline-col"><div class="timeline-paso"><span class="timeline-num">[ 03 ]</span><div class="timeline-panel"><h3>Marca tu<br>avance</h3><p>[ prerrequisitos en la malla ]</p></div></div></li>
-    <li class="timeline-col"><div class="timeline-paso"><span class="timeline-num">[ 04 ]</span><div class="timeline-panel"><h3>Planea lo<br>que falta</h3><p>[ semestre a semestre ]</p></div></div></li>
+    <li class="timeline-col"><div class="timeline-paso"><span class="timeline-num">[ 01 ]</span><div class="timeline-panel"><svg class="ico timeline-ico" aria-hidden="true"><use href="#i-buscar"/></svg><h3>Busca la<br>asignatura</h3><p>[ nombre, código o profesor ]</p></div></div></li>
+    <li class="timeline-col"><div class="timeline-paso"><span class="timeline-num">[ 02 ]</span><div class="timeline-panel"><svg class="ico timeline-ico" aria-hidden="true"><use href="#i-horario"/></svg><h3>Arma tu<br>horario</h3><p>[ a mano o con el generador ]</p></div></div></li>
+    <li class="timeline-col"><div class="timeline-paso"><span class="timeline-num">[ 03 ]</span><div class="timeline-panel"><svg class="ico timeline-ico" aria-hidden="true"><use href="#i-malla"/></svg><h3>Marca tu<br>avance</h3><p>[ prerrequisitos en la malla ]</p></div></div></li>
+    <li class="timeline-col"><div class="timeline-paso"><span class="timeline-num">[ 04 ]</span><div class="timeline-panel"><svg class="ico timeline-ico" aria-hidden="true"><use href="#i-planear"/></svg><h3>Planea lo<br>que falta</h3><p>[ semestre a semestre ]</p></div></div></li>
   </ol>
 </section>
 

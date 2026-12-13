@@ -30,7 +30,12 @@ const $ = s => document.querySelector(s);
 const REPO_RAW = "https://raw.githubusercontent.com/aroberto-ux/horarios_unal/main/";
 const DIA_HOY = ["DOMINGO","LUNES","MARTES","MIÉRCOLES","JUEVES","VIERNES","SÁBADO"][new Date().getDay()];
 const DIAS = ["LUNES","MARTES","MIÉRCOLES","JUEVES","VIERNES","SÁBADO"];
-const PALETA = ["#2B5DA8","#147A46","#8A4FBF","#B36F06","#0E7C86","#A63D6F","#5A6B2F","#7A4A21"];
+/* Colores de las asignaturas, afinados con el tema de Wordtex: el morado del
+   acento y el azul de los brillos lideran, y el resto son tonos de la misma
+   luminosidad para que se lean igual sobre negro y sobre blanco. La grilla no
+   los usa tal cual: los mezcla con el color del texto del tema (ver .bloque en
+   css/portfolio-theme.css), así el contraste aguanta en ambos temas. */
+const PALETA = ["#8b5cf6","#0593f9","#d946ef","#14b8a6","#f59e0b","#6366f1","#ec4899","#84cc16"];
 
 /* Paleta de los semestres del plan futuro. Se usa en dos sitios que deben
    coincidir visualmente:
@@ -38,9 +43,38 @@ const PALETA = ["#2B5DA8","#147A46","#8A4FBF","#B36F06","#0E7C86","#A63D6F","#5A
      · el borde derecho y la etiqueta «P1», «P2»… de las cajas de la malla. */
 /* (Ya no se usa: ver colorPlan() en js/puros.js. Se deja por si se quiere volver a colores sueltos.) */
 const PALETA_PLAN = [
-  "#2B5DA8", "#147A46", "#8A4FBF", "#B36F06", "#0E7C86", "#A63D6F",
-  "#5A6B2F", "#7A4A21", "#4B3B8F", "#0A6E4A", "#B3372E", "#3F5B8B"
+  "#8b5cf6", "#0593f9", "#d946ef", "#14b8a6", "#f59e0b", "#6366f1",
+  "#ec4899", "#84cc16", "#a78bfa", "#38bdf8", "#f472b6", "#2dd4bf"
 ];
+
+/* Lee un color del tema actual (variables CSS de portfolio-theme.css). */
+function colorTema(nombre, reserva){
+  const v = getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
+  return v || reserva || "#8a8794";
+}
+
+/* Ajusta Chart.js al tema: texto apagado, retícula fina, Inter y avisos
+   (tooltips) con la superficie del tema. Se llama antes de cada gráfica y
+   cuando cambia el tema. */
+function temaGraficas(){
+  if(typeof Chart === "undefined") return;
+  const d = Chart.defaults;
+  d.color = colorTema("--muted");
+  d.borderColor = colorTema("--cuadricula");
+  d.font.family = '"Inter", ui-sans-serif, system-ui, sans-serif';
+  d.font.size = 11;
+  const tt = d.plugins.tooltip;
+  tt.backgroundColor = colorTema("--surface");
+  tt.titleColor = colorTema("--title");
+  tt.bodyColor = colorTema("--text");
+  tt.borderColor = colorTema("--border");
+  tt.borderWidth = 1;
+  tt.cornerRadius = 0;
+  tt.padding = 10;
+  tt.titleFont = {family:'"IBM Plex Mono", ui-monospace, monospace', size:11, weight:"500"};
+  d.plugins.legend.labels.boxWidth = 10;
+  d.plugins.legend.labels.boxHeight = 10;
+}
 
 /* ---- Analítica: helper único para no repetir el chequeo de gtag ---- */
 function evento(nombre, params){
@@ -58,6 +92,19 @@ async function traer(nombre){
     if(!r.ok) throw new Error(`No pude leer ${nombre}`);
     return r;
   }
+}
+
+/* Misma clave que normalizar_nombre() en prediccion/datos.py: sin tildes,
+   en mayúsculas, solo letras y espacios. */
+const claveDocente = n => (n||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .toUpperCase().replace(/[^A-Z ]+/g," ").replace(/\s+/g," ").trim();
+
+/* Opcional: si falta o viene dañado, la página sigue igual, sin barras. */
+async function cargarIndiceDoc(){
+  try{
+    const doc = await (await traer("prediccion/indice.json")).json();
+    return doc && doc.d ? new Map(Object.entries(doc.d)) : null;
+  }catch(e){ return null; }
 }
 
 async function cargarCSV(nombre){ return parseCSV(await (await traer(nombre)).text()); }
@@ -424,6 +471,10 @@ const almacen = {
 /* ================= Estado ================= */
 let MATERIAS = new Map();   // codigo -> {codigo,nombre,creditos,tipologia,grupos:Map}
 let HISTORIAL = new Map();  // "codigo|grupo" -> [{t:Date, cupos:Number}]
+/* Índice por docente (0-100) que calcula prediccion/indice_docentes.py: qué
+   tan pronto se llenan sus grupos frente a otros de la misma materia, ya
+   descontado el horario y el tamaño del grupo. null si el archivo no está. */
+let INDICE_DOC = null;      // clave normalizada -> 0..100
 let seleccion = almacen.leer(); // ["codigo|grupo", ...]
 let grafico = null;
 let modoTend = "mis";
@@ -673,7 +724,8 @@ async function cargarDatos(){
   const estado = $("#estado");
   estado.innerHTML = '<span class="punto"></span>Cargando datos…';
   try{
-    const [hor, hd] = await Promise.all([cargarCSV("horarios.csv"), cargarHistorial()]);
+    const [hor, hd, ind] = await Promise.all([cargarCSV("horarios.csv"), cargarHistorial(), cargarIndiceDoc()]);
+    INDICE_DOC = ind;
 
     MATERIAS = new Map();
     COLORES = null;

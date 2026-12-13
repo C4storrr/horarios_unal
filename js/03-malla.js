@@ -79,7 +79,7 @@ function crearEtiquetaAvance3D(THREE, linea1, linea2, {fondo="rgba(255,255,255,.
   g.beginPath(); g.roundRect(2,2,380,100,13); g.fill(); g.stroke();
   g.textAlign="center"; g.textBaseline="middle"; g.fillStyle=tinta;
   g.font="600 27px 'IBM Plex Mono', monospace"; g.fillText(linea1,192,32);
-  g.font="600 25px 'Archivo', sans-serif"; g.fillText(abreviar3D(linea2),192,72);
+  g.font="600 25px 'Inter', sans-serif"; g.fillText(abreviar3D(linea2),192,72);
   const tex=new THREE.CanvasTexture(c); tex.colorSpace=THREE.SRGBColorSpace; tex.minFilter=THREE.LinearFilter;
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:true,depthWrite:false}));
   s.scale.set(14.5,3.9,1); s.renderOrder=3;

@@ -5,8 +5,8 @@
    las pestañas y botones reales, así que la lógica sigue en un solo sitio.
 
      · Menú a pantalla completa con enlaces escalonados.
-     · Hero con texto que sube línea a línea, hojas de oxalis y un carrusel
-       infinito con las secciones de la planilla.
+     · Portada compacta con el resumen de lo que llevas (créditos, avance,
+       plan y lecturas del SIA), siempre al día.
      · Revelado al hacer scroll ([data-reveal], línea de tiempo, pie).
      · Entrada escalonada de los horarios generados y de las recomendadas.
      · Halo que sigue al cursor sobre las tarjetas.
@@ -58,6 +58,8 @@
   $$("[data-cerrar-menu]").forEach((n) => n.addEventListener("click", () => abrirMenu(false)));
 
   /* ---------- Acciones de navegación (data-accion) ---------- */
+  // Las secciones se recorren con irA() de 08-interfaz.js, que baja hasta la
+  // sección y la marca en la barra superior.
   function desplazarA(sel) {
     const destino = sel ? $(sel) : null;
     const comportamiento = sinMovimiento.matches ? "auto" : "smooth";
@@ -65,17 +67,16 @@
     else window.scrollTo({ top: 0, behavior: comportamiento });
   }
   const pulsar = (sel) => { const b = $(sel); if (b) b.click(); };
-  // Abre la pestaña (con su propio botón, para que corra irA) y baja al panel.
-  const abrirVista = (tab, panel) => () => { pulsar(tab); requestAnimationFrame(() => desplazarA(panel)); };
+  const seccion = (v) => () => { if (typeof window.irA === "function") window.irA(v); };
 
   const ACCIONES = {
     inicio: () => desplazarA(null),
-    horario: abrirVista("#tab-horario", "#panelHorario"),
-    avance: abrirVista("#tab-horario", "#panelAvance"),
-    planear: abrirVista("#tab-horario", "#panelPlaneador"),
-    generador: abrirVista("#tab-generador", "#panelGenerador"),
-    cupos: abrirVista("#tab-cupos", "#panelTendencias"),
-    herramientas: abrirVista("#tab-herramientas", "#panelHerramientas"),
+    horario: seccion("horario"),
+    avance: seccion("avance"),
+    plan: seccion("plan"),
+    generador: seccion("generador"),
+    cupos: seccion("cupos"),
+    herramientas: seccion("herramientas"),
     "como-funciona": () => desplazarA("#como-funciona"),
     tema: () => pulsar("#theme-toggle")
   };
@@ -108,113 +109,53 @@
     if (revelar) revelar.observe(n); else n.classList.add("visible");
   });
 
-  /* ---------- Hero: entrada del texto y año del pie ---------- */
-  const hero = $("#hero");
-  requestAnimationFrame(() => requestAnimationFrame(() => { if (hero) hero.classList.add("listo"); }));
+  /* ---------- Año del pie ---------- */
   const anio = $("#pie-anio");
   if (anio) anio.textContent = String(new Date().getFullYear());
 
-  /* ---------- Carrusel infinito con las secciones ---------- */
-  const SECCIONES = [
-    { accion: "horario", nombre: "Mi horario", etq: "#horario", glifo: "Δ",
-      desc: "Arma tu semana grupo a grupo y mira los cruces al instante." },
-    { accion: "generador", nombre: "Generador", etq: "#automático", glifo: "∇",
-      desc: "Elige materias y franjas ocupadas: el generador busca las combinaciones sin choques." },
-    { accion: "avance", nombre: "Mi avance", etq: "#malla", glifo: "Σ",
-      desc: "Marca lo aprobado en la malla y descubre qué se desbloquea." },
-    { accion: "planear", nombre: "Planear lo que falta", etq: "#semestres", glifo: "λ",
-      desc: "Reparte las materias pendientes en los próximos semestres." },
-    { accion: "cupos", nombre: "Tendencias", etq: "#cupos", glifo: "μ",
-      desc: "Sigue cómo se agotan los cupos de cada grupo, snapshot a snapshot." },
-    { accion: "herramientas", nombre: "Herramientas", etq: "#campus", glifo: "π",
-      desc: "Delta perdido, estática, fluidos y mapas del campus." }
-  ];
+  /* ---------- Resumen de la portada ---------- */
+  // Lee lo que la planilla ya muestra (créditos, avance, plan, lecturas) y lo
+  // copia en las cifras de la portada. No duplica cálculos: si la planilla
+  // cambia esos textos, la portada se entera por MutationObserver.
+  const num = (t, re) => { const m = (t || "").match(re); return m ? m.slice(1).map(Number) : null; };
+  const poner = (id, txt) => { const n = document.getElementById(id); if (n && n.textContent !== txt) n.textContent = txt; };
+  function actualizarResumen() {
+    const cred = num($("#totalCreditos") && $("#totalCreditos").textContent, /(\d+)/);
+    const materias = document.querySelectorAll("#chips .chip").length;
+    poner("resCred", String(cred ? cred[0] : 0));
+    poner("resCredPie", materias === 1 ? "créditos · 1 materia" : `créditos · ${materias} materias`);
 
-  function ficha(dato, idx, copia) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "hero-item";
-    b.dataset.accion = dato.accion;
-    if (copia) { b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); }
-    else b.setAttribute("aria-label", "Ir a " + dato.nombre);
-
-    const fondo = document.createElement("span");
-    fondo.className = "hero-item-fondo";
-    fondo.setAttribute("aria-hidden", "true");
-    const glifo = document.createElement("span");
-    glifo.className = "hero-item-glifo";
-    glifo.textContent = dato.glifo;
-    fondo.appendChild(glifo);
-
-    const num = document.createElement("span");
-    num.className = "hero-item-num";
-    num.textContent = "[ " + String(idx + 1).padStart(2, "0") + " ]";
-
-    const desc = document.createElement("span");
-    desc.className = "hero-item-desc";
-    desc.textContent = dato.desc;
-
-    const pie = document.createElement("span");
-    pie.className = "hero-item-pie";
-    const nombre = document.createElement("span");
-    nombre.className = "hero-item-chip";
-    nombre.textContent = dato.nombre;
-    const etq = document.createElement("span");
-    etq.className = "hero-item-chip";
-    etq.textContent = dato.etq;
-    pie.append(nombre, etq);
-
-    b.append(fondo, num, desc, pie);
-    return b;
-  }
-
-  const pista = $("#hero-pista");
-  if (pista) {
-    // Dos vueltas idénticas: la pista se desplaza el 50 % y empalma sin costura.
-    const frag = document.createDocumentFragment();
-    SECCIONES.forEach((d, i) => frag.appendChild(ficha(d, i, false)));
-    SECCIONES.forEach((d, i) => frag.appendChild(ficha(d, i, true)));
-    pista.replaceChildren(frag);
-    pista.style.setProperty("--duracion", SECCIONES.length * 8 + "s");
-  }
-
-  /* ---------- Hojas de oxalis sueltas en el banner ---------- */
-  // Posiciones pseudoaleatorias pero fijas (misma semilla → mismo dibujo).
-  function sembrar(capa, n, semilla) {
-    if (!capa || capa.childElementCount) return;
-    let s = semilla;
-    const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-    const tipos = ["foliolo", "foliolo", "hoja"];
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i < n; i++) {
-      const tipo = tipos[Math.floor(rnd() * tipos.length)];
-      const base = tipo === "hoja" ? 46 : 26;
-      const el = document.createElement("span");
-      el.className = "petalo p-" + tipo;
-      const v = {
-        "--x": (rnd() * 100).toFixed(1) + "%",
-        "--y": (rnd() * 100).toFixed(1) + "%",
-        "--t": Math.round(base * (0.6 + rnd() * 0.9)) + "px",
-        "--r": Math.round(rnd() * 360) + "deg",
-        "--o": (0.22 + rnd() * 0.38).toFixed(2),
-        "--dx": Math.round(rnd() * 60 - 30) + "px",
-        "--dy": Math.round(rnd() * 50 + 10) + "px",
-        "--dr": Math.round(rnd() * 120 - 60) + "deg",
-        "--d": Math.round(14 + rnd() * 16) + "s",
-        "--retraso": -Math.round(rnd() * 30) + "s"
-      };
-      for (const k in v) el.style.setProperty(k, v[k]);
-      frag.appendChild(el);
+    const av = num($("#resumenAvance") && $("#resumenAvance").textContent, /(\d+)\s*de\s*(\d+)/);
+    if (av && av[1]) {
+      poner("resAvance", Math.round((av[0] / av[1]) * 100) + "%");
+      poner("resAvancePie", `${av[0]} de ${av[1]} créditos aprobados`);
     }
-    capa.appendChild(frag);
-  }
-  const pocos = window.matchMedia("(max-width: 700px)").matches;
-  sembrar($(".petalos-hero"), pocos ? 2 : 4, 7919);
 
-  // El carrusel y las hojas solo se mueven mientras el hero está en pantalla
-  if (hero && IO) {
-    new IO(([en]) => hero.classList.toggle("pausado", !en.isIntersecting)).observe(hero);
+    const pl = num($("#planResumen") && $("#planResumen").textContent, /(\d+)\s*semestre/);
+    const plCred = num($("#planResumen") && $("#planResumen").textContent, /(\d+)\s*créditos/);
+    poner("resPlan", String(pl ? pl[0] : 0));
+    poner("resPlanPie", plCred ? `semestres · ${plCred[0]} créditos` : "semestres planeados");
+
+    const sn = num($("#infoSnapshots") && $("#infoSnapshots").textContent, /(\d+)/);
+    if (sn) poner("resSnap", String(sn[0]));
+    const est = ($("#estado") && $("#estado").textContent || "").replace(/^\s*Actualizado:\s*/i, "").replace(/reintentar|recargar/gi, "").trim();
+    if (est) poner("resSnapPie", sn ? `lecturas · ${est}` : est);
   }
+  let resumenPendiente = false;
+  const programarResumen = () => {
+    if (resumenPendiente) return;
+    resumenPendiente = true;
+    requestAnimationFrame(() => { resumenPendiente = false; actualizarResumen(); });
+  };
+  if (MO) {
+    const obsResumen = new MO(programarResumen);
+    ["#totalCreditos", "#chips", "#resumenAvance", "#planResumen", "#infoSnapshots", "#estado"].forEach((sel) => {
+      const n = $(sel);
+      if (n) obsResumen.observe(n, { childList: true, characterData: true, subtree: true });
+    });
+  }
+  actualizarResumen();
+
 
   /* ---------- Entrada escalonada de tarjetas nuevas ---------- */
   // Solo se anima lo que aparece por primera vez: al reordenar o repintar,
@@ -246,10 +187,19 @@
     });
   }
 
+  /* ---------- Gráficas al cambiar de tema ---------- */
+  // Las gráficas de Chart.js se pintan en un lienzo con colores fijos: al
+  // pasar de oscuro a claro (o al revés) se vuelven a pintar con el tema nuevo.
+  document.addEventListener("temacambiado", () => {
+    if (typeof window.temaGraficas === "function") window.temaGraficas();
+    const tend = $("#panelTendencias");
+    if (tend && !tend.hidden && typeof window.pintarGrafico === "function") window.pintarGrafico();
+  });
+
   /* ---------- Halo que sigue al cursor sobre las tarjetas ---------- */
   // Un único halo fijo que se mueve con transform (lo compone la GPU, sin
   // repintar tarjetas). Solo con ratón y sin reducción de movimiento.
-  const SELECTOR_LUZ = ".timeline-panel, .hero-item, .gen-card, .plan-col, .pie-tarjeta";
+  const SELECTOR_LUZ = ".timeline-panel, .cifra, .gen-card, .plan-col, .pie-tarjeta";
   const luz = document.createElement("div");
   luz.className = "luz-cursor";
   luz.setAttribute("aria-hidden", "true");
