@@ -77,6 +77,12 @@ jobs:
           if [ -d css ]; then
             cp -r css _sitio/
           fi
+          # Índice por docente que lee js/01-nucleo.js. Solo el JSON: los .py
+          # de prediccion/ no se sirven.
+          if [ -f prediccion/indice.json ]; then
+            mkdir -p _sitio/prediccion
+            cp prediccion/indice.json _sitio/prediccion/
+          fi
           # Solo los últimos 5 días del historial: servirlo entero son
           # decenas de MB por visita, y Pages tiene un tope de tráfico.
           # Quien quiera la serie completa que clone el repo.

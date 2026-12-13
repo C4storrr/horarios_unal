@@ -16,11 +16,15 @@ jobs:
       # Requiere crear un OAuth client en https://login.tailscale.com/admin/settings/oauth
       # y guardar id/secret como Secrets del repo (Settings > Secrets and variables > Actions)
       - name: Conectar a la tailnet
-        uses: tailscale/github-action@v2
+        # Debe ser @v4: @v2 pasa TS_EXPERIMENT_OAUTH_AUTHKEY con `sudo -E`, que el
+        # runner actual ignora, y Tailscale rechaza la clave OAuth con
+        # "oauth authkeys are in experimental status". No volver a @v2.
+        uses: tailscale/github-action@v4
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
           tags: tag:ci
+          version: "1.104.5"
 
       - name: Enrutar la salida por el dongle (exit node)
         env:
