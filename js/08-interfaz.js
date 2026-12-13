@@ -16,17 +16,17 @@
    ========================================================================== */
 
 /* ================= Navegación por vistas =================
-   Cada destino de la barra es una vista real. Horario muestra el catálogo y
-   la grilla en dos columnas; Generador, Avance, Planeador, Tendencias y
-   Herramientas muestran solo su panel, a todo el ancho. Se conservan los
-   hashes históricos (#plan y #cupos) para no romper enlaces compartidos. */
+   Horario agrupa catálogo, grilla, avance y planeador. Los destinos #avance y
+   #plan mantienen enlaces directos a sus paneles dentro de esa misma pestaña.
+   Generador, Tendencias y Herramientas sí son vistas independientes. */
+const PANELES_HORARIO = ["#panelMaterias", "#panelHorario", "#panelAvance", "#panelPlaneador"];
 const VISTAS = {
-  horario:      {panels:["#panelMaterias", "#panelHorario"], principal:"#panelHorario"},
-  generador:    {panels:["#panelGenerador"], principal:"#panelGenerador"},
-  avance:       {panels:["#panelAvance"], principal:"#panelAvance"},
-  plan:         {panels:["#panelPlaneador"], principal:"#panelPlaneador"},
-  cupos:        {panels:["#panelTendencias"], principal:"#panelTendencias"},
-  herramientas: {panels:["#panelHerramientas"], principal:"#panelHerramientas"}
+  horario:      {panels:PANELES_HORARIO, principal:"#panelHorario", tab:"horario"},
+  avance:       {panels:PANELES_HORARIO, principal:"#panelAvance", tab:"horario"},
+  plan:         {panels:PANELES_HORARIO, principal:"#panelPlaneador", tab:"horario"},
+  generador:    {panels:["#panelGenerador"], principal:"#panelGenerador", tab:"generador"},
+  cupos:        {panels:["#panelTendencias"], principal:"#panelTendencias", tab:"cupos"},
+  herramientas: {panels:["#panelHerramientas"], principal:"#panelHerramientas", tab:"herramientas"}
 };
 const ALIAS_VISTA = {planeador:"plan", tendencias:"cupos", presentaciones:"herramientas"};
 const PANELES_VISTA = [...new Set(Object.values(VISTAS).flatMap(v=>v.panels))];
@@ -40,8 +40,9 @@ function normalizarVista(v){
 
 function marcarVista(v){
   vistaActual = v;
+  const tab = VISTAS[v].tab;
   document.querySelectorAll(".tabs button").forEach(b=>{
-    if(b.dataset.vista===v) b.setAttribute("aria-current","true");
+    if(b.dataset.vista===tab) b.setAttribute("aria-current","true");
     else b.removeAttribute("aria-current");
   });
 }
@@ -54,8 +55,9 @@ function mostrarVista(v){
   }
   const marco = $(".marco");
   if(marco){
-    marco.dataset.vista = v;
-    marco.classList.toggle("ancho", v!=="horario");
+    const tab = VISTAS[v].tab;
+    marco.dataset.vista = tab;
+    marco.classList.toggle("ancho", tab!=="horario");
   }
 }
 
@@ -115,8 +117,6 @@ function actualizarInsignias(){
   $("#bdgHorario").textContent   = cred ? cred+" cr" : "";
   const cand = [...CANDIDATAS].filter(c=>MATERIAS.has(c)).length;
   $("#bdgGenerador").textContent = cand ? String(cand) : "";
-  $("#bdgAvance").textContent    = APROBADAS.size ? String(APROBADAS.size) : "";
-  $("#bdgPlan").textContent      = PLAN.length ? String(PLAN.length) : "";
   $("#bdgCupos").textContent     = "";
 }
 

@@ -2131,10 +2131,8 @@ body.imprimiendo #printAll{display:block}
     <div class="nav-izq">
     <h1 class="marca"><small>Ingeniería Civil · </small>planilla de horario<a class="guino" href="https://www.youtube.com/watch?v=1rxYw7Y45Eo&amp;t=175s" target="_blank" rel="noopener noreferrer" aria-label="Minuto 2:55">♪</a></h1>
     <nav class="tabs" aria-label="Secciones de la página">
-      <button id="tab-horario" type="button" data-vista="horario" aria-controls="panelMaterias panelHorario" aria-current="true">Horario <span class="bdg" id="bdgHorario"></span></button>
+      <button id="tab-horario" type="button" data-vista="horario" aria-controls="panelMaterias panelHorario panelAvance panelPlaneador" aria-current="true">Horario <span class="bdg" id="bdgHorario"></span></button>
       <button id="tab-generador" type="button" data-vista="generador" aria-controls="panelGenerador">Generador <span class="bdg" id="bdgGenerador"></span></button>
-      <button id="tab-avance" type="button" data-vista="avance" aria-controls="panelAvance">Avance <span class="bdg" id="bdgAvance"></span></button>
-      <button id="tab-plan" type="button" data-vista="plan" aria-controls="panelPlaneador">Planeador <span class="bdg" id="bdgPlan"></span></button>
       <button id="tab-cupos" type="button" data-vista="cupos" aria-controls="panelTendencias">Tendencias <span class="bdg" id="bdgCupos"></span></button>
       <button id="tab-herramientas" type="button" data-vista="herramientas" aria-controls="panelHerramientas">Herramientas</button>
     </nav>
@@ -2375,7 +2373,7 @@ body.imprimiendo #printAll{display:block}
   </section>
 
   <!-- Avance en el plan de estudios -->
-  <section class="panel" id="panelAvance" aria-label="Mi avance en el plan de estudios" hidden>
+  <section class="panel" id="panelAvance" aria-label="Mi avance en el plan de estudios">
     <div class="titulo"><h2>Mi avance en el plan</h2><span class="dato" id="resumenAvance"></span></div>
     <div class="avance-barras" id="barrasAvance"></div>
     <div class="avance-acciones">
@@ -2439,7 +2437,7 @@ body.imprimiendo #printAll{display:block}
   </section>
 
   <!-- Planeador de semestres futuros -->
-  <section class="panel" id="panelPlaneador" aria-label="Planear los semestres que faltan" hidden>
+  <section class="panel" id="panelPlaneador" aria-label="Planear los semestres que faltan">
     <div class="titulo"><h2>Planear lo que falta</h2><span class="dato" id="planResumen"></span></div>
     <details class="ayuda-plegable" style="padding:12px 16px 0"><summary>Cómo organizar los próximos semestres</summary><p class="gen-ayuda">
       Arrastra las materias entre columnas o usa sus flechas para moverlas. Cada semestre muestra sus créditos y valida los prerrequisitos contra lo aprobado y los semestres anteriores. Las alertas no bloquean el plan porque podrías tener homologaciones no registradas.
