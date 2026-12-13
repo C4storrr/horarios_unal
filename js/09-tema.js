@@ -9,10 +9,12 @@
   const STORAGE_KEY = "tema-preferido";
   const TEMAS = new Set(["claro", "oscuro"]);
   const THEME_COLORS = {
-    oscuro: "#090909",
-    claro: "#f3f1ed"
+    oscuro: "#000000",
+    claro: "#f2f2f0"
   };
-  const MEDIA_TEMA = window.matchMedia("(prefers-color-scheme: dark)");
+  // Como en Wordtex, el tema por defecto es el oscuro (no sigue al sistema):
+  // el botón de la cabecera ofrece la variante clara y la recuerda.
+  const TEMA_POR_DEFECTO = "oscuro";
 
   function getTemaGuardado() {
     try {
@@ -41,7 +43,7 @@
   }
 
   function aplicarTema(tema) {
-    const temaValido = TEMAS.has(tema) ? tema : (MEDIA_TEMA.matches ? "oscuro" : "claro");
+    const temaValido = TEMAS.has(tema) ? tema : TEMA_POR_DEFECTO;
     HTML.setAttribute("data-tema", temaValido);
     if (META_COLOR) META_COLOR.setAttribute("content", THEME_COLORS[temaValido]);
     actualizarControlTema(temaValido);
@@ -56,7 +58,7 @@
     guardarTema(nuevo);
   }
 
-  aplicarTema(getTemaGuardado() || (MEDIA_TEMA.matches ? "oscuro" : "claro"));
+  aplicarTema(getTemaGuardado() || TEMA_POR_DEFECTO);
   HTML.classList.add("js-ready");
 
   if (TOGGLE) TOGGLE.addEventListener("click", toggleTema);
@@ -64,7 +66,7 @@
   let ticking = false;
 
   function actualizarNavbar() {
-    if (HEADER) HEADER.classList.toggle("scrolled", window.scrollY > 40);
+    if (HEADER) HEADER.classList.toggle("scrolled", window.scrollY > 50);
     ticking = false;
   }
 
@@ -75,14 +77,4 @@
   }, { passive: true });
 
   actualizarNavbar();
-
-  function alCambiarTemaSistema(evento) {
-    if (!getTemaGuardado()) aplicarTema(evento.matches ? "oscuro" : "claro");
-  }
-
-  if (typeof MEDIA_TEMA.addEventListener === "function") {
-    MEDIA_TEMA.addEventListener("change", alCambiarTemaSistema);
-  } else if (typeof MEDIA_TEMA.addListener === "function") {
-    MEDIA_TEMA.addListener(alCambiarTemaSistema);
-  }
 })();
