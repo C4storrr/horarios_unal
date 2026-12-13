@@ -3,7 +3,7 @@
  * ─────────────────────────────────────────────────────────────────────
  * Fondo negro, superficies #0f0f0f, esquinas rectas, Inter para el texto,
  * IBM Plex Mono para las etiquetas [ entre corchetes ], un único acento
- * morado (el rojo queda para errores y cupos agotados) y líneas finas de
+ * verde (el rojo queda para errores y cupos agotados) y líneas finas de
  * retícula. Movimiento: navbar que se difumina, menú a pantalla completa,
  * portada compacta con tu resumen, revelado al hacer scroll y la
  * línea de tiempo en escalera (ver js/10-animaciones.js).
@@ -154,7 +154,14 @@ html {
 body {
   min-height: 100vh;
   overflow-x: clip;
-  background: var(--fondo);
+  background:
+    radial-gradient(ellipse 85% 62% at -10% -5%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 68%),
+    radial-gradient(ellipse 72% 58% at 110% 42%, color-mix(in srgb, var(--azul-seleccion) 13%, transparent), transparent 72%),
+    linear-gradient(145deg,
+      color-mix(in srgb, var(--fondo) 92%, var(--accent)) 0%,
+      var(--fondo) 44%,
+      color-mix(in srgb, var(--fondo) 95%, var(--azul-seleccion)) 100%);
+  background-attachment: fixed;
   color: var(--text);
   font-family: var(--fuente-ui);
   font-size: .9375rem;
@@ -243,8 +250,8 @@ section.panel[hidden],
 
 /* ---------- Fondo con profundidad ---------- */
 /* Capa fija detrás de todo: retícula que se desvanece hacia los bordes, tres
-   brillos difusos (morado y azul) y un grano fino para quitarle lo «plano» al
-   negro. Es puramente decorativa. */
+   brillos difusos verdes y azules, y un grano fino. El degradado base también
+   vive en body para que siga visible aunque el navegador aísle z-index:-1. */
 .fondo-deco {
   position: fixed;
   inset: 0;
@@ -4264,6 +4271,8 @@ body:has(.menu-overlay.abierto) #barraMovil {
    ===================================================================== */
 
 /* ---------- Portada compacta con resumen ---------- */
+body[data-vista]:not([data-vista="horario"]) .portada { display: none; }
+
 .portada {
   position: relative;
   display: grid;
@@ -4810,3 +4819,232 @@ html[data-tema="claro"] .fondo-deco {
 }
 .gen-chip .ind-doc { margin-right: .1rem; }
 @media print { .ind-doc { display: none; } }
+
+/* =====================================================================
+   Ajuste de escala espacial y densidad
+   ===================================================================== */
+:root {
+  --ancho: 100rem;
+  --pad-x: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+/* La portada conserva presencia editorial sin empujar la herramienta demasiado
+   abajo. La columna de cifras tiene un ancho estable y el texto gana aire. */
+.portada {
+  grid-template-columns: minmax(0, 1.15fr) minmax(24rem, .85fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  padding-top: calc(var(--header-h) + clamp(2rem, 4.5vw, 3.75rem));
+}
+
+.portada-titulo {
+  max-width: 15ch;
+  font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+}
+
+.hero-planta {
+  right: calc(50% - 1rem);
+  width: min(18vw, 15rem);
+  opacity: .44;
+}
+
+html[data-tema="claro"] .hero-planta { opacity: .32; }
+
+.portada-cifras { gap: .65rem; }
+
+.cifra {
+  min-height: 7.5rem;
+  padding: .9rem 1.1rem 1rem;
+}
+
+.cifra-etq { top: .85rem; left: 1.1rem; }
+
+@media screen {
+  /* Horario, Avance y Planeador pertenecen al mismo flujo: 40–64 px bastan
+     para separarlos sin convertir la pestaña en una página interminable. */
+  .marco {
+    row-gap: clamp(2.5rem, 5vw, 4rem);
+    column-gap: clamp(1.25rem, 2vw, 2rem);
+  }
+
+  section.panel > .titulo {
+    margin-bottom: 1.1rem;
+    padding-bottom: .9rem;
+  }
+
+  section.panel > .titulo h2 {
+    font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+  }
+
+  section.panel > .titulo h2::before {
+    margin-bottom: .45rem;
+    font-size: .75rem;
+  }
+
+  #panelMaterias > .titulo h2,
+  #panelHorario > .titulo h2 {
+    font-size: clamp(1.45rem, 2.1vw, 1.9rem);
+  }
+
+  .titulo-acciones {
+    justify-content: flex-end;
+    gap: .5rem;
+  }
+
+  .btn-ics,
+  .avance-acciones button,
+  .plan-acciones button,
+  .ics-barra button {
+    padding-inline: .8rem;
+  }
+
+  .grilla-envoltura,
+  .malla-scroll,
+  .plan-cols,
+  .cmp-scroll,
+  .herr-tabla-w {
+    scrollbar-gutter: stable;
+    overscroll-behavior-inline: contain;
+  }
+
+  .bloque {
+    font-size: .72rem;
+    line-height: 1.3;
+  }
+
+  .bloque b { font-size: .76rem; }
+
+  .malla-red {
+    min-width: 1080px;
+    width: max(100%, 1080px);
+  }
+
+  .malla {
+    grid-template-columns: repeat(11, minmax(90px, 1fr));
+    gap: .35rem;
+    padding: 1rem;
+  }
+
+  .malla .caja { padding: .45rem; }
+  .malla .caja .n { font-size: .72rem; }
+
+  .plan-cols {
+    gap: .75rem;
+    padding-block: 1rem;
+  }
+
+  .plan-col {
+    flex: 0 0 clamp(14rem, 18vw, 16rem);
+    min-width: 14rem;
+    max-width: 16rem;
+  }
+}
+
+@media screen and (min-width: 981px) {
+  /* El catálogo deja de ocupar 400 px fijos y entrega ancho a los seis días. */
+  .marco {
+    grid-template-columns: clamp(20rem, 23vw, 23rem) minmax(0, 1fr);
+  }
+
+  #listaMaterias { max-height: min(64vh, 44rem); }
+}
+
+@media screen and (max-width: 980px) {
+  .portada {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .hero-planta {
+    right: 1rem;
+    width: min(28vw, 13rem);
+    opacity: .34;
+  }
+}
+
+/* En tableta la segunda fila de navegación ya es suficiente; la barra inferior
+   se reserva para móviles y devuelve unos 65 px de alto útil. */
+@media screen and (min-width: 761px) and (max-width: 980px) {
+  #barraMovil { display: none !important; }
+  body { padding-bottom: 0; }
+}
+
+@media screen and (max-width: 760px) {
+  .marco { row-gap: 2.5rem; }
+
+  .titulo-acciones { justify-content: flex-start; }
+  .titulo-acciones .dato { flex: 1 0 100%; }
+  .titulo-acciones .btn-ics { flex: 0 1 auto; }
+
+  .grilla {
+    grid-template-columns: 44px repeat(6, minmax(92px, 1fr));
+    min-width: 596px;
+  }
+
+  .grilla .esquina,
+  .grilla .dia { padding-block: .6rem; }
+
+  .malla2d-controles,
+  .malla2d-controles select {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .portada {
+    margin-bottom: 2rem;
+    padding-top: calc(var(--header-h) + 1.5rem);
+  }
+
+  .portada-titulo {
+    max-width: 12ch;
+    font-size: clamp(2.25rem, 11vw, 3.25rem);
+  }
+
+  .portada .sub { font-size: .95rem; }
+
+  .hero-planta {
+    right: -1rem;
+    width: min(42vw, 10.5rem);
+    opacity: .22;
+  }
+
+  .cifra {
+    min-height: 6.5rem;
+    padding: .8rem .9rem .85rem;
+  }
+
+  .cifra-etq { top: .72rem; left: .9rem; }
+  .cifra-num { font-size: clamp(1.9rem, 10vw, 2.5rem); }
+
+  .titulo-acciones .btn-ics {
+    flex: 1 1 calc(50% - .5rem);
+  }
+
+  .malla { padding: .75rem; }
+
+  .plan-col {
+    flex-basis: min(82vw, 16rem);
+    min-width: min(82vw, 16rem);
+    scroll-snap-align: start;
+  }
+
+  .plan-cols { scroll-snap-type: x proximity; }
+
+  .herr-tabla th,
+  .herr-tabla td,
+  .cmp-tabla th,
+  .cmp-tabla td {
+    padding: .55rem .65rem;
+    font-size: .78rem;
+  }
+
+  .head-top { padding-inline: .75rem; }
+
+  #theme-toggle,
+  .btn-menu {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}

@@ -57,6 +57,9 @@ function mostrarVista(v){
   if(marco){
     const tab = VISTAS[v].tab;
     marco.dataset.vista = tab;
+    document.body.dataset.vista = tab;
+    const portada = $("#hero");
+    if(portada) portada.hidden = tab!=="horario";
     marco.classList.toggle("ancho", tab!=="horario");
   }
 }
