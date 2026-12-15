@@ -11,7 +11,8 @@ const {
   colorPlan, aclarar, etiquetaPeriodo, etiquetaAct, firmaDe, etiquetaFam,
   aMin, deMin, numCupos, nc, normTexto,
   icsUTC, primerDia, fechaISOLocal, escICS, plegarICS, geoInterseccion,
-  metricasSemana, claveOrden, compararClaves, crearTopK
+  metricasSemana, claveOrden, compararClaves, crearTopK,
+  interpTabla, avanceDeHoras, probCupo, probConjunta
 } = require("../../js/puros.js");
 
 /* ---------------- parseCSV ---------------- */
@@ -317,4 +318,41 @@ test("crearTopK: coincide con ordenar todo y cortar (aleatorio)", () => {
     const esperado = v.map((c, i) => ({ c, i })).sort((a, b) => compararClaves(a.c, b.c) || a.i - b.i).slice(0, k).map((o) => o.i);
     assert.deepEqual(top.orden(), esperado);
   }
+});
+
+/* ---------------- Probabilidad de cupo en tu cita ---------------- */
+test("interpTabla: interpola y se queda en los extremos", () => {
+  assert.equal(interpTabla([0, 10], [0, 1], 5), 0.5);
+  assert.equal(interpTabla([0, 10], [0, 1], -3), 0);
+  assert.equal(interpTabla([0, 10], [0, 1], 99), 1);
+  assert.equal(interpTabla([0, 2, 4], [0, 1, 3], 3), 2);
+});
+
+test("avanceDeHoras: 0 antes de abrir y nunca pasa de 1", () => {
+  const cal = { h: [0, 10, 20], p: [0, 0.5, 1] };
+  assert.equal(avanceDeHoras(cal, -1), 0);
+  assert.equal(avanceDeHoras(cal, 5), 0.25);
+  assert.equal(avanceDeHoras(cal, 50), 1);
+});
+
+test("probCupo: baja a medida que avanza la inscripción y con grupos más llenos", () => {
+  const pj = [0.1, 0.5, 1], calib = { coef: [1.2, 0.3], intercepto: -0.5 };
+  const lento = [0.05, 0.2, 0.4], rapido = [0.5, 1, 1];
+  const a = probCupo(rapido, pj, 30, calib, 0.05), b = probCupo(rapido, pj, 30, calib, 0.6);
+  assert.ok(a > b, "más avance, menos probabilidad");
+  assert.ok(probCupo(lento, pj, 30, calib, 0.6) > b, "un grupo lento conserva más cupo");
+  assert.ok(a > 0 && a < 1);
+  assert.equal(probCupo(null, pj, 30, calib, 0.5), null);
+  assert.equal(probCupo(lento, pj, 0, calib, 0.5), null);
+});
+
+test("probConjunta: multiplica y cuenta los grupos sin dato", () => {
+  const r = probConjunta([0.5, 0.8, null]);
+  assert.ok(Math.abs(r.p - 0.4) < 1e-12);
+  assert.equal(r.sinDato, 1);
+});
+
+test("claveOrden «cupo»: más probable va primero", () => {
+  const m = metricasSemana([]);
+  assert.ok(compararClaves(claveOrden("cupo", m, { cupo: 0.9 }), claveOrden("cupo", m, { cupo: 0.2 })) < 0);
 });

@@ -99,6 +99,21 @@ async function traer(nombre){
 const claveDocente = n => (n||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
   .toUpperCase().replace(/[^A-Z ]+/g," ").replace(/\s+/g," ").trim();
 
+/* Opcional: si falta o viene dañado, la página sigue sin las inferencias. */
+async function cargarInferencias(){
+  try{
+    const doc = await (await traer("prediccion/inferencias.json")).json();
+    return doc && doc.v ? doc : null;
+  }catch(e){ return null; }
+}
+
+/* «1000004-B» + «(3) Grupo 3» → «1000004|3»: la clave de los scripts de
+   prediccion/ (sin el sufijo de sede, con el número del grupo). */
+function claveModelo(codigo, grupo){
+  const n = /^\((\d+)\)/.exec(String(grupo||"").trim());
+  return n ? `${String(codigo).split("-")[0]}|${Number(n[1])}` : null;
+}
+
 /* Opcional: si falta o viene dañado, la página sigue igual, sin barras. */
 async function cargarIndiceDoc(){
   try{
@@ -475,6 +490,10 @@ let HISTORIAL = new Map();  // "codigo|grupo" -> [{t:Date, cupos:Number}]
    tan pronto se llenan sus grupos frente a otros de la misma materia, ya
    descontado el horario y el tamaño del grupo. null si el archivo no está. */
 let INDICE_DOC = null;      // clave normalizada -> 0..100
+/* Inferencias de prediccion/inferencias.py (fantasmas, escasez, franjas,
+   cohortes, liberaciones y lo necesario para la probabilidad de cupo en tu
+   cita). null si el archivo no está: la página sigue igual sin ellas. */
+let INFER = null;
 let seleccion = almacen.leer(); // ["codigo|grupo", ...]
 let grafico = null;
 let modoTend = "mis";
@@ -724,8 +743,9 @@ async function cargarDatos(){
   const estado = $("#estado");
   estado.innerHTML = '<span class="punto"></span>Cargando datos…';
   try{
-    const [hor, hd, ind] = await Promise.all([cargarCSV("horarios.csv"), cargarHistorial(), cargarIndiceDoc()]);
+    const [hor, hd, ind, inf] = await Promise.all([cargarCSV("horarios.csv"), cargarHistorial(), cargarIndiceDoc(), cargarInferencias()]);
     INDICE_DOC = ind;
+    INFER = inf;
 
     MATERIAS = new Map();
     COLORES = null;
@@ -764,7 +784,7 @@ async function cargarDatos(){
     $("#conteoMaterias").textContent = textoConteo();
 
     pintarLista(); pintarHorario(); pintarAvance(); pintarCandidatas(); pintarGenLista(); prepararTendencias();
-    privLlamar("hmInvalidar");
+    if(typeof pintarInferencias==="function") pintarInferencias();
     aplicarEnlaceCompartido();
     try{ pintarGrafico(); }catch(e){ msjLienzo("La gráfica falló al dibujarse. Recarga la página para intentar de nuevo."); }
   }catch(e){

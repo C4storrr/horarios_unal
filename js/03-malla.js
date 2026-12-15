@@ -587,6 +587,13 @@ function cajaAsignatura(cod, d, enHorario, planIdx){
     : ev.faltan.length ? "Falta: " + ev.faltan.map(listaOps).join(", ") + " · clic para marcar como aprobada · doble clic para ver conexiones"
     : ev.ca ? "Falta: " + textoCA(ev.ca) + " · clic para marcar como aprobada · doble clic para ver conexiones"
     : "Puedes inscribirla · clic: marcar como aprobada · doble clic: ver conexiones";
+  const cue = typeof cuelloDe==="function" ? cuelloDe(cod) : null;
+  if(cue){
+    // Cuello de botella (prediccion/inferencias.py): se llena rápido y abre muchas
+    b.classList.add("cuello");
+    b.insertAdjacentHTML("beforeend", `<span class="cuello-marca" aria-hidden="true">cuello</span>`);
+    b.title += ` · Cuello de botella: en 2026-2 se tomó el ${Math.round(cue.f50*100)} % de su cupo a mitad de la inscripción y abre ${cue.desbloquea} materias`;
+  }
   marcarPlanEnCaja(b, planIdx ? planIdx.get(cod) : undefined);
   b.addEventListener("click",e=>{ if(e.detail<2) programarAprobarMalla2D(cod); });
   b.addEventListener("dblclick",e=>{ e.preventDefault(); mostrarRelacionesMalla2D(cod); });

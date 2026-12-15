@@ -692,7 +692,6 @@ footer a{color:var(--azul)}
 .cmp-tabla button:hover{border-color:var(--tinta-suave); color:var(--tinta)}
 .cmp-tabla button.usar-cmp{border-color:var(--azul); color:var(--azul)}
 
-
 /* ---------- Preferencias de profesor en el generador ---------- */
 .gen-prof{padding:14px 16px; border-top:1px solid var(--cuadricula)}
 .gen-prof h3{font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; color:var(--tinta-suave); margin:0 0 8px}
@@ -1061,7 +1060,6 @@ details.gen-avanzado[open] summary::before{content:"– "}
   .grilla .esquina, .grilla .dia{font-size:.95rem; letter-spacing:.08em}
 }
 
-
 /* =====================================================================
    COMPARACIÓN DE HORARIOS (generador)
    ===================================================================== */
@@ -1147,7 +1145,7 @@ details.gen-avanzado[open] summary::before{content:"– "}
   h1 small{color:var(--tinta-suave); letter-spacing:.18em}
   .estado, #btnImprimir, #btnMostrarCatalogo, .tabs{display:none}
   .marco{display:block; max-width:none; padding:10px 0 0}
-  #panelMaterias, #panelTendencias, #panelAvance, #panelPlaneador, #panelGenerador, #panelHerramientas, #panelPresentaciones, footer{display:none!important}
+  #panelMaterias, #panelTendencias, #panelAvance, #panelPlaneador, #panelGenerador, #panelHerramientas, footer{display:none!important}
   section.panel{border:none; box-shadow:none; overflow:visible}
   .panel > .titulo{padding:0 0 6px}
   .resumen{padding:8px 0; border-bottom:none; font-size:.72rem}
@@ -1270,7 +1268,7 @@ details.gen-avanzado[open] summary::before{content:"– "}
 .herr-acc button:hover{background:var(--verde-claro)}
 .herr-acc button.pri{background:var(--tinta); color:var(--papel); border-color:var(--tinta)}
 .herr-acc button:disabled{opacity:.45; cursor:default}
-.herr-err{font-size:.76rem; color:var(--rojo); line-height:1.4}
+
 .herr-plot{border:1px solid var(--linea,#DCE4D8); border-radius:10px; background:var(--blanco); overflow:hidden}
 .herr-plot svg{display:block; width:100%; height:auto}
 .herr-leyenda{display:flex; flex-wrap:wrap; gap:4px 12px; padding:8px 12px; border-top:1px solid var(--linea,#DCE4D8);
@@ -1288,10 +1286,7 @@ details.gen-avanzado[open] summary::before{content:"– "}
   color:var(--tinta-suave); padding:8px 10px; border-bottom:1px solid var(--linea,#DCE4D8); background:var(--papel)}
 .herr-tabla td{padding:6px 10px; border-bottom:1px solid var(--cuadricula); white-space:nowrap}
 .herr-vacio{padding:14px; border:1px dashed var(--linea-fuerte,#C3CEC6); border-radius:10px; color:var(--tinta-suave); font-size:.86rem}
-.herr-nav{display:flex; gap:6px; padding:12px 18px 0; flex-wrap:wrap}
-.herr-nav button{min-height:34px; padding:0 14px; border:1px solid var(--linea-fuerte,#C3CEC6); border-radius:99px; background:var(--blanco);
-  color:var(--tinta); font:600 .84rem "Inter",sans-serif; cursor:pointer}
-.herr-nav button[aria-selected="true"]{background:var(--tinta); color:var(--papel); border-color:var(--tinta)}
+
 .herr-tool[hidden]{display:none}
 .herr-form select,.dl-opc select{width:100%; font:.82rem "Inter",sans-serif; color:var(--tinta); min-height:34px;
   border:1px solid var(--linea-fuerte,#C3CEC6); border-radius:var(--radio); padding:6px 8px; background:var(--blanco)}
@@ -1318,777 +1313,19 @@ details.gen-avanzado[open] summary::before{content:"– "}
 .dl-tabla button{border:0; background:none; color:var(--rojo); font-size:1.05rem; cursor:pointer; padding:2px 8px}
 .dl-tabla tr.dl-mala td{background:var(--rojo-claro)}
 .dl-aviso{margin:0 0 12px; padding:10px 12px; border-radius:8px; background:var(--ambar-claro); font-size:.84rem; line-height:1.45}
-.es-lienzo{border:1px solid var(--linea,#DCE4D8); border-radius:10px; background:var(--blanco); margin-bottom:12px; overflow:hidden}
-.es-lienzo svg{display:block; width:100%; height:auto; touch-action:none; cursor:crosshair; user-select:none}
-.es-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px}
-.es-card{border:1px solid var(--linea,#DCE4D8); border-radius:10px; padding:10px}
-.es-card h4{margin:0 0 6px; font:600 .78rem "IBM Plex Mono",monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--tinta-suave)}
-.es-card .herr-acc{margin-top:8px}
-.es-card select{font:.78rem "Inter",sans-serif; min-height:30px; border:1px solid var(--linea,#DCE4D8); border-radius:5px; background:var(--blanco); color:var(--tinta)}
-.es-card .dl-tabla input{min-width:56px}
-.es-res h4{margin:14px 0 6px; font:600 .8rem "Inter",sans-serif}
-#esEjemplo{font:.84rem "Inter",sans-serif; min-height:34px; border:1px solid var(--linea-fuerte,#C3CEC6); border-radius:var(--radio); padding:0 8px; background:var(--blanco)}
-.hm-ctl{display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; margin-bottom:10px}
-.hm-dias{display:flex; gap:4px; flex-wrap:wrap}
-.hm-dias button,#hmPlay{min-height:34px; min-width:40px; padding:0 10px; border:1px solid var(--linea-fuerte,#C3CEC6); border-radius:8px; background:var(--blanco);
-  color:var(--tinta); font:600 .82rem "Inter",sans-serif; cursor:pointer}
-.hm-dias button[aria-pressed="true"]{background:var(--tinta); color:var(--papel); border-color:var(--tinta)}
-.hm-hora{display:flex; gap:8px; align-items:center; flex:1 1 260px}
-.hm-hora input[type=range]{flex:1; min-width:120px}
-.hm-hora b{min-width:104px; font-size:.82rem}
-.hm-d{display:grid; gap:3px; font:600 .72rem "Inter",sans-serif; color:var(--tinta-suave)}
-.hm-d input{width:110px; min-height:32px; font:.82rem "IBM Plex Mono",monospace; border:1px solid var(--linea-fuerte,#C3CEC6); border-radius:var(--radio); padding:0 8px; background:var(--blanco)}
-.hm-grid{display:grid; grid-template-columns:1fr minmax(250px,310px); gap:12px; align-items:start}
-@media (max-width:980px){ .hm-grid{grid-template-columns:1fr} }
-.hm-grid .dl-mapa{margin-bottom:0}
-.hm-lado h4{margin:0 0 6px; font:600 .78rem "IBM Plex Mono",monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--tinta-suave)}
-.hm-lado h4:not(:first-child){margin-top:14px}
-.hm-top{list-style:none; margin:0; padding:0; display:grid; gap:5px}
-.hm-top li{display:grid; grid-template-columns:42px 1fr 44px; gap:6px; align-items:center; font-size:.78rem; position:relative}
-.hm-top .c{font:600 .78rem "IBM Plex Mono",monospace}
-.hm-top .n{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--tinta-suave); position:relative; z-index:1}
-.hm-top .b{text-align:right; font:600 .78rem "IBM Plex Mono",monospace}
-.hm-top i{position:absolute; left:48px; top:0; bottom:0; border-radius:3px; opacity:.28}
-#hmBarras{width:100%; height:auto}
-.hm-sin{margin-top:8px; font-size:.84rem}
-.hm-sin summary{cursor:pointer; font-weight:600}
-.mov-h{margin:0 0 6px; font:600 .78rem "IBM Plex Mono",monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--tinta-suave)}
-.mov-ref{margin:0; padding-left:18px; display:grid; gap:6px; font-size:.82rem; line-height:1.4}
-.mov-ref a{color:var(--azul)}
-#herrMov .hm-d select{font:.82rem "Inter",sans-serif; border:1px solid var(--linea-fuerte,#C3CEC6); border-radius:var(--radio); background:var(--blanco); padding:0 8px}
-.pob-barras{display:grid; gap:5px; margin-bottom:6px}
-.pob-barras div{display:grid; grid-template-columns:150px 1fr 52px; gap:8px; align-items:center; font-size:.8rem; position:relative}
-.pob-barras i{display:block; height:12px; background:var(--verde); border-radius:3px; min-width:1px}
-.pob-barras b{font:600 .78rem "IBM Plex Mono",monospace; text-align:right}
-.priv-gate{max-width:380px; margin:34px auto; padding:20px; border:1px solid var(--linea,#DCE4D8); border-radius:12px; text-align:center; background:var(--blanco)}
-.priv-gate input{width:100%; min-height:38px; margin:8px 0; padding:0 10px; border:1px solid var(--linea-fuerte,#C3CEC6); border-radius:var(--radio); font:.9rem "IBM Plex Mono",monospace}
-.rot-grid{display:grid; grid-template-columns:1fr 1.15fr; gap:12px; align-items:start}
-@media (max-width:900px){ .rot-grid{grid-template-columns:1fr} }
-.rot-grid canvas{width:100%; height:auto; border:1px solid var(--linea,#DCE4D8); border-radius:10px; background:var(--blanco)}
-/* PRESENTACION:CSS:ini */
 
-#panelPresentaciones{font-family:var(--fuente-base); color:var(--tinta); font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased}
-#panelPresentaciones .pres-pie{margin:0; padding:10px 18px 16px; max-width:none}
-#panelPresentaciones, #printAll{--papel:#FAFBF7;
-  --tinta:#182720;
-  --tinta-suave:#55645A;
-  --verde:#147A46;
-  --verde-claro:#E4F2E9;
-  --rojo:#B3372E;
-  --azul:#2B5DA8;
-  --azul-claro:#E7EEF9;
-  --blanco:#FFFFFF;
-  --linea:#DCE4D8;
-  --linea-fuerte:#C3CEC6;
-  --sombra:0 1px 2px rgba(24,39,32,.05), 0 6px 20px rgba(24,39,32,.05);
-  --fuente-base:"Helvetica Neue", Helvetica, Arial, sans-serif;
-  --fuente-mono:ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;}
-#panelPresentaciones *, #printAll *{box-sizing:border-box; margin:0; padding:0}
-@media (prefers-reduced-motion: reduce){
-#panelPresentaciones *, #printAll *{transition:none!important; animation:none!important}
-}
-#panelPresentaciones .mono, #printAll .mono, #panelPresentaciones code, #printAll code, #panelPresentaciones kbd, #printAll kbd, #panelPresentaciones samp, #printAll samp{font-family:var(--fuente-mono)}
-#panelPresentaciones .sr-only, #printAll .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
-#panelPresentaciones .gen-ayuda, #printAll .gen-ayuda{font-size:.84rem; color:var(--tinta-suave); line-height:1.5; margin:.5rem 0 0}
-#panelPresentaciones .gen-ayuda kbd, #printAll .gen-ayuda kbd{font-size:.8em; padding:1px 5px; border:1px solid var(--linea-fuerte); border-radius:4px; background:var(--papel)}
-#panelPresentaciones :focus-visible, #printAll :focus-visible{outline:3px solid #147A4699; outline-offset:2px}
-#panelPresentaciones > .titulo{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;
-  padding:14px 18px; border-bottom:1px solid var(--linea);}
-#panelPresentaciones > .titulo h2{font-size:1.02rem; font-weight:700; color:var(--tinta)}
-#panelPresentaciones > .titulo .dato{font-family:var(--fuente-mono); font-size:.82rem; color:var(--tinta-suave)}
-#panelPresentaciones .pres-gal, #printAll .pres-gal{padding:18px; display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px}
-#panelPresentaciones .pres-card, #printAll .pres-card{text-align:left; border:1px solid var(--linea); border-radius:12px; padding:16px;
-  background:var(--blanco); cursor:pointer; display:grid; gap:6px; font-family:inherit; color:inherit;
-  transition:border-color .12s, background .12s;}
-#panelPresentaciones .pres-card:hover, #printAll .pres-card:hover{border-color:var(--verde); background:var(--verde-claro)}
-#panelPresentaciones .pres-card b, #printAll .pres-card b{font:600 1rem var(--fuente-base); color:var(--tinta)}
-#panelPresentaciones .pres-card span, #printAll .pres-card span{font-size:.82rem; color:var(--tinta-suave); line-height:1.4}
-#panelPresentaciones .pres-card .tag, #printAll .pres-card .tag{justify-self:start; font:600 .66rem var(--fuente-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--verde)}
-#panelPresentaciones #presVisor, #printAll #presVisor{padding:14px 18px 18px}
-#panelPresentaciones .pres-bar, #printAll .pres-bar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px}
-#panelPresentaciones .pres-bar button, #printAll .pres-bar button, #panelPresentaciones .pres-nav button, #printAll .pres-nav button, #panelPresentaciones .pres-bar select, #printAll .pres-bar select{min-height:36px; padding:0 14px; border:1px solid var(--linea-fuerte); border-radius:8px;
-  background:var(--blanco); color:var(--tinta); font:600 .84rem var(--fuente-base); cursor:pointer;
-  transition:border-color .12s, background .12s;}
-#panelPresentaciones .pres-bar select, #printAll .pres-bar select{padding:0 8px; max-width:100%; font-weight:500}
-#panelPresentaciones .pres-bar button:hover, #printAll .pres-bar button:hover, #panelPresentaciones .pres-nav button:hover:not([aria-disabled="true"]), #printAll .pres-nav button:hover:not([aria-disabled="true"]), #panelPresentaciones .pres-bar select:hover, #printAll .pres-bar select:hover{border-color:var(--tinta-suave); background:var(--papel)}
-#panelPresentaciones .pres-nav button.pri, #printAll .pres-nav button.pri{background:var(--tinta); color:var(--papel); border-color:var(--tinta)}
-#panelPresentaciones .pres-nav button.pri:hover:not([aria-disabled="true"]), #printAll .pres-nav button.pri:hover:not([aria-disabled="true"]){background:#0f1a14}
-#panelPresentaciones .pres-nav button[aria-disabled="true"], #printAll .pres-nav button[aria-disabled="true"]{opacity:.4; cursor:default}
-#panelPresentaciones .pres-tit, #printAll .pres-tit{font:600 .9rem var(--fuente-base); color:var(--tinta-suave); flex:1; min-width:140px}
-#panelPresentaciones .dl-snap, #printAll .dl-snap{display:flex; gap:6px; align-items:center; font:500 .8rem var(--fuente-base); color:var(--tinta-suave); cursor:pointer; min-height:36px}
-#panelPresentaciones .pres-stage, #printAll .pres-stage, #panelPresentaciones .print-slide, #printAll .print-slide{--u:1cqw}
-#panelPresentaciones .pres-stage, #printAll .pres-stage{container-type:inline-size; position:relative; width:100%; aspect-ratio:16/9; overflow:hidden;
-  background:#fff; border:1px solid var(--linea-fuerte); border-radius:10px; outline:none;
-  box-shadow:0 2px 8px rgba(24,39,32,.04);}
-#panelPresentaciones .pres-stage:focus-visible, #printAll .pres-stage:focus-visible{box-shadow:0 0 0 3px #147A4666; outline:none}
-#panelPresentaciones .pres-stage:fullscreen, #printAll .pres-stage:fullscreen{width:min(100vw,calc(100vh*16/9)); height:auto; margin:auto; border:0; border-radius:0}
-@supports not (width:1cqw){
-#panelPresentaciones .pres-stage, #printAll .pres-stage, #panelPresentaciones .print-slide, #printAll .print-slide{--u:.6vw}
-}
-#panelPresentaciones .pres-slide, #printAll .pres-slide{position:absolute; inset:0; padding:calc(var(--u)*3.8) calc(var(--u)*4.8);
-  font-size:calc(var(--u)*2); line-height:1.55; font-family:var(--fuente-base); color:#1E2A24;
-  display:flex; flex-direction:column; overflow:hidden; animation:presEntra .22s ease;}
 @keyframes presEntra{from{opacity:0; transform:translateX(calc(var(--u)*1.5))} to{opacity:1; transform:none}}
-#panelPresentaciones .pres-slide h2, #printAll .pres-slide h2{font-weight:700; font-size:calc(var(--u)*3.4); line-height:1.1; font-family:var(--fuente-base);
-  letter-spacing:-.015em;
-  margin:0 0 calc(var(--u)*2);
-  padding-bottom:calc(var(--u)*1.2);
-  border-bottom:calc(var(--u)*.35) solid var(--verde);
-  display:flex; flex-direction:column; gap:calc(var(--u)*.3);}
-#panelPresentaciones .pres-slide h2 small, #printAll .pres-slide h2 small{font-weight:600; font-size:max(11px, calc(var(--u)*1.5)); font-family:var(--fuente-mono); color:var(--tinta-suave);
-  letter-spacing:.14em; text-transform:uppercase; order:-1;}
-#panelPresentaciones .pres-slide ul, #printAll .pres-slide ul{margin:calc(var(--u)*.4) 0; padding-left:calc(var(--u)*2.6); display:grid; gap:calc(var(--u)*1)}
-#panelPresentaciones .pres-slide li::marker, #printAll .pres-slide li::marker{color:var(--verde)}
-#panelPresentaciones .pres-slide .muted, #printAll .pres-slide .muted{color:var(--tinta-suave)}
-#panelPresentaciones .pres-slide .cols, #printAll .pres-slide .cols{display:grid; grid-template-columns:var(--cols,1fr 1fr); gap:calc(var(--u)*3.5); flex:1; min-height:0; align-items:center}
-#panelPresentaciones .pres-slide .cols.c-tabla, #printAll .pres-slide .cols.c-tabla{--cols:1.35fr 1fr; align-items:start}
-#panelPresentaciones .pres-slide .cols.c-sim, #printAll .pres-slide .cols.c-sim{--cols:1.15fr 1fr; align-items:stretch}
-#panelPresentaciones .pres-fig, #printAll .pres-fig{width:100%; height:100%; max-height:100%}
-#panelPresentaciones .pres-fig-wrap, #printAll .pres-fig-wrap{height:100%; min-height:0; display:flex; justify-content:center}
-#panelPresentaciones .pres-fig-wrap.sim-wrap, #printAll .pres-fig-wrap.sim-wrap{align-items:stretch}
-#panelPresentaciones .pres-eq, #printAll .pres-eq{font-family:var(--fuente-base); font-style:italic;
-  font-size:calc(var(--u)*2.5); line-height:1.75; text-align:center;
-  margin:calc(var(--u)*.6) 0; color:#1E2A24;}
-#panelPresentaciones .pres-eq.eq-sm, #printAll .pres-eq.eq-sm{font-size:calc(var(--u)*2.1); margin:calc(var(--u)*.8) 0}
-#panelPresentaciones .pres-eq b, #printAll .pres-eq b{font-style:normal; font-weight:700}
-#panelPresentaciones .pres-eq .eq-tag, #printAll .pres-eq .eq-tag{font-family:var(--fuente-mono); font-size:max(11px, calc(var(--u)*1.5)); font-style:normal}
-#panelPresentaciones .pres-eq .fr, #printAll .pres-eq .fr{display:inline-flex; flex-direction:column; vertical-align:middle;
-  text-align:center; margin:0 calc(var(--u)*.35); line-height:1.2;}
-#panelPresentaciones .pres-eq .fr i, #printAll .pres-eq .fr i{font-style:italic; padding:0 calc(var(--u)*.5)}
-#panelPresentaciones .pres-eq .fr i:first-child, #printAll .pres-eq .fr i:first-child{border-bottom:calc(var(--u)*.12) solid currentColor; border-bottom-width:max(1px, calc(var(--u)*.12))}
-#panelPresentaciones .pres-res, #printAll .pres-res{margin:calc(var(--u)*1.2) auto 0; padding:calc(var(--u)*1.4) calc(var(--u)*2.6);
-  border:max(2px, calc(var(--u)*.3)) solid var(--verde); border-radius:calc(var(--u)*1);
-  background:var(--verde-claro);
-  font-weight:700; font-size:calc(var(--u)*3); font-family:var(--fuente-base); letter-spacing:-.01em;
-  text-align:center; color:#0E4F2E;}
-#panelPresentaciones .pres-res.sm, #printAll .pres-res.sm{font-size:calc(var(--u)*2.4)}
-#panelPresentaciones .pres-res-mini, #printAll .pres-res-mini{margin-top:calc(var(--u)*1.5); padding:calc(var(--u)*.9) calc(var(--u)*1.4);
-  background:var(--verde-claro);
-  border-left:max(3px, calc(var(--u)*.3)) solid var(--verde);
-  border-radius:0 calc(var(--u)*.6) calc(var(--u)*.6) 0;
-  font-weight:700; font-size:calc(var(--u)*2.2); color:#0E4F2E;}
-#panelPresentaciones .pres-res-mini sub, #printAll .pres-res-mini sub{font-size:.7em}
-#panelPresentaciones .pres-nota-b, #printAll .pres-nota-b{margin-top:auto; padding:calc(var(--u)*1) calc(var(--u)*1.5);
-  border-left:max(3px, calc(var(--u)*.4)) solid #C24438; background:#FBEAE8;
-  font-size:calc(var(--u)*1.65); border-radius:0 calc(var(--u)*.6) calc(var(--u)*.6) 0;}
-#panelPresentaciones .pres-nota-b.info, #printAll .pres-nota-b.info{border-left-color:var(--azul); background:var(--azul-claro)}
-#panelPresentaciones .pres-nota-b.nota-sm, #printAll .pres-nota-b.nota-sm{font-size:max(11px, calc(var(--u)*1.4)); margin-top:calc(var(--u)*1.4)}
-#panelPresentaciones .pres-aside, #printAll .pres-aside{text-align:center; margin-top:calc(var(--u)*1.6); color:var(--tinta-suave)}
-#panelPresentaciones .pres-slide p.lead, #printAll .pres-slide p.lead{font-size:calc(var(--u)*1.95); margin:0 0 calc(var(--u)*1.2)}
-#panelPresentaciones .pres-slide p.sub, #printAll .pres-slide p.sub{font-size:calc(var(--u)*1.8); margin:calc(var(--u)*1.2) 0 0}
-#panelPresentaciones .ref-lnk, #printAll .ref-lnk{color:var(--verde); font-weight:700}
-#panelPresentaciones .pres-portada, #printAll .pres-portada{justify-content:center;
-  background:linear-gradient(135deg,#1E2A24 0%, #2f4a37 100%);
-  color:#FAFBF7; padding:calc(var(--u)*4.2) calc(var(--u)*5.2);}
-#panelPresentaciones .pres-portada .k, #printAll .pres-portada .k{font-weight:600; font-size:max(11px, calc(var(--u)*1.7)); font-family:var(--fuente-mono);
-  letter-spacing:.16em; text-transform:uppercase; color:#9be15d;
-  margin:0 0 calc(var(--u)*2);}
-#panelPresentaciones .pres-portada h1, #printAll .pres-portada h1{font-weight:700; font-size:calc(var(--u)*7); line-height:1.02; font-family:var(--fuente-base);
-  letter-spacing:-.02em; margin:0 0 calc(var(--u)*1.6);}
-#panelPresentaciones .pres-portada .portada-sub, #printAll .pres-portada .portada-sub{font-size:calc(var(--u)*3); line-height:1.35;
-  color:#FAFBF7; opacity:.95; max-width:82%; margin:0 0 calc(var(--u)*4);}
-#panelPresentaciones .pres-portada .portada-meta, #printAll .pres-portada .portada-meta{display:flex; gap:calc(var(--u)*1.5); align-items:center; margin:0 0 calc(var(--u)*2)}
-#panelPresentaciones .pres-portada .portada-fecha, #printAll .pres-portada .portada-fecha{font-weight:600; font-size:calc(var(--u)*2); font-family:var(--fuente-mono); color:#9be15d;
-  padding:calc(var(--u)*.5) calc(var(--u)*1.4);
-  border:1px solid #9be15d; border-radius:999px;}
-#panelPresentaciones .pres-portada .portada-ref, #printAll .pres-portada .portada-ref{font-size:max(11px, calc(var(--u)*1.6)); line-height:1.6;
-  color:#FAFBF7; opacity:.8; max-width:82%;}
-#panelPresentaciones .pres-tabla, #printAll .pres-tabla{border-collapse:collapse; width:100%; font-size:calc(var(--u)*1.95)}
-#panelPresentaciones .pres-tabla tr, #printAll .pres-tabla tr{border-bottom:1px solid var(--linea)}
-#panelPresentaciones .pres-tabla tr:first-child, #printAll .pres-tabla tr:first-child{border-top:1px solid var(--linea)}
-#panelPresentaciones .pres-tabla td, #printAll .pres-tabla td{padding:calc(var(--u)*.9) calc(var(--u)*1.2); vertical-align:top}
-#panelPresentaciones .pres-tabla td:first-child, #printAll .pres-tabla td:first-child{color:var(--tinta-suave); width:46%}
-#panelPresentaciones .pres-tabla td:last-child, #printAll .pres-tabla td:last-child{font-family:var(--fuente-mono); font-size:calc(var(--u)*1.8)}
-#panelPresentaciones .pres-tabla b, #printAll .pres-tabla b{color:var(--tinta)}
-#panelPresentaciones .pres-tabla-libro, #printAll .pres-tabla-libro{width:100%; border-collapse:collapse; font-size:calc(var(--u)*1.7); line-height:1.35; color:#1E2A24}
-#panelPresentaciones .pres-tabla-libro caption, #printAll .pres-tabla-libro caption{caption-side:top; text-align:left;
-  font-weight:600; font-size:calc(var(--u)*2); line-height:1.3;
-  padding-bottom:calc(var(--u)*1); letter-spacing:-.005em;}
-#panelPresentaciones .pres-tabla-libro thead th, #printAll .pres-tabla-libro thead th{background:#EEF2EA; padding:calc(var(--u)*.8) calc(var(--u)*1.1);
-  border-top:max(2px, calc(var(--u)*.22)) solid #1E2A24;
-  border-bottom:max(1px, calc(var(--u)*.12)) solid #1E2A24;
-  font-weight:700; font-size:calc(var(--u)*1.65);
-  text-align:center; vertical-align:middle;}
-#panelPresentaciones .pres-tabla-libro thead th.fl, #printAll .pres-tabla-libro thead th.fl{text-align:left; vertical-align:bottom}
-#panelPresentaciones .pres-tabla-libro thead th.un, #printAll .pres-tabla-libro thead th.un{font-family:var(--fuente-mono); font-weight:600}
-#panelPresentaciones .pres-tabla-libro thead .sub, #printAll .pres-tabla-libro thead .sub{display:block; font-weight:500; font-size:max(11px, calc(var(--u)*1.4)); line-height:1.25; font-family:var(--fuente-mono);
-  color:var(--tinta-suave); margin-top:calc(var(--u)*.2);}
-#panelPresentaciones .pres-tabla-libro tbody td, #printAll .pres-tabla-libro tbody td{padding:calc(var(--u)*.55) calc(var(--u)*1.1);
-  border-bottom:1px solid #E3E8DE;
-  font-family:var(--fuente-mono); text-align:right; font-size:calc(var(--u)*1.65);}
-#panelPresentaciones .pres-tabla-libro tbody td:first-child, #printAll .pres-tabla-libro tbody td:first-child{text-align:left; font-family:var(--fuente-base); font-weight:500; font-size:calc(var(--u)*1.7)}
-#panelPresentaciones .pres-tabla-libro tbody tr.hg, #printAll .pres-tabla-libro tbody tr.hg{background:#E4F2E9; box-shadow:inset max(3px, calc(var(--u)*.25)) 0 0 var(--verde)}
-#panelPresentaciones .pres-tabla-libro tbody tr.hg td, #printAll .pres-tabla-libro tbody tr.hg td{font-weight:700; color:#0E4F2E}
-#panelPresentaciones .pres-tabla-libro + .pie-tabla, #printAll .pres-tabla-libro + .pie-tabla{font-weight:500; font-size:max(11px, calc(var(--u)*1.35)); font-family:var(--fuente-mono);
-  color:var(--tinta-suave); margin-top:calc(var(--u)*.7);}
-#panelPresentaciones .pres-ctl, #printAll .pres-ctl{display:grid; gap:calc(var(--u)*1.2); font-size:calc(var(--u)*1.9); align-content:start}
-#panelPresentaciones .pres-ctl label, #printAll .pres-ctl label{display:block}
-#panelPresentaciones .pres-ctl input[type=range], #printAll .pres-ctl input[type=range]{width:100%; margin-top:calc(var(--u)*.5); accent-color:var(--verde)}
-#panelPresentaciones .pres-ctl .v, #printAll .pres-ctl .v{display:grid; grid-template-columns:1fr auto;
-  border-bottom:1px solid var(--linea);
-  padding:calc(var(--u)*.6) 0; align-items:center;}
-#panelPresentaciones .pres-ctl .v b, #printAll .pres-ctl .v b{font-family:var(--fuente-mono); font-size:calc(var(--u)*1.8); color:var(--tinta)}
-#panelPresentaciones .pres-presets, #printAll .pres-presets{display:flex; flex-wrap:wrap; gap:calc(var(--u)*.8)}
-#panelPresentaciones .pres-presets button, #printAll .pres-presets button{min-height:max(32px, calc(var(--u)*3.4)); padding:0 calc(var(--u)*1.4);
-  border:1px solid var(--linea-fuerte); border-radius:8px; background:var(--blanco); color:var(--tinta);
-  font-weight:600; font-size:max(12px, calc(var(--u)*1.6)); font-family:var(--fuente-base); cursor:pointer;}
-#panelPresentaciones .pres-presets button:hover, #printAll .pres-presets button:hover{border-color:var(--tinta-suave); background:var(--papel)}
-#panelPresentaciones .pres-presets button.act, #printAll .pres-presets button.act{background:var(--verde-claro); border-color:var(--verde); color:#0E4F2E}
-#panelPresentaciones .pres-ctl .gen-ayuda, #printAll .pres-ctl .gen-ayuda{font-size:max(11px, calc(var(--u)*1.4)); margin-top:calc(var(--u)*.6)}
-#panelPresentaciones .pres-nav, #printAll .pres-nav{display:flex; gap:12px; align-items:center; margin-top:12px}
-#panelPresentaciones .pres-prog, #printAll .pres-prog{flex:1; height:6px; background:var(--linea); border-radius:3px; overflow:hidden}
-#panelPresentaciones .pres-prog i, #printAll .pres-prog i{display:block; height:100%; width:0; background:var(--verde); transition:width .2s}
-#panelPresentaciones .pres-notas, #printAll .pres-notas{margin-top:10px; padding:12px 14px;
-  border:1px dashed var(--linea-fuerte); border-radius:10px;
-  background:var(--papel); font-size:.9rem; line-height:1.55;}
-#panelPresentaciones .pres-notas b, #printAll .pres-notas b{font:700 .72rem var(--fuente-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--tinta-suave)}
-#panelPresentaciones .pres-ref, #printAll .pres-ref{margin-top:auto; padding-top:calc(var(--u)*1.5);
-  border-top:1px solid var(--linea);
-  font-size:max(11px, calc(var(--u)*1.4)); line-height:1.5; color:var(--tinta-suave);}
-#panelPresentaciones .pres-ref b, #printAll .pres-ref b{font-weight:700; color:var(--tinta)}
-#panelPresentaciones .pres-fig-wrap .r3d, #printAll .pres-fig-wrap .r3d{position:relative; flex:1 1 auto; width:100%; height:100%; min-height:calc(var(--u)*26);
-  border-radius:calc(var(--u)*1); overflow:hidden;
-  background:radial-gradient(120% 90% at 50% 6%, #ffffff 0%, #eef3ec 58%, #dfe8dc 100%);
-  border:1px solid #DCE4D8;}
-#panelPresentaciones .r3d canvas, #printAll .r3d canvas{position:absolute; inset:0; display:block; width:100%; height:100%; cursor:grab}
-#panelPresentaciones .r3d canvas:active, #printAll .r3d canvas:active{cursor:grabbing}
-#panelPresentaciones .r3d .r3d-hint, #printAll .r3d .r3d-hint{position:absolute; left:calc(var(--u)*1); bottom:calc(var(--u)*.9); pointer-events:none;
-  font-weight:500; font-size:max(11px, calc(var(--u)*1.2)); font-family:var(--fuente-mono); color:var(--tinta-suave);
-  background:#ffffffe6; border:1px solid #DCE4D8; border-radius:calc(var(--u)*.6);
-  padding:calc(var(--u)*.35) calc(var(--u)*.8);}
-#panelPresentaciones .r3d .r3d-reset, #printAll .r3d .r3d-reset{position:absolute; right:calc(var(--u)*1); top:calc(var(--u)*1);
-  min-height:30px; padding:0 10px; border:1px solid var(--linea-fuerte); border-radius:8px;
-  background:#ffffffe6; color:var(--tinta); font:600 max(11px, calc(var(--u)*1.3)) var(--fuente-base); cursor:pointer;}
-#panelPresentaciones .r3d .r3d-reset:hover, #printAll .r3d .r3d-reset:hover{background:#fff; border-color:var(--tinta-suave)}
-#panelPresentaciones .r3d-fb, #printAll .r3d-fb{display:flex; flex-direction:column; gap:calc(var(--u)*1); width:100%; height:100%; min-height:0}
-#panelPresentaciones .r3d-fb-fig, #printAll .r3d-fb-fig{flex:1 1 auto; min-height:0; display:flex; justify-content:center}
-#panelPresentaciones .r3d-fb-fig .pres-fig, #printAll .r3d-fb-fig .pres-fig{height:100%; width:100%}
-#panelPresentaciones .r3d-err, #printAll .r3d-err{color:var(--rojo); font-weight:500; font-size:max(12px, calc(var(--u)*1.5)); text-align:center}
-#panelPresentaciones .cols-enunciado, #printAll .cols-enunciado{display:grid; grid-template-columns:var(--cols,1fr 1.15fr);
-  gap:calc(var(--u)*3.5); flex:1; min-height:0; align-items:stretch;}
-#panelPresentaciones .col-enunciado-texto, #printAll .col-enunciado-texto{display:flex; flex-direction:column; min-height:0}
-#panelPresentaciones .col-enunciado-texto ul, #printAll .col-enunciado-texto ul{font-size:calc(var(--u)*1.95); gap:calc(var(--u)*.9); padding-left:calc(var(--u)*2.4)}
-#panelPresentaciones .puntos-clave, #printAll .puntos-clave{margin-top:calc(var(--u)*1.5); display:grid; gap:calc(var(--u)*.9);
-  padding:calc(var(--u)*1.3) calc(var(--u)*1.6); background:#F6F8F3;
-  border-left:max(3px, calc(var(--u)*.25)) solid var(--verde);
-  border-radius:0 calc(var(--u)*.5) calc(var(--u)*.5) 0;
-  font-size:calc(var(--u)*1.7); line-height:1.5;}
-#panelPresentaciones .puntos-clave b, #printAll .puntos-clave b{display:inline-block; min-width:calc(var(--u)*1.8); color:var(--verde); font-weight:700; margin-right:calc(var(--u)*.4)}
-#panelPresentaciones .col-enunciado-figura, #printAll .col-enunciado-figura{display:flex; flex-direction:column; gap:calc(var(--u)*1); margin:0; min-height:0}
-#panelPresentaciones .col-enunciado-figura .pres-fig, #printAll .col-enunciado-figura .pres-fig{flex:1 1 auto; min-height:0}
-#panelPresentaciones .col-enunciado-figura figcaption, #printAll .col-enunciado-figura figcaption{font-size:max(11px, calc(var(--u)*1.4)); line-height:1.5; color:var(--tinta-suave);
-  border-top:1px solid var(--linea); padding-top:calc(var(--u)*.9);}
-#panelPresentaciones .col-enunciado-figura figcaption b, #printAll .col-enunciado-figura figcaption b{color:var(--tinta); font-weight:700}
-#panelPresentaciones .pres-pie{max-width:1200px; margin:18px auto 0;
-  color:var(--tinta-suave); font-size:.78rem;
-  font-family:var(--fuente-mono); line-height:1.6;}
-@media (max-width:820px){
-#panelPresentaciones #presVisor, #printAll #presVisor{padding:10px 10px 14px}
-#panelPresentaciones .pres-bar, #printAll .pres-bar{gap:8px}
-#panelPresentaciones .pres-tit, #printAll .pres-tit{flex-basis:100%}
-#panelPresentaciones .pres-nav button, #printAll .pres-nav button{padding:0 10px}
-#panelPresentaciones .pres-stage:not(:fullscreen), #printAll .pres-stage:not(:fullscreen){--u:2.3cqw; aspect-ratio:auto}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-slide, #printAll .pres-stage:not(:fullscreen) .pres-slide{position:relative; inset:auto; padding:5cqw 4.5cqw; overflow:visible}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-portada, #printAll .pres-stage:not(:fullscreen) .pres-portada{min-height:115cqw; padding:7cqw 6cqw}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-portada .portada-sub, #printAll .pres-stage:not(:fullscreen) .pres-portada .portada-sub, #panelPresentaciones .pres-stage:not(:fullscreen) .pres-portada .portada-ref, #printAll .pres-stage:not(:fullscreen) .pres-portada .portada-ref{max-width:100%}
-#panelPresentaciones .pres-stage:not(:fullscreen) .cols, #printAll .pres-stage:not(:fullscreen) .cols, #panelPresentaciones .pres-stage:not(:fullscreen) .cols-enunciado, #printAll .pres-stage:not(:fullscreen) .cols-enunciado{--cols:1fr}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-fig, #printAll .pres-stage:not(:fullscreen) .pres-fig{height:auto; max-height:110cqw}
-#panelPresentaciones .pres-stage:not(:fullscreen) .r3d-fb, #printAll .pres-stage:not(:fullscreen) .r3d-fb{height:auto}
-#panelPresentaciones .pres-stage:not(:fullscreen) .r3d-fb-fig .pres-fig, #printAll .pres-stage:not(:fullscreen) .r3d-fb-fig .pres-fig{height:auto; max-height:100cqw}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-eq, #printAll .pres-stage:not(:fullscreen) .pres-eq{overflow-x:auto; overflow-y:hidden}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-nota-b, #printAll .pres-stage:not(:fullscreen) .pres-nota-b{margin-top:3cqw}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-ref, #printAll .pres-stage:not(:fullscreen) .pres-ref{margin-top:4cqw}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-fig-wrap .r3d, #printAll .pres-stage:not(:fullscreen) .pres-fig-wrap .r3d{height:80cqw; min-height:0}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-tabla td, #printAll .pres-stage:not(:fullscreen) .pres-tabla td{padding:1.6cqw 2cqw}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-tabla td:first-child, #printAll .pres-stage:not(:fullscreen) .pres-tabla td:first-child{width:auto}
-}
-#printAll{display:none}
-@media print{
-#panelPresentaciones *, #printAll *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
-body.imprimiendo{background:#fff; padding:0; min-height:0}
-body.imprimiendo > *:not(#printAll){display:none!important}
-body.imprimiendo #printAll{display:block}
-#panelPresentaciones .print-slide, #printAll .print-slide{container-type:inline-size; position:relative; width:100%; aspect-ratio:16/9; overflow:hidden;
-    border:1px solid var(--linea-fuerte); break-after:page; break-inside:avoid;}
-#panelPresentaciones .print-slide:last-child, #printAll .print-slide:last-child{break-after:auto}
-#panelPresentaciones .print-slide .pres-slide, #printAll .print-slide .pres-slide{animation:none}
-}
-#panelPresentaciones, #printAll{--verde-osc:#0E4F2E;
-  --verde-vivo:#1F9D5A;
-  --lima:#A8E86A;
-  --noche:#13211A;
-  --papel-2:#F4F8F1;
-  --serif-mate:"Cambria Math", Cambria, "Latin Modern Math", "STIX Two Math", "Times New Roman", Georgia, serif;
-  --fuente-base:"Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;}
-#panelPresentaciones .pres-stage, #printAll .pres-stage{border:0; border-radius:16px; background:#fff;
-  box-shadow:0 1px 2px rgba(19,33,26,.08), 0 14px 40px -10px rgba(19,33,26,.28), 0 0 0 1px rgba(19,33,26,.07);}
-#panelPresentaciones .pres-stage:fullscreen, #printAll .pres-stage:fullscreen{border-radius:0; box-shadow:none}
-#panelPresentaciones .pres-nav button.pri, #printAll .pres-nav button.pri{background:var(--verde); border-color:var(--verde)}
-#panelPresentaciones .pres-nav button.pri:hover:not([aria-disabled="true"]), #printAll .pres-nav button.pri:hover:not([aria-disabled="true"]){background:var(--verde-osc)}
-#panelPresentaciones .pres-prog, #printAll .pres-prog{height:5px}
-#panelPresentaciones .pres-prog i, #printAll .pres-prog i{background:linear-gradient(90deg,var(--verde),var(--lima))}
-#panelPresentaciones .pres-slide, #printAll .pres-slide{background:
-    radial-gradient(60% 50% at 100% 100%, rgba(31,157,90,.07) 0%, transparent 70%),
-    linear-gradient(180deg,#FFFFFF 0%, #FAFCF8 100%);
-  padding:calc(var(--u)*3.6) calc(var(--u)*4.8) calc(var(--u)*3) calc(var(--u)*5.6);
-  letter-spacing:.002em;}
-#panelPresentaciones .pres-slide:not(.pres-portada)::before, #printAll .pres-slide:not(.pres-portada)::before{content:""; position:absolute; left:0; top:0; bottom:0; width:calc(var(--u)*.9);
-  background:linear-gradient(180deg,var(--verde-vivo) 0%, var(--verde) 55%, var(--verde-osc) 100%);
-  pointer-events:none;}
-#panelPresentaciones .pres-slide:not(.pres-portada)::after, #printAll .pres-slide:not(.pres-portada)::after{content:""; position:absolute; right:calc(var(--u)*-6); top:calc(var(--u)*-6);
-  width:calc(var(--u)*18); height:calc(var(--u)*18); border-radius:50%;
-  background:repeating-radial-gradient(circle, rgba(20,122,70,.10) 0 1px, transparent 1px calc(var(--u)*1.6));
-  pointer-events:none;}
-#panelPresentaciones .pres-slide > *, #printAll .pres-slide > *{position:relative; z-index:1; animation:presAparece .45s ease both}
-#panelPresentaciones .pres-slide > *:nth-child(2), #printAll .pres-slide > *:nth-child(2){animation-delay:.05s}
-#panelPresentaciones .pres-slide > *:nth-child(3), #printAll .pres-slide > *:nth-child(3){animation-delay:.10s}
-#panelPresentaciones .pres-slide > *:nth-child(4), #printAll .pres-slide > *:nth-child(4){animation-delay:.15s}
-#panelPresentaciones .pres-slide > *:nth-child(5), #printAll .pres-slide > *:nth-child(5){animation-delay:.20s}
-#panelPresentaciones .pres-slide > *:nth-child(n+6), #printAll .pres-slide > *:nth-child(n+6){animation-delay:.25s}
+
 @keyframes presAparece{from{opacity:0} to{opacity:1}}
-#panelPresentaciones .pres-slide h2, #printAll .pres-slide h2{font-size:calc(var(--u)*3.5); font-weight:800; letter-spacing:-.02em; color:var(--noche);
-  border-bottom:0; padding-bottom:0; margin-bottom:calc(var(--u)*2.2); gap:calc(var(--u)*.7);}
-#panelPresentaciones .pres-slide h2::after, #printAll .pres-slide h2::after{content:""; order:3; width:calc(var(--u)*7); height:calc(var(--u)*.4); border-radius:99px;
-  margin-top:calc(var(--u)*.8);
-  background:linear-gradient(90deg,var(--verde),var(--lima));}
-#panelPresentaciones .pres-slide h2 small, #printAll .pres-slide h2 small{align-self:flex-start; padding:calc(var(--u)*.35) calc(var(--u)*1.2);
-  background:var(--verde-claro); color:var(--verde-osc); border-radius:99px;
-  font-size:max(11px, calc(var(--u)*1.35)); letter-spacing:.16em;}
-#panelPresentaciones .pres-slide ul, #printAll .pres-slide ul, #panelPresentaciones .pres-slide .col-enunciado-texto ul, #printAll .pres-slide .col-enunciado-texto ul{list-style:none; padding-left:0; gap:calc(var(--u)*1.1)}
-#panelPresentaciones .pres-slide li, #printAll .pres-slide li{position:relative; padding-left:calc(var(--u)*2.6)}
-#panelPresentaciones .pres-slide li::before, #printAll .pres-slide li::before{content:""; position:absolute; left:calc(var(--u)*.4); top:.62em;
-  width:calc(var(--u)*.85); height:calc(var(--u)*.85); border-radius:calc(var(--u)*.2);
-  background:var(--verde); transform:rotate(45deg);}
-#panelPresentaciones .pres-slide li b, #printAll .pres-slide li b{color:var(--noche)}
-#panelPresentaciones .pres-eq, #printAll .pres-eq{font-family:var(--serif-mate); font-size:calc(var(--u)*2.7);
-  background:linear-gradient(180deg,#F7FAF4,#F1F6EE);
-  border:1px solid var(--linea); border-left:max(3px, calc(var(--u)*.35)) solid var(--verde);
-  border-radius:calc(var(--u)*.9); padding:calc(var(--u)*.9) calc(var(--u)*2);
-  margin:calc(var(--u)*.9) 0;}
-#panelPresentaciones .pres-eq.eq-sm, #printAll .pres-eq.eq-sm{font-size:calc(var(--u)*2.25)}
-#panelPresentaciones .pres-eq b, #printAll .pres-eq b{font-family:var(--serif-mate)}
-#panelPresentaciones .pres-eq .eq-tag, #printAll .pres-eq .eq-tag{font-family:var(--fuente-mono); color:var(--tinta-suave); background:#fff; border:1px solid var(--linea); border-radius:99px; padding:0 calc(var(--u)*.8)}
-#panelPresentaciones .pres-res, #printAll .pres-res{background:linear-gradient(135deg,#1F9D5A 0%, #147A46 55%, #0E5C34 100%);
-  color:#fff; border:0; border-radius:calc(var(--u)*1.3);
-  padding:calc(var(--u)*1.5) calc(var(--u)*3);
-  box-shadow:0 calc(var(--u)*.6) calc(var(--u)*2) rgba(20,122,70,.30), inset 0 1px 0 rgba(255,255,255,.25);
-  text-shadow:0 1px 0 rgba(0,0,0,.12);}
-#panelPresentaciones .pres-res sub, #printAll .pres-res sub, #panelPresentaciones .pres-res sup, #printAll .pres-res sup{color:inherit}
-#panelPresentaciones .pres-res-mini, #printAll .pres-res-mini{background:var(--noche); color:#fff; border-left:0; border-radius:calc(var(--u)*.9);
-  display:inline-block; align-self:flex-start; padding:calc(var(--u)*.9) calc(var(--u)*2);}
-#panelPresentaciones .pres-aside, #printAll .pres-aside{font-style:italic}
-#panelPresentaciones .pres-nota-b, #printAll .pres-nota-b{border-radius:calc(var(--u)*.9); border-left-width:max(4px, calc(var(--u)*.45));
-  padding:calc(var(--u)*1.1) calc(var(--u)*1.8); box-shadow:0 1px 0 rgba(19,33,26,.04);}
-#panelPresentaciones .puntos-clave, #printAll .puntos-clave{background:#fff; border:1px solid var(--linea); border-left:max(3px, calc(var(--u)*.35)) solid var(--verde);
-  border-radius:calc(var(--u)*.9); box-shadow:0 2px 10px -4px rgba(19,33,26,.12);}
-#panelPresentaciones .puntos-clave b, #printAll .puntos-clave b{display:inline-grid; place-items:center; width:calc(var(--u)*2.6); height:calc(var(--u)*2.6);
-  min-width:0; margin-right:calc(var(--u)*.8); border-radius:50%;
-  background:var(--noche); color:#fff; font-size:calc(var(--u)*1.5);}
-#panelPresentaciones .col-enunciado-figura, #printAll .col-enunciado-figura, #panelPresentaciones .pres-fig-wrap:not(.sim-wrap), #printAll .pres-fig-wrap:not(.sim-wrap){background:#fff; border:1px solid var(--linea); border-radius:calc(var(--u)*1.2);
-  padding:calc(var(--u)*1.3); box-shadow:0 4px 18px -8px rgba(19,33,26,.18);}
-#panelPresentaciones .pres-fig-wrap:not(.sim-wrap), #printAll .pres-fig-wrap:not(.sim-wrap){align-self:stretch}
-#panelPresentaciones .col-enunciado-figura figcaption, #printAll .col-enunciado-figura figcaption{border-top:1px dashed var(--linea-fuerte)}
-#panelPresentaciones .pres-tabla, #printAll .pres-tabla{border-collapse:separate; border-spacing:0; border:1px solid var(--linea); border-radius:calc(var(--u)*1); overflow:hidden; background:#fff}
-#panelPresentaciones .pres-tabla tr, #printAll .pres-tabla tr, #panelPresentaciones .pres-tabla tr:first-child, #printAll .pres-tabla tr:first-child{border:0}
-#panelPresentaciones .pres-tabla tr:nth-child(odd), #printAll .pres-tabla tr:nth-child(odd){background:#F6F9F3}
-#panelPresentaciones .pres-tabla td, #printAll .pres-tabla td{padding:calc(var(--u)*1.1) calc(var(--u)*1.6); border-bottom:1px solid var(--linea)}
-#panelPresentaciones .pres-tabla tr:last-child td, #printAll .pres-tabla tr:last-child td{border-bottom:0}
-#panelPresentaciones .pres-tabla td:first-child, #printAll .pres-tabla td:first-child{color:var(--tinta-suave); font-weight:600; border-right:1px solid var(--linea)}
-#panelPresentaciones .pres-tabla td:last-child, #printAll .pres-tabla td:last-child{font-family:var(--serif-mate); font-size:calc(var(--u)*2.1)}
-#panelPresentaciones .ref-lnk, #printAll .ref-lnk{background:var(--verde-claro); border-radius:99px; padding:0 calc(var(--u)*.8); font-size:.85em}
-#panelPresentaciones .pres-tabla-libro, #printAll .pres-tabla-libro{border-collapse:separate; border-spacing:0; border:1px solid var(--linea-fuerte); border-radius:calc(var(--u)*1); overflow:hidden; background:#fff}
-#panelPresentaciones .pres-tabla-libro thead th, #printAll .pres-tabla-libro thead th{background:var(--noche); color:#fff; border:0; border-bottom:1px solid #2c3f33}
-#panelPresentaciones .pres-tabla-libro thead th.un, #printAll .pres-tabla-libro thead th.un{color:var(--lima)}
-#panelPresentaciones .pres-tabla-libro thead .sub, #printAll .pres-tabla-libro thead .sub{color:#B9CDBF}
-#panelPresentaciones .pres-tabla-libro tbody tr:nth-child(even), #printAll .pres-tabla-libro tbody tr:nth-child(even){background:#F7FAF5}
-#panelPresentaciones .pres-tabla-libro tbody tr.hg, #printAll .pres-tabla-libro tbody tr.hg{background:linear-gradient(90deg,#CFEBD9,#E4F2E9)}
-#panelPresentaciones .pres-tabla-libro tbody tr:last-child td, #printAll .pres-tabla-libro tbody tr:last-child td{border-bottom:0}
-#panelPresentaciones .pres-slide p.lead, #printAll .pres-slide p.lead{font-size:calc(var(--u)*2.05); color:var(--noche)}
-#panelPresentaciones .pres-ref, #printAll .pres-ref{border-top:1px solid var(--linea-fuerte)}
-#panelPresentaciones .pres-portada, #printAll .pres-portada{background:
-    repeating-radial-gradient(circle at 94% 112%, rgba(168,232,106,.16) 0 1px, transparent 1px calc(var(--u)*3.2)),
-    radial-gradient(70% 90% at 85% 15%, rgba(31,157,90,.45) 0%, transparent 65%),
-    linear-gradient(135deg,#0F1B15 0%, #17301F 55%, #1F4A2E 100%);
-  padding:calc(var(--u)*4.4) calc(var(--u)*6);}
-#panelPresentaciones .pres-portada::before, #printAll .pres-portada::before{content:""; position:absolute; left:0; top:0; bottom:0; width:calc(var(--u)*.9);
-  background:linear-gradient(180deg,var(--lima),var(--verde-vivo)); pointer-events:none;}
-#panelPresentaciones .pres-portada .k, #printAll .pres-portada .k{display:flex; align-items:center; gap:calc(var(--u)*1.2); color:var(--lima);}
-#panelPresentaciones .pres-portada .k::before, #printAll .pres-portada .k::before{content:""; width:calc(var(--u)*4); height:calc(var(--u)*.3); border-radius:99px; background:var(--lima)}
-#panelPresentaciones .pres-portada h1, #printAll .pres-portada h1{font-size:calc(var(--u)*8.4); font-weight:800; letter-spacing:-.035em; line-height:.98;
-  background:linear-gradient(180deg,#FFFFFF 30%, #CFEFD6 100%);
-  -webkit-background-clip:text; background-clip:text; color:transparent;}
-#panelPresentaciones .pres-portada .portada-sub, #printAll .pres-portada .portada-sub{font-size:calc(var(--u)*2.9); font-weight:300; color:#E9F4EC; max-width:70%}
-#panelPresentaciones .pres-portada .portada-fecha, #printAll .pres-portada .portada-fecha{background:rgba(168,232,106,.14); color:var(--lima); border-color:rgba(168,232,106,.7)}
-#panelPresentaciones .pres-portada .portada-ref, #printAll .pres-portada .portada-ref{border-top:1px solid rgba(255,255,255,.18); padding-top:calc(var(--u)*1.4); color:#C9D9CE; opacity:1; max-width:70%;}
-#panelPresentaciones .pres-ctl, #printAll .pres-ctl{background:#fff; border:1px solid var(--linea); border-radius:calc(var(--u)*1.3);
-  padding:calc(var(--u)*1.6) calc(var(--u)*1.8); box-shadow:0 4px 18px -8px rgba(19,33,26,.18);}
-#panelPresentaciones .pres-ctl .v, #printAll .pres-ctl .v{border-bottom:1px dashed var(--linea-fuerte)}
-#panelPresentaciones .pres-ctl .v b, #printAll .pres-ctl .v b{font-family:var(--serif-mate); font-size:calc(var(--u)*2.1); color:var(--verde-osc)}
-#panelPresentaciones .pres-ctl label > b, #printAll .pres-ctl label > b{color:var(--verde-osc)}
-#panelPresentaciones .pres-presets button, #printAll .pres-presets button{border-radius:99px}
-#panelPresentaciones .pres-presets button.act, #printAll .pres-presets button.act{background:var(--verde); border-color:var(--verde); color:#fff}
-#panelPresentaciones .pres-fig-wrap .r3d, #printAll .pres-fig-wrap .r3d{border-radius:calc(var(--u)*1.3); box-shadow:0 4px 18px -8px rgba(19,33,26,.25)}
-#panelPresentaciones .r3d .r3d-hint, #printAll .r3d .r3d-hint, #panelPresentaciones .r3d .r3d-reset, #printAll .r3d .r3d-reset{border-radius:99px}
-@media (max-width:820px){
-#panelPresentaciones .pres-stage:not(:fullscreen), #printAll .pres-stage:not(:fullscreen){border-radius:12px}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-slide, #printAll .pres-stage:not(:fullscreen) .pres-slide{padding:5cqw 4.5cqw 5cqw 6cqw}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-portada, #printAll .pres-stage:not(:fullscreen) .pres-portada{padding:7cqw 6cqw 7cqw 7cqw}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-portada h1, #printAll .pres-stage:not(:fullscreen) .pres-portada h1{font-size:calc(var(--u)*7.4)}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-portada .portada-sub, #printAll .pres-stage:not(:fullscreen) .pres-portada .portada-sub{max-width:100%}
-}
-@media print{
-#panelPresentaciones .print-slide .pres-slide, #printAll .print-slide .pres-slide, #panelPresentaciones .print-slide .pres-slide *, #printAll .print-slide .pres-slide *{animation:none!important}
-#panelPresentaciones .print-slide .pres-portada h1, #printAll .print-slide .pres-portada h1{color:#fff; background:none; -webkit-background-clip:border-box; background-clip:border-box}
-}
-#panelPresentaciones .pres-slide .fr, #printAll .pres-slide .fr{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 calc(var(--u)*.35); line-height:1.2; font-family:var(--serif-mate)}
-#panelPresentaciones .pres-slide .fr i, #printAll .pres-slide .fr i{font-style:italic; padding:0 calc(var(--u)*.5)}
-#panelPresentaciones .pres-slide .fr i:first-child, #printAll .pres-slide .fr i:first-child{border-bottom:max(1px, calc(var(--u)*.12)) solid currentColor}
-#panelPresentaciones .ref-lnk, #printAll .ref-lnk{white-space:nowrap}
-#panelPresentaciones .pres-nota-b.nota-sm, #printAll .pres-nota-b.nota-sm{border-left-color:var(--azul); background:var(--azul-claro)}
-#panelPresentaciones, #printAll{--fuente-base:"Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
-  --fuente-mono:"Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
-  --serif-mate:"Cambria Math", Cambria, "Latin Modern Math", "STIX Two Math", "Times New Roman", Georgia, serif;
-  --papel:#F4F2EC; --crema:#FBFAF6; --tinta:#111111; --tinta-suave:#5E5E58;
-  --linea:#D9D6CC; --linea-fuerte:#B9B5A8; --acento:#147A46; --acento-osc:#0E4F2E;}
-#panelPresentaciones > .titulo .dato{font-family:var(--fuente-base); letter-spacing:.12em; text-transform:uppercase; font-size:.72rem; font-weight:600}
-#panelPresentaciones .pres-card, #printAll .pres-card, #panelPresentaciones .pres-notas, #printAll .pres-notas{border-radius:2px; box-shadow:none}
-#panelPresentaciones .pres-bar button, #printAll .pres-bar button, #panelPresentaciones .pres-nav button, #printAll .pres-nav button, #panelPresentaciones .pres-bar select, #printAll .pres-bar select{border-radius:2px; font-weight:600}
-#panelPresentaciones .pres-nav button.pri, #printAll .pres-nav button.pri{background:#111; border-color:#111}
-#panelPresentaciones .pres-nav button.pri:hover:not([aria-disabled="true"]), #printAll .pres-nav button.pri:hover:not([aria-disabled="true"]){background:var(--acento-osc)}
-#panelPresentaciones .pres-prog, #printAll .pres-prog{height:2px; border-radius:0; background:var(--linea)}
-#panelPresentaciones .pres-prog i, #printAll .pres-prog i{background:#111}
-#panelPresentaciones .mono, #printAll .mono{font-family:var(--fuente-base); letter-spacing:.08em}
-#panelPresentaciones .pres-stage, #printAll .pres-stage{border-radius:2px; box-shadow:0 0 0 1px rgba(17,17,17,.14), 0 18px 40px -22px rgba(17,17,17,.35); background:var(--crema)}
-#panelPresentaciones .pres-stage:fullscreen, #printAll .pres-stage:fullscreen{border-radius:0; box-shadow:none}
-#panelPresentaciones .pres-slide, #printAll .pres-slide{background:var(--crema); color:var(--tinta); font-family:var(--fuente-base);
-  padding:calc(var(--u)*4.2) calc(var(--u)*5.2) calc(var(--u)*5.6);
-  line-height:1.5; letter-spacing:0;}
-#panelPresentaciones .pres-slide:not(.pres-portada)::before, #printAll .pres-slide:not(.pres-portada)::before{left:calc(var(--u)*5.2); right:calc(var(--u)*5.2); top:auto; bottom:calc(var(--u)*3.9);
-  width:auto; height:1px; background:#111;}
-#panelPresentaciones .pres-slide:not(.pres-portada)::after, #printAll .pres-slide:not(.pres-portada)::after{display:none}
-#panelPresentaciones .pres-stage::before, #printAll .pres-stage::before, #panelPresentaciones .pres-stage::after, #printAll .pres-stage::after{position:absolute; z-index:3; bottom:calc(var(--u)*1.7); pointer-events:none;
-  font:600 max(9px, calc(var(--u)*1.2))/1 var(--fuente-base); letter-spacing:.18em; text-transform:uppercase; color:var(--tinta-suave);}
-#panelPresentaciones .pres-stage::before, #printAll .pres-stage::before{content:attr(data-head); left:calc(var(--u)*5.2)}
-#panelPresentaciones .pres-stage::after, #printAll .pres-stage::after{content:attr(data-folio); right:calc(var(--u)*5.2); color:#111}
-#panelPresentaciones .pres-slide h2, #printAll .pres-slide h2{font-size:calc(var(--u)*4); font-weight:700; line-height:1.02; letter-spacing:-.035em; color:#111;
-  margin:0 0 calc(var(--u)*2.4); gap:calc(var(--u)*.9);}
-#panelPresentaciones .pres-slide h2::after, #printAll .pres-slide h2::after{display:none}
-#panelPresentaciones .pres-slide h2 small, #printAll .pres-slide h2 small{background:none; padding:0; border-radius:0; color:var(--acento);
-  display:flex; align-items:center; gap:calc(var(--u)*1); align-self:auto;
-  font:700 max(11px, calc(var(--u)*1.35)) var(--fuente-base); letter-spacing:.22em;}
-#panelPresentaciones .pres-slide h2 small::before, #printAll .pres-slide h2 small::before{content:""; width:calc(var(--u)*3.2); height:max(2px, calc(var(--u)*.25)); background:var(--acento)}
-#panelPresentaciones .pres-slide ul, #printAll .pres-slide ul, #panelPresentaciones .pres-slide .col-enunciado-texto ul, #printAll .pres-slide .col-enunciado-texto ul{gap:calc(var(--u)*1.2)}
-#panelPresentaciones .pres-slide li, #printAll .pres-slide li{padding-left:calc(var(--u)*3)}
-#panelPresentaciones .pres-slide li::before, #printAll .pres-slide li::before{content:"—"; transform:none; background:none; width:auto; height:auto; border-radius:0;
-  left:0; top:0; color:var(--acento); font-weight:700;}
-#panelPresentaciones .pres-slide li b, #printAll .pres-slide li b{color:#111; font-weight:700}
-#panelPresentaciones .pres-slide p.lead, #printAll .pres-slide p.lead{font-size:calc(var(--u)*2.2); line-height:1.4; color:#111}
-#panelPresentaciones .pres-slide .muted, #printAll .pres-slide .muted{color:var(--tinta-suave)}
-#panelPresentaciones .pres-eq, #printAll .pres-eq{background:none; border:0; border-radius:0; padding:calc(var(--u)*.9) 0;
-  border-top:1px solid var(--linea-fuerte); border-bottom:1px solid var(--linea-fuerte);
-  font-family:var(--serif-mate); font-size:calc(var(--u)*2.7); margin:calc(var(--u)*1) 0; color:#111;}
-#panelPresentaciones .pres-eq + .pres-eq, #printAll .pres-eq + .pres-eq{border-top:0; margin-top:0}
-#panelPresentaciones .pres-eq.eq-sm, #printAll .pres-eq.eq-sm{font-size:calc(var(--u)*2.3)}
-#panelPresentaciones .pres-eq .eq-tag, #printAll .pres-eq .eq-tag{background:none; border:0; border-radius:0; padding:0; font-family:var(--fuente-base); letter-spacing:.1em; text-transform:uppercase; color:var(--acento); font-weight:700}
-#panelPresentaciones .pres-res, #printAll .pres-res{background:none; color:var(--acento-osc); border:0; border-radius:0; box-shadow:none; text-shadow:none;
-  border-top:max(3px, calc(var(--u)*.35)) solid #111; border-bottom:1px solid #111;
-  padding:calc(var(--u)*1.4) calc(var(--u)*1); font-size:calc(var(--u)*3.6); font-weight:700; letter-spacing:-.025em;
-  align-self:stretch; width:100%;}
-#panelPresentaciones .pres-res.sm, #printAll .pres-res.sm{font-size:calc(var(--u)*2.8)}
-#panelPresentaciones .pres-res-mini, #printAll .pres-res-mini{background:none; color:#111; border-radius:0; border:0; padding:calc(var(--u)*.8) 0 0;
-  border-top:max(2px, calc(var(--u)*.25)) solid #111; font-size:calc(var(--u)*2.4); display:block; align-self:stretch;}
-#panelPresentaciones .pres-aside, #printAll .pres-aside{font-style:normal; font-size:calc(var(--u)*1.8); letter-spacing:.01em}
-#panelPresentaciones .pres-nota-b, #printAll .pres-nota-b{border-radius:0; box-shadow:none; background:#EFEDE5; border-left:max(3px, calc(var(--u)*.4)) solid #111; font-size:calc(var(--u)*1.7)}
-#panelPresentaciones .pres-nota-b.info, #printAll .pres-nota-b.info{background:#EAF2EC; border-left-color:var(--acento)}
-#panelPresentaciones .pres-nota-b.nota-sm, #printAll .pres-nota-b.nota-sm{background:#EFEDE5; border-left-color:#111}
-#panelPresentaciones .puntos-clave, #printAll .puntos-clave{background:none; border:0; border-top:1px solid #111; border-radius:0; box-shadow:none; padding:calc(var(--u)*1.2) 0 0; gap:calc(var(--u)*1)}
-#panelPresentaciones .puntos-clave b, #printAll .puntos-clave b{border-radius:0; background:#111; width:calc(var(--u)*2.4); height:calc(var(--u)*2.4); font-size:calc(var(--u)*1.4); font-family:var(--fuente-base)}
-#panelPresentaciones .col-enunciado-figura, #printAll .col-enunciado-figura, #panelPresentaciones .pres-fig-wrap:not(.sim-wrap), #printAll .pres-fig-wrap:not(.sim-wrap){background:none; border:0; border-top:1px solid #111; border-bottom:1px solid #111; border-radius:0; box-shadow:none; padding:calc(var(--u)*1.2) 0}
-#panelPresentaciones .col-enunciado-figura figcaption, #printAll .col-enunciado-figura figcaption{border-top:0; font-size:max(11px, calc(var(--u)*1.35)); color:var(--tinta-suave)}
-#panelPresentaciones .pres-tabla, #printAll .pres-tabla, #panelPresentaciones .pres-tabla-libro, #printAll .pres-tabla-libro{border:0; border-radius:0; background:none; border-top:max(2px, calc(var(--u)*.22)) solid #111; border-bottom:1px solid #111}
-#panelPresentaciones .pres-tabla tr:nth-child(odd), #printAll .pres-tabla tr:nth-child(odd), #panelPresentaciones .pres-tabla-libro tbody tr:nth-child(even), #printAll .pres-tabla-libro tbody tr:nth-child(even){background:none}
-#panelPresentaciones .pres-tabla td, #printAll .pres-tabla td{border-bottom:1px solid var(--linea); padding:calc(var(--u)*1.1) calc(var(--u)*1.2)}
-#panelPresentaciones .pres-tabla td:first-child, #printAll .pres-tabla td:first-child{border-right:0; color:var(--tinta-suave); font-weight:700; text-transform:uppercase; letter-spacing:.1em; font-size:calc(var(--u)*1.35)}
-#panelPresentaciones .pres-tabla td:last-child, #printAll .pres-tabla td:last-child{font-family:var(--serif-mate); font-size:calc(var(--u)*2.15)}
-#panelPresentaciones .ref-lnk, #printAll .ref-lnk{background:none; padding:0; border-radius:0; text-transform:none; letter-spacing:0; color:var(--acento); font-weight:700; border-bottom:1px solid var(--acento)}
-#panelPresentaciones .pres-tabla-libro, #printAll .pres-tabla-libro{font-family:var(--fuente-base)}
-#panelPresentaciones .pres-tabla-libro thead th, #printAll .pres-tabla-libro thead th{background:none; color:#111; border:0; border-bottom:1px solid #111; text-transform:uppercase; letter-spacing:.08em}
-#panelPresentaciones .pres-tabla-libro thead th.un, #printAll .pres-tabla-libro thead th.un{color:var(--acento); font-family:var(--fuente-base)}
-#panelPresentaciones .pres-tabla-libro thead .sub, #printAll .pres-tabla-libro thead .sub{color:var(--tinta-suave); text-transform:none; letter-spacing:0; font-family:var(--fuente-base)}
-#panelPresentaciones .pres-tabla-libro tbody td, #printAll .pres-tabla-libro tbody td{font-family:var(--fuente-base); font-variant-numeric:tabular-nums; border-bottom:1px solid var(--linea)}
-#panelPresentaciones .pres-tabla-libro tbody tr.hg, #printAll .pres-tabla-libro tbody tr.hg{background:#E4EFE7; box-shadow:inset max(3px, calc(var(--u)*.3)) 0 0 var(--acento)}
-#panelPresentaciones .pres-tabla-libro tbody tr.hg td, #printAll .pres-tabla-libro tbody tr.hg td{color:var(--acento-osc)}
-#panelPresentaciones .pres-tabla-libro caption, #printAll .pres-tabla-libro caption{font-weight:700; letter-spacing:-.01em}
-#panelPresentaciones .pres-tabla-libro + .pie-tabla, #printAll .pres-tabla-libro + .pie-tabla{font-family:var(--fuente-base); letter-spacing:.04em}
-#panelPresentaciones .pres-ref, #printAll .pres-ref{border-top:0; font-size:max(11px, calc(var(--u)*1.35))}
-#panelPresentaciones .pres-portada, #printAll .pres-portada{background:var(--crema); color:#111; justify-content:flex-end;
-  padding:calc(var(--u)*5) calc(var(--u)*5.2) calc(var(--u)*5);}
-#panelPresentaciones .pres-portada::before, #printAll .pres-portada::before{content:""; position:absolute; left:calc(var(--u)*5.2); top:0; bottom:auto; right:auto;
-  width:calc(var(--u)*13); height:calc(var(--u)*1.6); background:var(--acento);}
-#panelPresentaciones .pres-portada::after, #printAll .pres-portada::after{content:""; position:absolute; left:calc(var(--u)*5.2); right:calc(var(--u)*5.2); top:calc(var(--u)*5.2);
-  height:max(3px, calc(var(--u)*.35)); background:#111; display:block!important;}
-#panelPresentaciones .pres-portada .k, #printAll .pres-portada .k{color:var(--acento); font:700 max(11px, calc(var(--u)*1.5)) var(--fuente-base); letter-spacing:.24em; margin:calc(var(--u)*7) 0 calc(var(--u)*1.6)}
-#panelPresentaciones .pres-portada .k::before, #printAll .pres-portada .k::before{background:var(--acento); height:max(2px, calc(var(--u)*.25))}
-#panelPresentaciones .pres-portada h1, #printAll .pres-portada h1{background:none; -webkit-background-clip:border-box; background-clip:border-box; color:#111;
-  font-size:calc(var(--u)*11.5); font-weight:700; letter-spacing:-.05em; line-height:.92; margin:0 0 calc(var(--u)*2);}
-#panelPresentaciones .pres-portada .portada-sub, #printAll .pres-portada .portada-sub{color:#222; font-weight:400; font-size:calc(var(--u)*3); line-height:1.25; letter-spacing:-.01em; max-width:68%; margin-bottom:calc(var(--u)*3)}
-#panelPresentaciones .pres-portada .portada-fecha, #printAll .pres-portada .portada-fecha{background:none; color:#111; border:0; border-radius:0; padding:0; font:700 calc(var(--u)*1.7) var(--fuente-base); letter-spacing:.2em}
-#panelPresentaciones .pres-portada .portada-ref, #printAll .pres-portada .portada-ref{color:var(--tinta-suave); border-top:1px solid #111; padding-top:calc(var(--u)*1.2); max-width:100%; opacity:1}
-#panelPresentaciones .pres-portada > *, #printAll .pres-portada > *{z-index:1}
-#panelPresentaciones .pres-ctl, #printAll .pres-ctl{background:none; border:0; border-radius:0; box-shadow:none; padding:0; border-top:max(2px, calc(var(--u)*.22)) solid #111; padding-top:calc(var(--u)*1.2)}
-#panelPresentaciones .pres-ctl .v, #printAll .pres-ctl .v{border-bottom:1px solid var(--linea)}
-#panelPresentaciones .pres-ctl .v span, #printAll .pres-ctl .v span{text-transform:uppercase; letter-spacing:.1em; font-size:calc(var(--u)*1.4); font-weight:700; color:var(--tinta-suave)}
-#panelPresentaciones .pres-ctl .v b, #printAll .pres-ctl .v b{font-family:var(--fuente-base); font-variant-numeric:tabular-nums; color:#111; font-size:calc(var(--u)*2)}
-#panelPresentaciones .pres-ctl input[type=range], #printAll .pres-ctl input[type=range]{accent-color:#111}
-#panelPresentaciones .pres-presets button, #printAll .pres-presets button{border-radius:0; border-color:#111; font-weight:700}
-#panelPresentaciones .pres-presets button.act, #printAll .pres-presets button.act{background:#111; border-color:#111; color:#fff}
-#panelPresentaciones .pres-fig-wrap .r3d, #printAll .pres-fig-wrap .r3d{border-radius:0; box-shadow:none; border:1px solid #111; background:radial-gradient(120% 90% at 50% 6%, #fff 0%, #F1EFE7 70%, #E4E1D6 100%)}
-#panelPresentaciones .r3d .r3d-hint, #printAll .r3d .r3d-hint, #panelPresentaciones .r3d .r3d-reset, #printAll .r3d .r3d-reset{border-radius:0; font-family:var(--fuente-base)}
-@media (max-width:820px){
-#panelPresentaciones .pres-stage:not(:fullscreen), #printAll .pres-stage:not(:fullscreen){border-radius:2px}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-slide, #printAll .pres-stage:not(:fullscreen) .pres-slide{padding:6cqw 5cqw 13cqw}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-slide:not(.pres-portada)::before, #printAll .pres-stage:not(:fullscreen) .pres-slide:not(.pres-portada)::before{left:5cqw; right:5cqw; bottom:9cqw}
-#panelPresentaciones .pres-stage:not(:fullscreen)::before, #printAll .pres-stage:not(:fullscreen)::before{left:5cqw; bottom:4cqw}
-#panelPresentaciones .pres-stage:not(:fullscreen)::after, #printAll .pres-stage:not(:fullscreen)::after{right:5cqw; bottom:4cqw}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-portada, #printAll .pres-stage:not(:fullscreen) .pres-portada{padding:7cqw 5cqw}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-portada h1, #printAll .pres-stage:not(:fullscreen) .pres-portada h1{font-size:calc(var(--u)*9.5)}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-portada .portada-sub, #printAll .pres-stage:not(:fullscreen) .pres-portada .portada-sub{max-width:100%}
-}
-@media print{
-#panelPresentaciones .print-slide .pres-slide::before, #printAll .print-slide .pres-slide::before{display:block}
-#panelPresentaciones .print-slide .pres-portada h1, #printAll .print-slide .pres-portada h1{color:#111}
-}
-#panelPresentaciones .cols-enunciado, #printAll .cols-enunciado{align-items:start; gap:calc(var(--u)*4)}
-#panelPresentaciones .col-enunciado-texto ul, #printAll .col-enunciado-texto ul{font-size:calc(var(--u)*1.8)!important; gap:calc(var(--u)*.7)!important}
-#panelPresentaciones .puntos-clave, #printAll .puntos-clave{font-size:calc(var(--u)*1.55); margin-top:calc(var(--u)*1); padding-top:calc(var(--u)*.9); gap:calc(var(--u)*.6)}
-#panelPresentaciones .col-enunciado-texto .pres-res-mini, #printAll .col-enunciado-texto .pres-res-mini{font-size:calc(var(--u)*2.1); margin-top:calc(var(--u)*1.1)}
-#panelPresentaciones .col-enunciado-figura .pres-fig, #printAll .col-enunciado-figura .pres-fig{max-height:calc(var(--u)*30)}
-#panelPresentaciones .pres-ctl .v span, #printAll .pres-ctl .v span{text-transform:none; letter-spacing:.02em; font-size:calc(var(--u)*1.7); font-weight:600}
-#panelPresentaciones .cols .pres-eq, #printAll .cols .pres-eq{font-size:calc(var(--u)*2.15)}
-#panelPresentaciones .pres-eq .eq-tag, #printAll .pres-eq .eq-tag{text-transform:none; letter-spacing:.04em}
-#panelPresentaciones, #printAll{--lima:#A8E86A; --sombra-tarjeta:0 1px 0 rgba(17,17,17,.05), 0 10px 22px -14px rgba(17,17,17,.35)}
-#panelPresentaciones .pres-slide h2, #printAll .pres-slide h2{font-size:calc(var(--u)*3.9)}
-#panelPresentaciones .pres-slide h2 small, #printAll .pres-slide h2 small{font-size:max(11px, calc(var(--u)*1.3))}
-#panelPresentaciones .pres-slide ul li, #printAll .pres-slide ul li{font-size:calc(var(--u)*2)}
-#panelPresentaciones .pres-slide .muted, #printAll .pres-slide .muted{font-size:.82em}
-#panelPresentaciones .pres-eq, #printAll .pres-eq, #panelPresentaciones .pres-eq + .pres-eq, #printAll .pres-eq + .pres-eq{background:#fff; border:1px solid var(--linea-fuerte); border-left:max(5px, calc(var(--u)*.5)) solid var(--acento);
-  border-radius:calc(var(--u)*.9); padding:calc(var(--u)*1.1) calc(var(--u)*2); box-shadow:var(--sombra-tarjeta);
-  margin:calc(var(--u)*.9) 0; position:relative;}
-#panelPresentaciones .pres-eq .eq-tag, #printAll .pres-eq .eq-tag{position:absolute; right:calc(var(--u)*1); top:calc(var(--u)*.6); font-size:max(10px, calc(var(--u)*1.15)); color:var(--tinta-suave)}
-#panelPresentaciones .pres-res, #printAll .pres-res{background:#111; color:#fff; border:0; border-radius:calc(var(--u)*1); text-shadow:none;
-  box-shadow:inset max(6px, calc(var(--u)*.7)) 0 0 var(--lima), 0 14px 26px -16px rgba(17,17,17,.6);
-  padding:calc(var(--u)*1.5) calc(var(--u)*2.4); text-align:center;}
-#panelPresentaciones .pres-res.sm, #printAll .pres-res.sm{font-size:calc(var(--u)*2.6)}
-#panelPresentaciones .pres-res-mini, #printAll .pres-res-mini{background:#111; color:#fff; border:0; border-radius:calc(var(--u)*.9); display:inline-block; align-self:flex-start;
-  padding:calc(var(--u)*.9) calc(var(--u)*2); box-shadow:inset max(5px, calc(var(--u)*.55)) 0 0 var(--lima);
-  padding-left:calc(var(--u)*2.8); font-size:calc(var(--u)*2.2);}
-#panelPresentaciones .pres-aside, #printAll .pres-aside{margin-top:calc(var(--u)*1.2)}
-#panelPresentaciones .pres-slide .cols.c-barras, #printAll .pres-slide .cols.c-barras{--cols:1.15fr 1fr; align-items:center}
-#panelPresentaciones .pres-slide .cols.c-concl, #printAll .pres-slide .cols.c-concl{--cols:1.3fr 1fr; align-items:center}
-#panelPresentaciones .col-eqs, #printAll .col-eqs{display:flex; flex-direction:column; justify-content:center}
-#panelPresentaciones .pres-chart, #printAll .pres-chart{min-width:0}
-#panelPresentaciones .pres-barras, #printAll .pres-barras{margin:0; display:flex; flex-direction:column; gap:calc(var(--u)*1.2);
-  background:#fff; border:1px solid var(--linea-fuerte); border-radius:calc(var(--u)*1);
-  padding:calc(var(--u)*1.5) calc(var(--u)*1.8); box-shadow:var(--sombra-tarjeta);}
-#panelPresentaciones .pres-barras figcaption, #printAll .pres-barras figcaption{font:700 max(10px, calc(var(--u)*1.25)) var(--fuente-base); letter-spacing:.14em; text-transform:uppercase; color:var(--tinta-suave); padding-bottom:calc(var(--u)*.7); border-bottom:1px solid var(--linea)}
-#panelPresentaciones .bar-fila, #printAll .bar-fila{display:grid; grid-template-columns:calc(var(--u)*10.5) 1fr calc(var(--u)*5.6); align-items:center; gap:calc(var(--u)*1)}
-#panelPresentaciones .bar-et, #printAll .bar-et{font-size:calc(var(--u)*1.55); line-height:1.15; font-weight:600; color:#111}
-#panelPresentaciones .bar-pista, #printAll .bar-pista{position:relative; height:calc(var(--u)*3.4); background:#EFEDE5; border-radius:calc(var(--u)*.45)}
-#panelPresentaciones .bar-barra, #printAll .bar-barra{position:absolute; left:0; top:0; bottom:0; border-radius:calc(var(--u)*.45); transform-origin:left center; transition:width .15s linear; animation:barCrece .8s cubic-bezier(.2,.7,.2,1) both}
-#panelPresentaciones .b-gris, #printAll .b-gris{background:#B9B5A8}
-#panelPresentaciones .b-neg, #printAll .b-neg{background:#111}
-#panelPresentaciones .b-verde, #printAll .b-verde{background:linear-gradient(90deg,#1F9D5A,#147A46)}
-#panelPresentaciones .bar-val, #printAll .bar-val{font-size:calc(var(--u)*1.9); font-weight:700; text-align:right; font-variant-numeric:tabular-nums; letter-spacing:-.01em}
-#panelPresentaciones .bar-marca, #printAll .bar-marca{position:absolute; top:calc(var(--u)*-.6); bottom:calc(var(--u)*-.6); width:0; border-left:max(2px, calc(var(--u)*.22)) dashed #B3372E; z-index:2}
-#panelPresentaciones .bar-leyenda, #printAll .bar-leyenda{display:flex; align-items:center; gap:calc(var(--u)*.8); font-size:calc(var(--u)*1.35); color:var(--tinta-suave); padding-top:calc(var(--u)*.2)}
-#panelPresentaciones .bar-leyenda i, #printAll .bar-leyenda i{display:inline-block; width:0; height:calc(var(--u)*1.6); border-left:max(2px, calc(var(--u)*.22)) dashed #B3372E}
+
 @keyframes barCrece{from{transform:scaleX(0)}}
-#panelPresentaciones .pres-ctl .pres-barras, #printAll .pres-ctl .pres-barras{padding:calc(var(--u)*1.1) calc(var(--u)*1.4); gap:calc(var(--u)*.8); box-shadow:none}
-#panelPresentaciones .pres-ctl .bar-pista, #printAll .pres-ctl .bar-pista{height:calc(var(--u)*2.4)}
-#panelPresentaciones .pres-ctl .bar-fila, #printAll .pres-ctl .bar-fila{grid-template-columns:calc(var(--u)*7.5) 1fr calc(var(--u)*5)}
-#panelPresentaciones .pres-ctl .bar-et, #printAll .pres-ctl .bar-et, #panelPresentaciones .pres-ctl .bar-val, #printAll .pres-ctl .bar-val{font-size:calc(var(--u)*1.45)}
-#panelPresentaciones .stats, #printAll .stats{display:grid; gap:calc(var(--u)*1.1)}
-#panelPresentaciones .stat, #printAll .stat{display:grid; grid-template-columns:auto 1fr; align-items:center; gap:calc(var(--u)*1.6);
-  background:#fff; border:1px solid var(--linea-fuerte); border-left:max(5px, calc(var(--u)*.5)) solid var(--acento);
-  border-radius:calc(var(--u)*.9); padding:calc(var(--u)*1) calc(var(--u)*1.8); box-shadow:var(--sombra-tarjeta);}
-#panelPresentaciones .stat b, #printAll .stat b{font-size:calc(var(--u)*4.4); line-height:1; font-weight:700; letter-spacing:-.04em; color:var(--acento-osc); font-variant-numeric:tabular-nums}
-#panelPresentaciones .stat span, #printAll .stat span{font-size:calc(var(--u)*1.6); line-height:1.3; color:var(--tinta-suave)}
-#panelPresentaciones .pres-portada .portada-txt, #printAll .pres-portada .portada-txt{max-width:54%; position:relative; z-index:1}
-#panelPresentaciones .pres-portada .k, #printAll .pres-portada .k{margin:0 0 calc(var(--u)*1.6)}
-#panelPresentaciones .pres-portada h1, #printAll .pres-portada h1{font-size:calc(var(--u)*9.2)}
-#panelPresentaciones .pres-portada .portada-sub, #printAll .pres-portada .portada-sub{max-width:100%; font-size:calc(var(--u)*2.6); margin-bottom:calc(var(--u)*2.4)}
-#panelPresentaciones .pres-portada .portada-ilus, #printAll .pres-portada .portada-ilus{position:absolute; right:calc(var(--u)*4.4); top:calc(var(--u)*7.4); width:calc(var(--u)*39); z-index:0}
-#panelPresentaciones .pres-portada .portada-ilus svg, #printAll .pres-portada .portada-ilus svg{display:block; width:100%; height:auto}
-#panelPresentaciones .pres-portada .portada-ref, #printAll .pres-portada .portada-ref{max-width:100%}
-#panelPresentaciones .pres-stage::after, #printAll .pres-stage::after{font-size:max(10px, calc(var(--u)*1.5)); letter-spacing:.14em; font-weight:700}
-@media (max-width:820px){
-#panelPresentaciones .pres-stage:not(:fullscreen) .cols.c-barras, #printAll .pres-stage:not(:fullscreen) .cols.c-barras, #panelPresentaciones .pres-stage:not(:fullscreen) .cols.c-concl, #printAll .pres-stage:not(:fullscreen) .cols.c-concl{--cols:1fr}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-portada .portada-txt, #printAll .pres-stage:not(:fullscreen) .pres-portada .portada-txt{max-width:100%}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-portada .portada-ilus, #printAll .pres-stage:not(:fullscreen) .pres-portada .portada-ilus{position:relative; right:auto; top:auto; width:88cqw; margin:0 auto 4cqw; order:-1}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-portada h1, #printAll .pres-stage:not(:fullscreen) .pres-portada h1{font-size:calc(var(--u)*8)}
-}
-@media print{
-#panelPresentaciones .print-slide .bar-barra, #printAll .print-slide .bar-barra{animation:none!important; transform:none!important}
-}
-#panelPresentaciones .pres-portada h1, #printAll .pres-portada h1{font-size:calc(var(--u)*8.2); white-space:nowrap}
-#panelPresentaciones .pres-portada .portada-txt, #printAll .pres-portada .portada-txt{max-width:56%}
-#panelPresentaciones .c-barras .pres-eq, #printAll .c-barras .pres-eq{font-size:calc(var(--u)*2.15)}
-#panelPresentaciones .pres-ctl .v, #printAll .pres-ctl .v{padding:calc(var(--u)*.4) 0}
-#panelPresentaciones .pres-ctl, #printAll .pres-ctl{gap:calc(var(--u)*.9)}
-#panelPresentaciones .r3d-err, #printAll .r3d-err{font-size:max(11px, calc(var(--u)*1.3))}
-#panelPresentaciones .pres-eq, #printAll .pres-eq, #panelPresentaciones .pres-eq *, #printAll .pres-eq *, #panelPresentaciones .pres-slide .fr, #printAll .pres-slide .fr, #panelPresentaciones .pres-slide .fr i, #printAll .pres-slide .fr i, #panelPresentaciones .pres-tabla td:last-child, #printAll .pres-tabla td:last-child, #panelPresentaciones .pres-tabla td:last-child *, #printAll .pres-tabla td:last-child *{font-style:normal!important}
-#panelPresentaciones .pres-slide li i, #printAll .pres-slide li i, #panelPresentaciones .pres-slide p i, #printAll .pres-slide p i, #panelPresentaciones .pres-slide td i, #printAll .pres-slide td i{font-style:normal}
-#panelPresentaciones .b-rojo, #printAll .b-rojo{background:linear-gradient(90deg,#C24438,#B3372E)}
-#panelPresentaciones .ruta, #printAll .ruta{display:grid; grid-template-columns:repeat(4,1fr); gap:calc(var(--u)*2.4); margin:calc(var(--u)*.4) 0 calc(var(--u)*2.2); align-items:stretch}
-#panelPresentaciones .paso, #printAll .paso{position:relative; background:#fff; border:1px solid var(--linea-fuerte); border-top:max(4px, calc(var(--u)*.45)) solid #111;
-  border-radius:calc(var(--u)*.9); padding:calc(var(--u)*1.5) calc(var(--u)*1.6) calc(var(--u)*1.4);
-  box-shadow:var(--sombra-tarjeta); display:flex; flex-direction:column;}
-#panelPresentaciones .paso:not(:last-child)::after, #printAll .paso:not(:last-child)::after{content:"›"; position:absolute; right:calc(var(--u)*-2.05); top:50%; margin-top:calc(var(--u)*-1.8);
-  font-size:calc(var(--u)*3.6); line-height:1; font-weight:700; color:var(--acento);}
-#panelPresentaciones .paso .n, #printAll .paso .n{display:grid; place-items:center; width:calc(var(--u)*3.6); height:calc(var(--u)*3.6); border-radius:50%; background:#111; color:#fff; font-weight:700; font-size:calc(var(--u)*1.9); margin-bottom:calc(var(--u)*1)}
-#panelPresentaciones .paso h3, #printAll .paso h3{font-size:calc(var(--u)*2.3); line-height:1.1; letter-spacing:-.02em; margin:0 0 calc(var(--u)*.7); font-weight:700}
-#panelPresentaciones .paso p, #printAll .paso p{font-size:calc(var(--u)*1.55); line-height:1.4; color:var(--tinta-suave); margin:0}
-#panelPresentaciones .paso .f, #printAll .paso .f{margin-top:auto; padding-top:calc(var(--u)*1); border-top:1px solid var(--linea); font-family:var(--serif-mate); font-size:calc(var(--u)*1.9); color:#111; font-style:normal}
-#panelPresentaciones .paso p + .f, #printAll .paso p + .f{margin-top:calc(var(--u)*1.2)}
-#panelPresentaciones .paso .f, #printAll .paso .f{flex:0 0 auto}
-#panelPresentaciones .paso p, #printAll .paso p{flex:1 1 auto}
-#panelPresentaciones .paso.fin, #printAll .paso.fin{background:#111; border-color:#111; border-top-color:var(--lima)}
-#panelPresentaciones .paso.fin h3, #printAll .paso.fin h3, #panelPresentaciones .paso.fin .f, #printAll .paso.fin .f{color:#fff}
-#panelPresentaciones .paso.fin p, #printAll .paso.fin p{color:#C9D1CC}
-#panelPresentaciones .paso.fin .n, #printAll .paso.fin .n{background:var(--lima); color:#111}
-#panelPresentaciones .paso.fin .f, #printAll .paso.fin .f{border-top-color:#3a4a41; color:var(--lima); font-family:var(--fuente-base); font-weight:700}
-#panelPresentaciones .datos-grid, #printAll .datos-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:calc(var(--u)*1.6); align-content:start}
-#panelPresentaciones .dato-card, #printAll .dato-card{background:#fff; border:1px solid var(--linea-fuerte); border-top:max(3px, calc(var(--u)*.35)) solid #111;
-  border-radius:calc(var(--u)*.9); padding:calc(var(--u)*1.3) calc(var(--u)*1.7) calc(var(--u)*1.4); box-shadow:var(--sombra-tarjeta);
-  display:flex; flex-direction:column; gap:calc(var(--u)*.5);}
-#panelPresentaciones .dato-card.clave, #printAll .dato-card.clave{border-top-color:var(--acento)}
-#panelPresentaciones .dato-card em, #printAll .dato-card em{font:700 max(10px, calc(var(--u)*1.2)) var(--fuente-base); letter-spacing:.14em; text-transform:uppercase; color:var(--tinta-suave); font-style:normal}
-#panelPresentaciones .dato-card b, #printAll .dato-card b{font-size:calc(var(--u)*3.1); line-height:1.05; letter-spacing:-.035em; font-weight:700; color:#111; font-variant-numeric:tabular-nums; font-style:normal}
-#panelPresentaciones .dato-card.clave b, #printAll .dato-card.clave b{color:var(--acento-osc)}
-#panelPresentaciones .dato-card span, #printAll .dato-card span{font-size:calc(var(--u)*1.55); line-height:1.4; color:var(--tinta-suave)}
-#panelPresentaciones .dato-card .fr, #printAll .dato-card .fr{font-family:var(--fuente-base)}
-#panelPresentaciones .err-grid, #printAll .err-grid{display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--u)*1.8); flex:1; align-content:start}
-#panelPresentaciones .err, #printAll .err{background:#fff; border:1px solid var(--linea-fuerte); border-radius:calc(var(--u)*.9); box-shadow:var(--sombra-tarjeta); overflow:hidden; display:flex; flex-direction:column}
-#panelPresentaciones .err .mal, #printAll .err .mal, #panelPresentaciones .err .bien, #printAll .err .bien{display:grid; grid-template-columns:calc(var(--u)*2.8) 1fr; gap:calc(var(--u)*.6); align-items:start; padding:calc(var(--u)*1.1) calc(var(--u)*1.6); font-size:calc(var(--u)*1.7); line-height:1.4}
-#panelPresentaciones .err .mal, #printAll .err .mal{background:#FBEDEA; color:#7A241D; font-weight:600}
-#panelPresentaciones .err .bien, #printAll .err .bien{background:#fff}
-#panelPresentaciones .err b, #printAll .err b{display:grid; place-items:center; width:calc(var(--u)*2.2); height:calc(var(--u)*2.2); border-radius:50%; font-size:calc(var(--u)*1.35); color:#fff; margin-top:.1em}
-#panelPresentaciones .err .mal b, #printAll .err .mal b{background:#B3372E}
-#panelPresentaciones .err .bien b, #printAll .err .bien b{background:var(--acento)}
-#panelPresentaciones figure.pres-fig-wrap, #printAll figure.pres-fig-wrap{margin:0}
-#panelPresentaciones .c-barras ul, #printAll .c-barras ul{margin-top:0}
-@media (max-width:820px){
-#panelPresentaciones .pres-stage:not(:fullscreen) .ruta, #printAll .pres-stage:not(:fullscreen) .ruta{grid-template-columns:1fr; gap:4cqw}
-#panelPresentaciones .pres-stage:not(:fullscreen) .paso:not(:last-child)::after, #printAll .pres-stage:not(:fullscreen) .paso:not(:last-child)::after{display:none}
-#panelPresentaciones .pres-stage:not(:fullscreen) .datos-grid, #printAll .pres-stage:not(:fullscreen) .datos-grid, #panelPresentaciones .pres-stage:not(:fullscreen) .err-grid, #printAll .pres-stage:not(:fullscreen) .err-grid{grid-template-columns:1fr}
-}
-#panelPresentaciones .col-enunciado-figura .pres-fig, #printAll .col-enunciado-figura .pres-fig{max-height:none}
-#panelPresentaciones .col-enunciado-texto ul, #printAll .col-enunciado-texto ul{font-size:calc(var(--u)*2.05)!important; gap:calc(var(--u)*1)!important}
-#panelPresentaciones .puntos-clave, #printAll .puntos-clave{font-size:calc(var(--u)*1.75)}
-#panelPresentaciones .col-enunciado-texto .pres-res-mini, #printAll .col-enunciado-texto .pres-res-mini{font-size:calc(var(--u)*2.4)}
-#panelPresentaciones .cols-enunciado, #printAll .cols-enunciado{align-items:center}
-#panelPresentaciones .datos-grid, #printAll .datos-grid{flex:1; align-content:center; gap:calc(var(--u)*2)}
-#panelPresentaciones .dato-card, #printAll .dato-card{padding:calc(var(--u)*1.8) calc(var(--u)*2) calc(var(--u)*1.9); gap:calc(var(--u)*.8)}
-#panelPresentaciones .dato-card b, #printAll .dato-card b{font-size:calc(var(--u)*3.5)}
-#panelPresentaciones .dato-card span, #printAll .dato-card span{font-size:calc(var(--u)*1.7)}
-#panelPresentaciones .v-grid, #printAll .v-grid{display:grid; grid-template-columns:1fr 1fr; gap:0 calc(var(--u)*2)}
-#panelPresentaciones .pres-ctl .v-grid .v, #printAll .pres-ctl .v-grid .v{grid-template-columns:1fr; gap:calc(var(--u)*.1); padding:calc(var(--u)*.5) 0}
-#panelPresentaciones .pres-ctl .v-grid .v b, #printAll .pres-ctl .v-grid .v b{font-size:calc(var(--u)*2.2)}
-#panelPresentaciones .col-enunciado-figura .pres-fig, #printAll .col-enunciado-figura .pres-fig{max-height:calc(var(--u)*31)}
-#panelPresentaciones .r3d-fb-fig .pres-fig, #printAll .r3d-fb-fig .pres-fig{max-height:calc(var(--u)*31)}
-#panelPresentaciones .pres-fig-wrap:not(.sim-wrap) .pres-fig, #printAll .pres-fig-wrap:not(.sim-wrap) .pres-fig{max-height:calc(var(--u)*27)}
-#panelPresentaciones .datos-grid, #printAll .datos-grid{grid-template-columns:1fr 1fr; gap:calc(var(--u)*1.6)}
-#panelPresentaciones .dato-card, #printAll .dato-card{padding:calc(var(--u)*1.2) calc(var(--u)*2); gap:calc(var(--u)*.5)}
-#panelPresentaciones .dato-card b, #printAll .dato-card b{font-size:calc(var(--u)*3.2)}
-#panelPresentaciones .dato-card span, #printAll .dato-card span{font-size:calc(var(--u)*1.6)}
-@media (max-width:820px){
-#panelPresentaciones .pres-stage:not(:fullscreen) .datos-grid, #printAll .pres-stage:not(:fullscreen) .datos-grid{grid-template-columns:1fr}
-}
-@media (max-width:820px){
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-portada h1, #printAll .pres-stage:not(:fullscreen) .pres-portada h1{font-size:calc(var(--u)*5.2); white-space:normal}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-portada::after, #printAll .pres-stage:not(:fullscreen) .pres-portada::after{display:none!important}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-portada .portada-ilus, #printAll .pres-stage:not(:fullscreen) .pres-portada .portada-ilus{margin-top:6cqw}
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-portada, #printAll .pres-stage:not(:fullscreen) .pres-portada{padding-bottom:12cqw}
-}
-#panelPresentaciones .pres-portada .portada-txt, #printAll .pres-portada .portada-txt{max-width:calc(var(--u)*51)}
-#panelPresentaciones .pres-portada .k, #printAll .pres-portada .k{margin-bottom:calc(var(--u)*1.2)}
-#panelPresentaciones .pres-portada h1, #printAll .pres-portada h1{margin-bottom:calc(var(--u)*1.8)}
-#panelPresentaciones .enunciado-card, #printAll .enunciado-card{background:#fff; border:1px solid var(--linea-fuerte); border-left:max(5px, calc(var(--u)*.5)) solid var(--acento);
-  border-radius:calc(var(--u)*.9); box-shadow:var(--sombra-tarjeta); padding:calc(var(--u)*1.3) calc(var(--u)*2) calc(var(--u)*1.5);}
-#panelPresentaciones .enunciado-et, #printAll .enunciado-et{display:block; font:700 max(10px, calc(var(--u)*1.25)) var(--fuente-base); letter-spacing:.2em; text-transform:uppercase; color:var(--acento); margin-bottom:calc(var(--u)*.7)}
-#panelPresentaciones .enunciado-card p, #printAll .enunciado-card p{font-size:calc(var(--u)*1.85); line-height:1.5; color:#111; margin:0}
-#panelPresentaciones .enunciado-card b, #printAll .enunciado-card b{font-weight:700}
-#panelPresentaciones .pres-portada .portada-ilus, #printAll .pres-portada .portada-ilus{margin:0; text-align:center}
-#panelPresentaciones .pres-portada .portada-ilus figcaption, #printAll .pres-portada .portada-ilus figcaption{font:700 max(10px, calc(var(--u)*1.25)) var(--fuente-base); letter-spacing:.18em; text-transform:uppercase; color:var(--tinta-suave); margin-top:calc(var(--u)*.4)}
-#panelPresentaciones .pres-portada .portada-ref, #printAll .pres-portada .portada-ref{font-size:max(10px, calc(var(--u)*1.3)); line-height:1.5}
-#panelPresentaciones .pres-portada .portada-fecha, #printAll .pres-portada .portada-fecha{display:inline-block; margin-right:calc(var(--u)*1); font-size:max(10px, calc(var(--u)*1.35)); letter-spacing:.16em; color:#111}
-@media (max-width:820px){
-#panelPresentaciones .pres-stage:not(:fullscreen) .pres-portada .portada-txt, #printAll .pres-stage:not(:fullscreen) .pres-portada .portada-txt{max-width:100%}
-#panelPresentaciones .pres-stage:not(:fullscreen) .enunciado-card p, #printAll .pres-stage:not(:fullscreen) .enunciado-card p{font-size:calc(var(--u)*1.9)}
-}
-#panelPresentaciones .calcs, #printAll .calcs{display:flex; flex-direction:column; gap:calc(var(--u)*1.1); flex:1; justify-content:center; min-width:0}
-#panelPresentaciones .calc, #printAll .calc{display:grid; grid-template-columns:calc(var(--u)*3.2) minmax(0,.8fr) minmax(0,1.5fr); gap:calc(var(--u)*1.4); align-items:center;}
-#panelPresentaciones .calc .n, #printAll .calc .n{display:grid; place-items:center; width:calc(var(--u)*3.2); height:calc(var(--u)*3.2); border-radius:50%; background:#111; color:#fff; font-weight:700; font-size:calc(var(--u)*1.7)}
-#panelPresentaciones .calc > p, #printAll .calc > p{margin:0; font-size:calc(var(--u)*1.6); line-height:1.35; color:#222}
-#panelPresentaciones .calc > p i, #printAll .calc > p i{font-style:normal; font-weight:700}
-#panelPresentaciones .calc .pres-eq, #printAll .calc .pres-eq{margin:0; padding:calc(var(--u)*.8) calc(var(--u)*1.4); font-size:calc(var(--u)*2.1); text-align:left; line-height:1.35}
-#panelPresentaciones .calc .pres-eq .eq-tag, #printAll .calc .pres-eq .eq-tag{position:static; margin-left:calc(var(--u)*1)}
-#panelPresentaciones .calc .pres-eq .fr, #printAll .calc .pres-eq .fr{vertical-align:middle}
-#panelPresentaciones .calc.res .n, #printAll .calc.res .n{background:var(--lima); color:#111}
-#panelPresentaciones .calc.res .pres-eq, #printAll .calc.res .pres-eq{background:#111; color:#fff; border-color:#111; border-left-color:var(--lima); box-shadow:none; font-weight:600}
-#panelPresentaciones .calc.res .pres-eq b, #printAll .calc.res .pres-eq b{color:var(--lima)}
-#panelPresentaciones .calc.res .pres-eq .fr i:first-child, #printAll .calc.res .pres-eq .fr i:first-child{border-bottom-color:#fff}
-#panelPresentaciones .calcs.stack .calc, #printAll .calcs.stack .calc{grid-template-columns:calc(var(--u)*3.2) 1fr; grid-template-areas:"n p" "n e"; row-gap:calc(var(--u)*.3)}
-#panelPresentaciones .calcs.stack .calc .n, #printAll .calcs.stack .calc .n{grid-area:n; align-self:start}
-#panelPresentaciones .calcs.stack .calc > p, #printAll .calcs.stack .calc > p{grid-area:p}
-#panelPresentaciones .calcs.stack .calc .pres-eq, #printAll .calcs.stack .calc .pres-eq{grid-area:e}
-#panelPresentaciones .c-barras .calcs, #printAll .c-barras .calcs{align-self:center}
-#panelPresentaciones .c-barras .calcs .calc .pres-eq, #printAll .c-barras .calcs .calc .pres-eq{font-size:calc(var(--u)*2)}
-@media (max-width:820px){
-#panelPresentaciones .pres-stage:not(:fullscreen) .calc, #printAll .pres-stage:not(:fullscreen) .calc{grid-template-columns:calc(var(--u)*3.2) 1fr; grid-template-areas:"n p" "n e"}
-#panelPresentaciones .pres-stage:not(:fullscreen) .calc .n, #printAll .pres-stage:not(:fullscreen) .calc .n{grid-area:n; align-self:start}
-#panelPresentaciones .pres-stage:not(:fullscreen) .calc > p, #printAll .pres-stage:not(:fullscreen) .calc > p{grid-area:p}
-#panelPresentaciones .pres-stage:not(:fullscreen) .calc .pres-eq, #printAll .pres-stage:not(:fullscreen) .calc .pres-eq{grid-area:e}
-}
-/* PRESENTACION:CSS:fin */
-/* ---------- Respuestas del libro (sin spoilers) ---------- */
-#panelRespuestas .resp-barra{display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; padding:12px 16px; border-bottom:1px solid var(--cuadricula)}
-#panelRespuestas .resp-barra input[type=search]{flex:1 1 190px; min-width:160px; font:500 .92rem "Inter",sans-serif; color:var(--tinta);
-  padding:8px 11px; border:1.5px solid var(--cuadricula); border-radius:var(--radio); background:var(--papel); outline:none}
-#panelRespuestas .resp-barra input[type=search]:focus{border-color:var(--azul); box-shadow:0 0 0 3px var(--azul-claro)}
-#panelRespuestas .resp-barra select{font:600 .85rem "Inter",sans-serif; padding:8px 10px; border:1.5px solid var(--cuadricula); border-radius:var(--radio); background:var(--papel); color:var(--tinta)}
-#panelRespuestas .resp-btn{font:600 .8rem "Inter",sans-serif; padding:7px 13px; border:1.5px solid var(--cuadricula); border-radius:99px; background:var(--blanco); color:var(--tinta); cursor:pointer}
-#panelRespuestas .resp-btn:hover{border-color:var(--tinta-suave)}
-#panelRespuestas .resp-prog{font:500 .78rem "IBM Plex Mono",monospace; color:var(--tinta-suave); margin-left:auto}
-#panelRespuestas .resp-aviso{padding:9px 16px; font-size:.82rem; color:var(--tinta-suave); background:var(--papel); border-bottom:1px solid var(--cuadricula)}
-#panelRespuestas .resp-chips{display:flex; flex-wrap:wrap; gap:6px; padding:12px 16px 0}
-#panelRespuestas .resp-chip{font:600 .78rem "Inter",sans-serif; padding:6px 12px; border:1.5px solid var(--cuadricula); border-radius:99px; background:var(--blanco); color:var(--tinta-suave); cursor:pointer}
-#panelRespuestas .resp-chip[aria-pressed="true"]{background:var(--tinta); border-color:var(--tinta); color:var(--papel)}
-#panelRespuestas .resp-sec{padding:18px 16px 6px}
-#panelRespuestas .resp-sec h3{font:700 .8rem "Inter",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--tinta-suave); margin-bottom:10px; display:flex; gap:10px; align-items:baseline}
-#panelRespuestas .resp-sec h3 b{font-family:"IBM Plex Mono",monospace; color:var(--azul); letter-spacing:0}
-#panelRespuestas .resp-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; padding-bottom:10px}
-#panelRespuestas .resp-card{border:1.5px solid var(--cuadricula); border-radius:8px; background:var(--blanco); padding:10px 12px 12px; display:flex; flex-direction:column; gap:8px}
-#panelRespuestas .resp-card.hecho{background:var(--verde-claro); border-color:#BFDDCB}
-#panelRespuestas .resp-cab{display:flex; justify-content:space-between; align-items:center; gap:8px}
-#panelRespuestas .resp-num{font:600 1rem "IBM Plex Mono",monospace; color:var(--tinta)}
-#panelRespuestas .resp-ok{display:inline-flex; gap:5px; align-items:center; font-size:.74rem; color:var(--tinta-suave); cursor:pointer; user-select:none}
-#panelRespuestas .resp-part{display:flex; gap:9px; align-items:baseline; width:100%; text-align:left; font:inherit; cursor:pointer;
-  background:var(--papel); border:1px dashed #C3CEC6; border-radius:6px; padding:7px 10px; color:var(--tinta)}
-#panelRespuestas .resp-part:hover{border-color:var(--azul); background:var(--azul-claro)}
-#panelRespuestas .resp-part:focus-visible,#panelRespuestas .resp-btn:focus-visible,#panelRespuestas .resp-chip:focus-visible{outline:2px solid var(--azul); outline-offset:2px}
-#panelRespuestas .resp-lbl{font:600 .8rem "IBM Plex Mono",monospace; color:var(--azul); min-width:1.6em}
-#panelRespuestas .resp-vel{font-size:.78rem; color:var(--tinta-suave); letter-spacing:.04em}
-#panelRespuestas .resp-part.on{background:var(--blanco); border:1px solid var(--azul); cursor:pointer}
-#panelRespuestas .resp-val{font:500 .9rem/1.45 "IBM Plex Mono",monospace; overflow-wrap:anywhere; animation:respIn .18s ease-out}
+
 @keyframes respIn{from{opacity:0; transform:translateY(-3px)}to{opacity:1; transform:none}}
-#panelRespuestas .resp-todo{align-self:flex-start; font:600 .72rem "Inter",sans-serif; color:var(--tinta-suave); background:none; border:0; padding:2px 0; cursor:pointer; text-decoration:underline}
-#panelRespuestas .resp-todo:hover{color:var(--tinta)}
-#panelRespuestas .resp-vacio{padding:28px 16px; color:var(--tinta-suave); text-align:center}
+
 </style>
 <!-- Tema portfolio: sobreescribe los estilos inline de arriba -->
-<link rel="stylesheet" href="css/portfolio-theme.css?v=2026.12-wordtex4">
-<!--PRESENTACION:IMPORTMAP:ini-->
+<link rel="stylesheet" href="css/portfolio-theme.css?v=2026.12-wordtex7">
+<!-- Three.js para la vista 3D de la malla (js/03-malla.js) -->
 <script type="importmap">
 {
   "imports": {
@@ -2097,9 +1334,8 @@ body.imprimiendo #printAll{display:block}
   }
 }
 </script>
-<!--PRESENTACION:IMPORTMAP:fin-->
 </head>
-<body data-vista="horario">
+<body data-vista="inicio">
 <!-- Íconos de la planilla: trazos redondeados sobre una rejilla de 24 px.
      Se usan con <svg class="ico"><use href="#i-…"/></svg>. -->
 <svg class="sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -2129,7 +1365,7 @@ body.imprimiendo #printAll{display:block}
 <header class="site-header" id="site-header">
   <div class="head-top">
     <div class="nav-izq">
-    <h1 class="marca"><small>Ingeniería Civil · </small>planilla de horario<a class="guino" href="https://www.youtube.com/watch?v=1rxYw7Y45Eo&amp;t=175s" target="_blank" rel="noopener noreferrer" aria-label="Minuto 2:55">♪</a></h1>
+    <h1 class="marca"><a class="marca-inicio" href="#inicio" data-accion="inicio-vista" aria-label="Ir al inicio"><small>Ingeniería Civil · </small>planilla de horario</a><a class="guino" href="https://www.youtube.com/watch?v=1rxYw7Y45Eo&amp;t=175s" target="_blank" rel="noopener noreferrer" aria-label="Minuto 2:55">♪</a></h1>
     <nav class="tabs" aria-label="Secciones de la página">
       <button id="tab-horario" type="button" data-vista="horario" aria-controls="panelMaterias panelHorario panelAvance panelPlaneador" aria-current="true">Horario <span class="bdg" id="bdgHorario"></span></button>
       <button id="tab-generador" type="button" data-vista="generador" aria-controls="panelGenerador">Generador <span class="bdg" id="bdgGenerador"></span></button>
@@ -2156,6 +1392,7 @@ body.imprimiendo #printAll{display:block}
   <div class="menu-fondo" data-cerrar-menu></div>
   <div class="menu-contenido">
     <nav class="menu-links" aria-label="Menú">
+      <a href="#inicio" data-accion="inicio-vista">Inicio</a>
       <a href="#horario" data-accion="horario">Horario</a>
       <a href="#avance" data-accion="avance">Mi avance</a>
       <a href="#plan" data-accion="plan">Planeador</a>
@@ -2172,9 +1409,9 @@ body.imprimiendo #printAll{display:block}
   </div>
 </div>
 
-<!-- Portada compacta: título a la izquierda y, a la derecha, el resumen de
-     lo que llevas (lo rellena js/10-animaciones.js leyendo la propia planilla).
-     Cada cifra lleva a su sección. -->
+<!-- Portada (vista «Inicio»): título a la izquierda y, a la derecha, el
+     resumen de lo que llevas (lo rellena js/10-animaciones.js leyendo la propia
+     planilla). Cada cifra lleva a su sección. Solo se ve en Inicio. -->
 <section class="portada" id="hero" aria-labelledby="portada-titulo">
   <!-- Oxalis triangularis: SVG propio y hojas sueltas sembradas por
        js/10-animaciones.js. Es decoración, no contenido. -->
@@ -2207,6 +1444,44 @@ body.imprimiendo #printAll{display:block}
       <span class="cifra-etq">[ Cupos ]</span>
       <b class="cifra-num" id="resSnap">—</b>
       <span class="cifra-pie" id="resSnapPie">lecturas del SIA</span>
+    </a>
+  </div>
+</section>
+
+<!-- Accesos a las pestañas (vista «Inicio») -->
+<section class="accesos" id="accesos" aria-labelledby="accesos-titulo">
+  <div class="accesos-cab">
+    <span class="etq-seccion">[ Secciones ]</span>
+    <h2 id="accesos-titulo">¿Por dónde empiezas?</h2>
+  </div>
+  <div class="accesos-grid">
+    <a class="acceso" href="#horario" data-accion="horario">
+      <span class="acceso-num">[ 01 ]</span>
+      <svg class="ico acceso-ico" aria-hidden="true"><use href="#i-horario"/></svg>
+      <h3>Horario</h3>
+      <p>Busca materias en el catálogo, arma tu semana, marca tu avance en la malla y planea los semestres que faltan.</p>
+      <span class="acceso-ir">Abrir <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="acceso" href="#generador" data-accion="generador">
+      <span class="acceso-num">[ 02 ]</span>
+      <svg class="ico acceso-ico" aria-hidden="true"><use href="#i-generador"/></svg>
+      <h3>Generador</h3>
+      <p>Marca las materias que quieres y las horas en que no puedes: arma todas las combinaciones sin choques y te muestra las mejores.</p>
+      <span class="acceso-ir">Abrir <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="acceso" href="#cupos" data-accion="cupos">
+      <span class="acceso-num">[ 03 ]</span>
+      <svg class="ico acceso-ico" aria-hidden="true"><use href="#i-tendencias"/></svg>
+      <h3>Tendencias</h3>
+      <p>Cómo se han ido agotando los cupos de cada grupo según las lecturas del SIA, para saber qué inscribir primero.</p>
+      <span class="acceso-ir">Abrir <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="acceso" href="#herramientas" data-accion="herramientas">
+      <span class="acceso-num">[ 04 ]</span>
+      <svg class="ico acceso-ico" aria-hidden="true"><use href="#i-herramientas"/></svg>
+      <h3>Herramientas</h3>
+      <p>Delta perdido: ubica un punto del campus a partir de las distancias medidas a puntos conocidos.</p>
+      <span class="acceso-ir">Abrir <span aria-hidden="true">→</span></span>
     </a>
   </div>
 </section>
@@ -2342,6 +1617,16 @@ body.imprimiendo #printAll{display:block}
       <datalist id="listaDocentes"></datalist>
       <div id="profMsg" role="status"></div>
     </div>
+    <div class="cita-caja" id="citaCaja">
+      <div class="cita-txt"><b>Tu cita de inscripción</b>
+        <span class="gen-ayuda">Opcional. Con la hora en que abre la inscripción y la de tu cita, cada grupo muestra la probabilidad de que todavía tenga cupo cuando te toque.</span></div>
+      <div class="cita-campos">
+        <label>Abre la inscripción <input type="datetime-local" id="citaApertura"></label>
+        <label>Tu cita <input type="datetime-local" id="citaHora"></label>
+        <button type="button" id="citaBorrar">Borrar</button>
+      </div>
+      <p class="cita-estado" id="citaEstado"></p>
+    </div>
     <div class="gen-opciones gen-barra">
       <button type="button" id="btnGenerar">Generar horarios</button>
       <label for="genOrden">Ordenar por
@@ -2353,6 +1638,7 @@ body.imprimiendo #printAll{display:block}
           <option value="temprano">terminar lo más temprano posible</option>
           <option value="demanda">grupos que se llenan más rápido</option>
           <option value="indice">?</option>
+          <option value="cupo">más fácil de conseguir cupo en tu cita</option>
         </select>
       </label>
       <details class="gen-avanzado"><summary>Más opciones</summary><div class="gen-av-cuerpo">
@@ -2521,19 +1807,12 @@ body.imprimiendo #printAll{display:block}
       </div>
       <div class="snap-lista" id="elecLista"></div>
     </div>
+    <div class="inferencias" id="inferencias" hidden></div>
   </section>
 
   <!-- Herramientas -->
   <section class="panel" id="panelHerramientas" aria-label="Herramientas" hidden>
-    <div class="titulo"><h2>Herramientas</h2><span class="dato">Utilidades para materias que las piden</span></div>
-    <div class="herr-nav" role="tablist" aria-label="Herramientas disponibles">
-      <button type="button" role="tab" data-herr="herrDelta" aria-selected="true">Delta perdido</button>
-      <button type="button" role="tab" data-herr="herrEst" aria-selected="false">Estática</button>
-      <button type="button" role="tab" data-herr="herrRot" aria-selected="false">Cilindro que rota</button>
-      <button type="button" role="tab" data-herr="herrCal" aria-selected="false">Mapa de calor</button>
-      <button type="button" role="tab" data-herr="herrMov" aria-selected="false">Movilidad</button>
-      <button type="button" role="tab" data-herr="herrPob" aria-selected="false">Población sintética</button>
-    </div>
+    <div class="titulo"><h2>Herramientas</h2><span class="dato">Delta perdido: ubicar un punto por trilateración</span></div>
     <div class="herr-tool" id="herrDelta">
       <div class="herr-cab">
         <span class="herr-tag">Topografía · poligonal y radiación</span>
@@ -2583,167 +1862,6 @@ body.imprimiendo #printAll{display:block}
       </div>
       <div class="herr-res" id="dlResultado"></div>
     </div>
-    <div class="herr-tool" id="herrEst" hidden>
-      <div class="herr-cab">
-        <span class="herr-tag">Estática</span>
-        <h3>Estructuras isostáticas</h3>
-        <p class="gen-ayuda">Calcula reacciones en los apoyos y fuerzas en las articulaciones solo con equilibrio estático
-          (inspirada en la calculadora «Estructuras isostáticas» de Anton Valdivia, Jade Hochschule). Define los
-          <b>puntos</b> (doble clic en el dibujo crea uno; arrástralos para moverlos), los <b>cuerpos</b> como lista de puntos
-          (2 puntos = barra de péndulo; un punto en 2 o más cuerpos es una articulación), los <b>apoyos</b> y las <b>cargas</b>.
-          Convención: X a la derecha, Y hacia arriba, momentos positivos antihorarios. Una reacción negativa actúa al contrario
-          del eje; en las barras, N &gt; 0 es tracción y N &lt; 0 compresión. Un momento aplicado en un punto de varios cuerpos
-          se asigna al primero que lo lista.</p>
-      </div>
-      <div class="herr-acc" style="margin-bottom:8px">
-        <select id="esEjemplo" aria-label="Cargar ejemplo"><option value="">Cargar ejemplo…</option>
-          <option value="viga">Viga simplemente apoyada</option><option value="armadura">Armadura triangular</option>
-          <option value="arco">Arco de tres articulaciones</option></select>
-        <button type="button" id="esLimpiar">Limpiar todo</button>
-      </div>
-      <div class="es-lienzo"><svg id="esSvg" viewBox="0 0 760 380" role="img" aria-label="Dibujo de la estructura"></svg></div>
-      <div class="es-grid">
-        <div class="es-card"><h4>Puntos</h4><div class="herr-tabla-w"><table class="herr-tabla dl-tabla"><thead><tr><th>Punto</th><th>X</th><th>Y</th><th></th></tr></thead><tbody id="esPts" data-m="pts"></tbody></table></div>
-          <div class="herr-acc"><button type="button" data-add="pts">+ Punto</button></div></div>
-        <div class="es-card"><h4>Cuerpos</h4><div class="herr-tabla-w"><table class="herr-tabla dl-tabla"><thead><tr><th>#</th><th>Puntos (en orden)</th><th></th></tr></thead><tbody id="esCue" data-m="cuerpos"></tbody></table></div>
-          <div class="herr-acc"><button type="button" data-add="cuerpos">+ Cuerpo</button></div></div>
-        <div class="es-card"><h4>Apoyos</h4><div class="herr-tabla-w"><table class="herr-tabla dl-tabla"><thead><tr><th>Punto</th><th>Tipo</th><th></th></tr></thead><tbody id="esApo" data-m="apoyos"></tbody></table></div>
-          <div class="herr-acc"><button type="button" data-add="apoyos">+ Apoyo</button></div></div>
-        <div class="es-card"><h4>Cargas</h4><div class="herr-tabla-w"><table class="herr-tabla dl-tabla"><thead><tr><th>Punto</th><th>Fx</th><th>Fy</th><th>Momento</th><th></th></tr></thead><tbody id="esCar" data-m="cargas"></tbody></table></div>
-          <div class="herr-acc"><button type="button" data-add="cargas">+ Carga</button></div></div>
-      </div>
-      <div class="herr-res" id="esResultado"></div>
-    </div>
-    <div class="herr-tool" id="herrRot" hidden>
-      <div class="herr-cab">
-        <span class="herr-tag">Mecánica de fluidos</span>
-        <h3>Fluido en un cilindro que rota (movimiento de cuerpo rígido)</h3>
-        <p class="gen-ayuda">Cada partícula del líquido gira con velocidad angular ω y tiene aceleración centrípeta <b>a = −ω²r</b>. La gravedad efectiva es
-          <b>g<sub>ef</sub> = g − a</b> y la superficie libre es perpendicular a ella: un paraboloide <b>z = z₀ + ω²r²/2g</b>. Sube ω con la rampa
-          automática o a mano y mira cuándo el líquido llega al borde (derrame) y cuándo el vértice toca el fondo. La presión en el fondo es
-          p = ρ·g·z<sub>s</sub>(r), manométrica.</p>
-      </div>
-      <div class="hm-ctl">
-        <label class="hm-d">Radio R (m)<input id="rotR" inputmode="decimal" value="0.20"></label>
-        <label class="hm-d">Altura H (m)<input id="rotH" inputmode="decimal" value="0.60"></label>
-        <label class="hm-d">Nivel inicial h₀ (m)<input id="roth0" inputmode="decimal" value="0.40"></label>
-        <label class="hm-d">Densidad ρ (kg/m³)<input id="rotRho" inputmode="decimal" value="1000"></label>
-        <label class="hm-d">Gravedad g (m/s²)<input id="rotG" inputmode="decimal" value="9.81"></label>
-      </div>
-      <div class="hm-ctl">
-        <button type="button" id="rotPlay" aria-label="Pausar o reproducir" data-estado="pausa">⏸</button>
-        <label class="dl-snap"><input type="checkbox" id="rotAuto" checked> Rampa automática de ω</label>
-        <div class="hm-hora"><input type="range" id="rotW" min="0" max="1" step="0.01" value="0" aria-label="Velocidad angular ω"><b id="rotWTxt" class="mono"></b></div>
-      </div>
-      <p class="herr-err" id="rotErr" role="alert"></p>
-      <div class="rot-grid">
-        <canvas id="rotCil" role="img" aria-label="Corte del cilindro con el líquido y las partículas"></canvas>
-        <canvas id="rotGraf" role="img" aria-label="Superficie libre, alturas y presión en el fondo"></canvas>
-      </div>
-      <p class="gen-ayuda" id="rotCrit"></p>
-    </div>
-    <div class="herr-tool" id="herrCal" hidden>
-<!--PRIVADO:herrCal-->
-      <div class="herr-cab">
-        <span class="herr-tag">Campus</span>
-        <h3>Mapa de calor: estudiantes en clase</h3>
-        <p class="gen-ayuda">Estima cuántos estudiantes hay en clase en cada edificio, por día y hora, a partir de
-          <b>horarios.csv</b> (qué grupo tiene clase dónde y cuándo) y del historial de cupos (inscritos = cupo máximo
-          observado − cupos disponibles hoy). Es un modelo de ocupación por horario, no una medición: no ve cafeterías,
-          bibliotecas ni a quien falta a clase, y no incluye libre elección. Abajo se indica qué parte de los datos es medida
-          y qué parte es supuesto.</p>
-      </div>
-      <div class="hm-ctl">
-        <div class="hm-dias" id="hmDias" role="group" aria-label="Día de la semana"></div>
-        <div class="hm-hora"><button type="button" id="hmPlay" aria-label="Reproducir horas" data-estado="play">▶</button>
-          <input type="range" id="hmHora" min="6" max="21" step="1" value="8" aria-label="Hora"><b id="hmHoraTxt" class="mono"></b></div>
-        <label class="hm-d">Estudiantes por grupo sin dato medido<input id="hmD" inputmode="numeric" placeholder="auto"></label>
-      </div>
-      <div class="hm-grid">
-        <div class="dl-mapa" id="hmMapa">
-          <canvas id="hmCanvas" role="img" aria-label="Mapa de calor de estudiantes por edificio"></canvas>
-          <div class="dl-zoom"><button type="button" id="hmMas" aria-label="Acercar">+</button><button type="button" id="hmMenos" aria-label="Alejar">−</button><button type="button" id="hmAjustar" aria-label="Ver todo el campus" title="Ver todo">⤢</button></div>
-          <div class="dl-estado" id="hmEstado">Pasa el cursor sobre un edificio</div>
-        </div>
-        <div class="hm-lado">
-          <h4>Edificios más cargados a esta hora</h4><ol id="hmTop" class="hm-top"></ol>
-          <h4>Estudiantes en clase en todo el campus</h4><svg id="hmBarras" viewBox="0 0 300 120" role="img" aria-label="Estudiantes en clase por hora"></svg>
-        </div>
-      </div>
-      <p class="gen-ayuda" id="hmCobertura"></p>
-      <details class="hm-sin"><summary>Clases que no se pudieron ubicar en el mapa</summary><div id="hmSin"></div></details>
-<!--/PRIVADO:herrCal-->
-    </div>
-    <div class="herr-tool" id="herrMov" hidden>
-<!--PRIVADO:herrMov-->
-      <div class="herr-cab">
-        <span class="herr-tag">Campus</span>
-        <h3>Movilidad: cuánta gente llega, sale y se desplaza</h3>
-        <p class="gen-ayuda">Combina el horario de clases (cuántos estudiantes entran y salen de clase cada hora, según el mapa de calor) con
-          el reparto por modo de transporte que tú ingreses, por ejemplo con los resultados de tu <b>Encuesta de Movilidad UNAL</b>.
-          Responde preguntas como: ¿a qué hora llega más gente al campus?, ¿cuántas personas por hora pueden necesitar TransMilenio
-          en ese pico?, ¿entre qué edificios se mueve la gente al cambio de clase?</p>
-      </div>
-      <div class="hm-ctl">
-        <div class="hm-dias" id="movDias" role="group" aria-label="Día de la semana"></div>
-        <label class="hm-d">Cambio de clase de las<select id="movHora" style="min-height:32px"></select></label>
-        <label class="hm-d">% que pasa directo a otra clase<input id="movFi" inputmode="numeric" value="50"></label>
-      </div>
-      <div class="hm-grid">
-        <div>
-          <h4 class="mov-h">Llegadas y salidas netas por hora</h4>
-          <svg id="movBarras" viewBox="0 0 340 170" role="img" aria-label="Llegadas y salidas netas por hora" style="width:100%;height:auto"></svg>
-          <p class="gen-ayuda" id="movPico"></p>
-        </div>
-        <div class="hm-lado">
-          <h4>Cifras oficiales de referencia</h4>
-          <ul class="mov-ref">
-            <li><b>55.517</b> estudiantes matriculados en la universidad (todas las sedes); 89,5 % de pregrado.</li>
-            <li><b>3.006</b> docentes de planta (todas las sedes).</li>
-            <li>Fuente: portada de <a href="https://estadisticas.unal.edu.co/home/" target="_blank" rel="noopener">estadisticas.unal.edu.co</a>.
-              Las cifras de la <b>Sede Bogotá</b> están en tableros interactivos: <a href="https://planeacion.bogota.unal.edu.co/sede_en_cifras/" target="_blank" rel="noopener">La Sede en Cifras</a>.</li>
-            <li>Contexto de ciudad: en la Encuesta de Movilidad 2019 se estimaron cerca de 13,3 millones de viajes en un día típico en Bogotá, con la bicicleta en 5,6 % (<a href="https://ieu.unal.edu.co/divulgacion-academica/movilidad-y-transporte-en-la-region-de-bogota-cundinamarca-una-vision-de-su-realidad-y-retos-institucionales" target="_blank" rel="noopener">IEU-UNAL</a>). No son cifras del campus.</li>
-          </ul>
-        </div>
-      </div>
-      <h4 class="mov-h" style="margin-top:14px">Cómo llegan: reparto por modo de transporte</h4>
-      <div class="hm-grid">
-        <div class="herr-tabla-w"><table class="herr-tabla dl-tabla"><thead><tr><th>Modo</th><th>%</th><th>Llegadas en el pico</th><th>Salidas en el pico</th><th>Llegadas del día</th></tr></thead><tbody id="movModos"></tbody></table></div>
-        <div class="hm-lado">
-          <h4>Pegar respuestas de la encuesta</h4>
-          <textarea id="movPegar" rows="5" style="width:100%; font:.78rem 'IBM Plex Mono',monospace; border:1px solid var(--linea-fuerte,#C3CEC6); border-radius:var(--radio); padding:6px" placeholder="Una respuesta por línea, p. ej.&#10;TransMilenio&#10;Bicicleta&#10;A pie"></textarea>
-          <div class="herr-acc"><button type="button" id="movCalcPct">Calcular porcentajes</button></div>
-          <p class="gen-ayuda" id="movSuma"></p>
-        </div>
-      </div>
-      <h4 class="mov-h" id="movFlujoT" style="margin-top:14px"></h4>
-      <div id="movFlujos"></div>
-      <p class="gen-ayuda" id="movNota"></p>
-<!--/PRIVADO:herrMov-->
-    </div>
-    <div class="herr-tool" id="herrPob" hidden>
-<!--PRIVADO:herrPob-->
-      <div class="herr-cab">
-        <span class="herr-tag">Modelo</span>
-        <h3>Población sintética: estudiantes ficticios con horario completo</h3>
-        <p class="gen-ayuda">Genera estudiantes <b>ficticios</b> (no son personas reales ni datos de nadie) para modelar los huecos entre clases y el movimiento
-          dentro del campus. Cada uno cursa las asignaturas de un semestre de un plan: por cada asignatura se elige un grupo al azar, ponderado por
-          los inscritos que le faltan por completar, y se descartan los cruces de horario. Después se <b>rebalancea</b>: los estudiantes de grupos
-          sobrecargados pasan a grupos con déficit de la misma asignatura, si no se cruzan con su horario. Al final se mide qué tan cerca quedó cada
-          grupo de sus inscritos reales. Para Ingeniería Civil usa el pensum de la página; para otras carreras pega su malla abajo.</p>
-      </div>
-      <div class="hm-ctl">
-        <label class="hm-d">Cohorte<select id="pobCoh" style="min-height:32px"></select></label>
-        <label class="hm-d">Estudiantes (auto = mediana)<input id="pobN" inputmode="numeric" placeholder="auto"></label>
-        <label class="hm-d">Semilla<input id="pobSem" inputmode="numeric" value="1"></label>
-        <div class="herr-acc"><button type="button" class="pri" id="pobGen">Generar</button><button type="button" id="pobCsv" disabled>Descargar CSV</button></div>
-      </div>
-      <details class="hm-sin"><summary>Pegar la malla de otra carrera (plan; semestre; código)</summary>
-        <textarea id="pobMalla" rows="4" style="width:100%; font:.78rem 'IBM Plex Mono',monospace; border:1px solid var(--linea-fuerte,#C3CEC6); border-radius:var(--radio); padding:6px; margin-top:6px" placeholder="Ingeniería Mecánica; 1; 1000004&#10;Ingeniería Mecánica; 1; 1000005"></textarea>
-        <div class="herr-acc" style="margin-top:6px"><button type="button" id="pobMallaOk">Usar esta malla</button></div></details>
-      <div id="pobRes" class="herr-res"></div>
-<!--/PRIVADO:herrPob-->
-    </div>
   </section>
 
 </main>
@@ -2771,6 +1889,7 @@ body.imprimiendo #printAll{display:block}
       <div class="pie-tarjeta-fondo" aria-hidden="true"></div>
       <div class="pie-tarjeta-contenido">
         <nav class="pildora-vidrio" aria-label="Accesos rápidos">
+          <a href="#inicio" data-accion="inicio-vista">Inicio</a>
           <a href="#horario" data-accion="horario">Horario</a>
           <a href="#generador" data-accion="generador">Generador</a>
           <a href="#cupos" data-accion="cupos">Tendencias</a>
@@ -2831,6 +1950,7 @@ body.imprimiendo #printAll{display:block}
 <script src="js/05-generador.js"></script>
 <script src="js/06-planeador.js"></script>
 <script src="js/07-herramientas.js"></script>
+<script src="js/11-inferencias.js"></script>
 <script src="js/08-interfaz.js"></script>
 <script src="js/09-tema.js"></script>
 <script src="js/10-animaciones.js"></script>
