@@ -238,6 +238,7 @@ function pintarLista(){
         <div class="g-der">
           <span class="cupos ${claseCupos(g.cupos)}">${textoCupos(g.cupos)}</span>
           ${vel}
+          ${typeof chipsInferencia==="function" ? chipsInferencia(m, g) : ""}
           <canvas class="spark" aria-hidden="true"></canvas>
           <button class="btnAdd ${enSel?"quitar":""}" type="button">${enSel?"Quitar":"Agregar"}</button>
         </div>`;

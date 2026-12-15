@@ -256,6 +256,7 @@
       case "temprano":   return [prio, m.fin, q15(m.finProm), m.huecos, m.dias];
       case "demanda":    return [prio, -Math.round((e.demanda ?? -1) * 100), m.huecos, m.dias];
       case "indice":     return [prio, -Math.round(e.indice ?? 50), m.huecos, m.dias];
+      case "cupo":       return [prio, -Math.round((e.cupo ?? 0) * 1000), m.huecos, m.dias];
       default:           return [prio, m.huecos, m.dias, m.huecoMax, m.jornada];   // "huecos"
     }
   }
@@ -296,6 +297,53 @@
     };
   }
 
+  /* ---------------- Probabilidad de cupo en tu cita ----------------
+     Datos de prediccion/inferencias.json (bloque «cita»), que escribe
+     prediccion/inferencias.py. */
+
+  // Interpolación lineal en una tabla ordenada (xs crecientes), con tope.
+  function interpTabla(xs, ys, x) {
+    if (!xs.length) return NaN;
+    if (x <= xs[0]) return ys[0];
+    if (x >= xs[xs.length - 1]) return ys[ys.length - 1];
+    let lo = 0, hi = xs.length - 1;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (xs[m] <= x) lo = m; else hi = m; }
+    const t = (x - xs[lo]) / (xs[hi] - xs[lo] || 1);
+    return ys[lo] + t * (ys[hi] - ys[lo]);
+  }
+
+  // Horas desde la apertura → avance global de la inscripción (0–1), con el
+  // calendario del semestre de referencia. Antes de abrir: 0.
+  function avanceDeHoras(cal, h) {
+    if (!cal || !(h > 0)) return 0;
+    return Math.min(1, Math.max(0, interpTabla(cal.h, cal.p, h)));
+  }
+
+  const logitC = (x, lo, hi) => { const y = Math.min(hi, Math.max(lo, x)); return Math.log(y / (1 - y)); };
+
+  /* Probabilidad de que el grupo siga con cupo cuando la inscripción va en
+     el avance p. previa = llenado previsto en los puntos pj; cap = cupo al
+     abrir; calib = {coef:[a,b], intercepto}. Misma fórmula que calibrar_cita()
+     en prediccion/inferencias.py. */
+  function probCupo(previa, pj, cap, calib, p) {
+    if (!previa || !calib || !(cap >= 1)) return null;
+    const f = interpTabla([0, ...pj], [0, ...previa], p);
+    const a = logitC(f, 0.01, 0.99);
+    const b = logitC((cap - 0.5) / cap, 0.5, 0.995);
+    const z = calib.coef[0] * (b - a) + calib.coef[1] * b + calib.intercepto;
+    return 1 / (1 + Math.exp(-z));
+  }
+
+  /* Probabilidad de conseguir TODOS los grupos de un horario: producto de las
+     de cada grupo (supone que son independientes; en la práctica los grupos
+     de una misma franja se llenan juntos, así que es una aproximación).
+     Los grupos sin dato no cuentan; se devuelve cuántos faltaron. */
+  function probConjunta(probs) {
+    let p = 1, sinDato = 0;
+    for (const x of probs) { if (x == null || !Number.isFinite(x)) sinDato++; else p *= x; }
+    return { p, sinDato };
+  }
+
   /* ---------------- Exportación doble (navegador + Node) ---------------- */
   const api = {
     GRADIENTE_PLAN, oklchALineal, colorPlan, aclarar,
@@ -304,7 +352,8 @@
     parseCSV, sesionesChocan, paresEnConflicto,
     aMin, deMin, numCupos, nc, normTexto,
     TZ_OFFSET_BOGOTA_MIN, icsUTC, primerDia, fechaISOLocal, escICS, plegarICS,
-    geoInterseccion, metricasSemana, claveOrden, compararClaves, crearTopK
+    geoInterseccion, metricasSemana, claveOrden, compararClaves, crearTopK,
+    interpTabla, avanceDeHoras, probCupo, probConjunta
   };
 
   if (typeof module !== "undefined" && module.exports) {

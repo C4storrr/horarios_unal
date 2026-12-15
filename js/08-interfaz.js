@@ -16,11 +16,14 @@
    ========================================================================== */
 
 /* ================= Navegación por vistas =================
+   Inicio es la portada: el banner con tu resumen, los accesos a las pestañas
+   y «Cómo funciona». Es la vista por defecto (sin #, o con un # desconocido).
    Horario agrupa catálogo, grilla, avance y planeador. Los destinos #avance y
    #plan mantienen enlaces directos a sus paneles dentro de esa misma pestaña.
-   Generador, Tendencias y Herramientas sí son vistas independientes. */
+   Generador, Tendencias y Herramientas son vistas independientes. */
 const PANELES_HORARIO = ["#panelMaterias", "#panelHorario", "#panelAvance", "#panelPlaneador"];
 const VISTAS = {
+  inicio:       {panels:[], principal:"#hero", tab:"inicio"},
   horario:      {panels:PANELES_HORARIO, principal:"#panelHorario", tab:"horario"},
   avance:       {panels:PANELES_HORARIO, principal:"#panelAvance", tab:"horario"},
   plan:         {panels:PANELES_HORARIO, principal:"#panelPlaneador", tab:"horario"},
@@ -30,12 +33,14 @@ const VISTAS = {
 };
 const ALIAS_VISTA = {planeador:"plan", tendencias:"cupos", presentaciones:"herramientas"};
 const PANELES_VISTA = [...new Set(Object.values(VISTAS).flatMap(v=>v.panels))];
-let vistaActual = "horario";
+let vistaActual = "inicio";
+/* Lo que solo se ve en Inicio */
+const SOLO_INICIO = ["#hero", "#accesos", "#como-funciona"];
 
 function normalizarVista(v){
   const nombre = String(v||"").replace(/^#/, "").split("/")[0];
   const canonica = ALIAS_VISTA[nombre] || nombre;
-  return VISTAS[canonica] ? canonica : "horario";
+  return VISTAS[canonica] ? canonica : "inicio";
 }
 
 function marcarVista(v){
@@ -58,8 +63,8 @@ function mostrarVista(v){
     const tab = VISTAS[v].tab;
     marco.dataset.vista = tab;
     document.body.dataset.vista = tab;
-    const portada = $("#hero");
-    if(portada) portada.hidden = tab!=="horario";
+    for(const sel of SOLO_INICIO){ const n = $(sel); if(n) n.hidden = tab!=="inicio"; }
+    marco.hidden = tab==="inicio";
     marco.classList.toggle("ancho", tab!=="horario");
   }
 }
@@ -84,7 +89,9 @@ function irA(v, {foco=false, guardar=true, desplazar=true}={}){
   refrescarVistaVisible(v);
 
   const panel = $(VISTAS[v].principal);
-  if(desplazar && panel){
+  if(desplazar && v==="inicio"){
+    window.scrollTo({top:0, behavior:"auto"});
+  } else if(desplazar && panel){
     const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     panel.scrollIntoView({behavior: suave ? "smooth" : "auto", block:"start"});
   }
@@ -104,13 +111,10 @@ function irA(v, {foco=false, guardar=true, desplazar=true}={}){
   }
 }
 
-/* Herramientas pesadas (plano del campus, mapa de calor…): se preparan solo
-   después de mostrar su vista, nunca dentro de display:none. */
+/* Delta perdido (plano del campus en un canvas): se prepara solo después de
+   mostrar su vista, nunca dentro de display:none. */
 function prepararHerramientaVisible(){
-  if(!$("#herrDelta").hidden) dlCargar();
-  if(!$("#herrCal").hidden) privAbrir("herrCal","hmIniciar");
-  if(!$("#herrMov").hidden) privAbrir("herrMov","movIniciar");
-  if(!$("#herrPob").hidden) privAbrir("herrPob","pobIniciar");
+  dlCargar();
 }
 
 /* Contadores en las pestañas, para saber qué hay en cada una sin entrar. */

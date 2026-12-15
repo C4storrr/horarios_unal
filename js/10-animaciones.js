@@ -72,13 +72,18 @@
 
   const ACCIONES = {
     inicio: () => desplazarA(null),
+    "inicio-vista": seccion("inicio"),
     horario: seccion("horario"),
     avance: seccion("avance"),
     plan: seccion("plan"),
     generador: seccion("generador"),
     cupos: seccion("cupos"),
     herramientas: seccion("herramientas"),
-    "como-funciona": () => desplazarA("#como-funciona"),
+    // «Cómo funciona» vive en Inicio: primero se abre esa vista
+    "como-funciona": () => {
+      if (typeof window.irA === "function") window.irA("inicio", { desplazar: false });
+      requestAnimationFrame(() => desplazarA("#como-funciona"));
+    },
     tema: () => pulsar("#theme-toggle")
   };
 

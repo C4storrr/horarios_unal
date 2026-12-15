@@ -94,7 +94,8 @@ function claveCombo(modo, combo, prio){
   const extra = {
     prio: prio.size ? combo.filter(e=>!e.relleno && tieneProf(e.g,prio)).length : 0,
     demanda: modo==="demanda" ? demandaCombo(combo).media : undefined,
-    indice:  modo==="indice"  ? indiceCombo(combo) : undefined
+    indice:  modo==="indice"  ? indiceCombo(combo) : undefined,
+    cupo:    modo==="cupo"    ? probCombo(combo).p : undefined
   };
   return claveOrden(modo, metricas(combo), extra);
 }
@@ -111,6 +112,10 @@ function promesaGrupo(modo, g, m){
     case "temprano": return fin;
     case "dias":     return dias;
     case "indice":   return -indiceGrupo(g);
+    case "cupo": {
+      const v = probGrupo(m, g);
+      return v == null ? -1 : -v;
+    }
     case "demanda": {
       const d = demandaGrupo(`${m.codigo}|${g.grupo}`);
       return d ? -d.velRel : 1;
@@ -253,6 +258,17 @@ function generarHorarios(){
   if(podaInd) for(let k=ops.length-1;k>=0;k--)
     mejorResto[k] = mejorResto[k+1] + Math.max(...ops[k].gs.map(indiceGrupo));
   let sumaInd = 0;
+  /* «más fácil de conseguir cupo»: la probabilidad conjunta solo baja al
+     añadir materias; la cota optimista usa el mejor grupo de las que faltan.
+     Un grupo sin dato cuenta como 1 (no castiga ni ayuda). */
+  const matDe = new Map();
+  for(const o of ops) for(const g0 of o.gs) matDe.set(g0, o.m);
+  const pG = g0 => { const v = probGrupo(matDe.get(g0), g0); return v == null ? 1 : v; };
+  const podaCupo = modo==="cupo" && !prio.size && avanceCita() != null;
+  const mejorCupo = new Array(ops.length+1).fill(1);
+  if(podaCupo) for(let k=ops.length-1;k>=0;k--)
+    mejorCupo[k] = mejorCupo[k+1] * Math.max(...ops[k].gs.map(pG));
+  let prodCupo = 1;
   const cuentaDia = new Map();
   let diasUsados = 0;
   const pilaIni = [24*60], pilaFin = [0];
@@ -288,14 +304,17 @@ function generarHorarios(){
         if(podaIni  && -gi > peor[1]){ podo=true; continue; }
         if(podaFin  && gf  > peor[1]){ podo=true; continue; }
         if(podaInd  && -Math.round((sumaInd + indiceGrupo(g) + mejorResto[i+1]) / ops.length) > peor[1]){ podo=true; continue; }
+        if(podaCupo && -Math.round(prodCupo * pG(g) * mejorCupo[i+1] * 1000) > peor[1]){ podo=true; continue; }
       }
       for(const x of g.sesiones) cuentaDia.set(x.dia, (cuentaDia.get(x.dia)||0)+1);
       diasUsados += nuevos.length; pilaIni.push(gi); pilaFin.push(gf);
       if(podaInd) sumaInd += indiceGrupo(g);
+      const pAntes = prodCupo; if(podaCupo) prodCupo *= pG(g);
       elegidos.push({m:ops[i].m, g, fam:ops[i].fam}); ids.push(u);
       bt(i+1);
       elegidos.pop(); ids.pop(); pilaIni.pop(); pilaFin.pop(); diasUsados -= nuevos.length;
       if(podaInd) sumaInd -= indiceGrupo(g);
+      if(podaCupo) prodCupo = pAntes;
       for(const x of g.sesiones) cuentaDia.set(x.dia, cuentaDia.get(x.dia)-1);
       if(cortado) return;
     }
@@ -357,6 +376,8 @@ function generarHorarios(){
   }
   if($("#genOrden").value==="indice" && !INDICE_DOC)
     extra += ` Sin datos para este orden: se muestran por huecos.`;
+  if($("#genOrden").value==="cupo" && avanceCita()==null)
+    extra += ` Para este orden escribe tu cita arriba (y la hora en que abre la inscripción): mientras tanto se muestran por huecos.`;
   const podados = !cortado && podo;
   // Si se podó o se cortó no se contaron todos: el número es un mínimo.
   estado.textContent = `${cortado||podados?"Al menos ":""}${hallados.toLocaleString("es")} horarios sin cruces` +
@@ -431,8 +452,11 @@ function tarjetaHorario({combo, m}, n, lo, hi, puestos){
   const hh = m.huecos ? `${Math.floor(m.huecos/60)}h${m.huecos%60?String(m.huecos%60).padStart(2,"0"):""}` : "sin huecos";
   const cr = [...new Set(combo.map(x=>x.m.codigo))].reduce((t,c)=>t+Number(MATERIAS.get(c)?.creditos||0),0);
   const nrel = combo.filter(x=>x.relleno).length;
+  const pc = avanceCita()!=null ? probCombo(combo) : null;
+  const tc = pc && pc.sinDato < combo.filter(x=>!x.relleno).length
+    ? `<br><span class="gen-prob ${nivelProb(pc.p)}" title="Probabilidad de conseguir todos estos grupos en tu cita (producto de la de cada grupo; supone que son independientes)${pc.sinDato?` · ${pc.sinDato} grupo(s) sin dato`:""}">cupo en tu cita ≈ ${pctCinco(pc.p)}</span>` : "";
   art.innerHTML = `<header><b>Opción ${n}</b><span>${m.dias} día(s) · ${hh} · ${cr} cr` +
-    `${nrel?` · +${nrel} electiva(s)`:""}<br>entras ${deMin(m.ini)} · sales ${deMin(m.fin)}</span></header>`;
+    `${nrel?` · +${nrel} electiva(s)`:""}<br>entras ${deMin(m.ini)} · sales ${deMin(m.fin)}${tc}</span></header>`;
 
   // miniatura de la semana
   const mini = document.createElement("div"); mini.className="gen-mini";
