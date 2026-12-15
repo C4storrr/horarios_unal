@@ -1,0 +1,33 @@
+{
+ "grupos": 325,
+ "evaluables": 229,
+ "concordancia": 0.6157735085945399,
+ "pares": 989,
+ "concordancia_placebo_media": 0.5070104482642399,
+ "concordancia_placebo_p95": 0.5666835187057634,
+ "p_valor_placebo": 0.03225806451612903,
+ "concordancia_ic95": [
+  0.5536311458899361,
+  0.669218597131744
+ ],
+ "concordancia_por_tercio_de_distancia": [
+  [
+   0.5454545454545454,
+   330
+  ],
+  [
+   0.6231003039513677,
+   329
+  ],
+  [
+   0.6787878787878788,
+   330
+  ]
+ ],
+ "correlacion_efecto_residuo": 0.3434627154889507,
+ "mae_sin_docente": 0.8561125242336094,
+ "mae_con_docente": 0.780429918264266,
+ "eleccion_materias": 40,
+ "eleccion_puntos_f50_media": 4.473205333084077,
+ "eleccion_mejor_o_igual": 0.6
+}
