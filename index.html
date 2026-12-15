@@ -1324,7 +1324,7 @@ details.gen-avanzado[open] summary::before{content:"– "}
 
 </style>
 <!-- Tema portfolio: sobreescribe los estilos inline de arriba -->
-<link rel="stylesheet" href="css/portfolio-theme.css?v=2026.12-wordtex7">
+<link rel="stylesheet" href="css/portfolio-theme.css?v=2026.12-wordtex8">
 <!-- Three.js para la vista 3D de la malla (js/03-malla.js) -->
 <script type="importmap">
 {
@@ -1675,7 +1675,7 @@ details.gen-avanzado[open] summary::before{content:"– "}
       <div class="malla2d-cab">
         <div>
           <h3 id="malla2dTitulo">Malla de prerrequisitos</h3>
-          <p>Un clic marca o desmarca la materia como aprobada. Haz doble clic para mostrar toda la cadena anterior y las materias que desbloquea.</p>
+          <p>Un clic marca o desmarca la materia como aprobada. Haz doble clic para mostrar toda la cadena anterior y las materias que desbloquea; otro doble clic las quita.</p>
         </div>
         <div class="malla2d-controles">
           <label class="sr-only" for="malla2dBuscar">Buscar asignatura</label>
@@ -1688,9 +1688,9 @@ details.gen-avanzado[open] summary::before{content:"– "}
       <div class="malla2d-detalle" id="malla2dDetalle" aria-live="polite">
         <div>
           <h4 id="malla2dDetalleTitulo">Selecciona una asignatura</h4>
-          <div class="malla2d-meta" id="malla2dDetalleMeta">Un clic aprueba o desmarca; el doble clic muestra conexiones.</div>
+          <div class="malla2d-meta" id="malla2dDetalleMeta">Un clic aprueba o desmarca; el doble clic muestra o quita las conexiones.</div>
         </div>
-        <div class="malla2d-resumen" id="malla2dResumen">Marca tu avance con un clic. Las relaciones aparecen al hacer doble clic sobre una materia.</div>
+        <div class="malla2d-resumen" id="malla2dResumen">Marca tu avance con un clic. Las relaciones aparecen al hacer doble clic sobre una materia; otro doble clic las quita.</div>
         <button type="button" id="malla2dAprobar" hidden>Marcar como aprobada</button>
       </div>
       <div class="malla-scroll" id="mallaScroll">
@@ -1698,7 +1698,7 @@ details.gen-avanzado[open] summary::before{content:"– "}
           <svg class="malla-conexiones" id="mallaConexiones" aria-hidden="true">
             <defs>
               <marker id="flechaPrereq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#22c55e"/></marker>
-              <marker id="flechaDesbloquea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0593f9"/></marker>
+              <marker id="flechaDesbloquea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#38bdf8"/></marker>
             </defs>
             <g id="mallaLineas"></g>
           </svg>
@@ -1709,7 +1709,7 @@ details.gen-avanzado[open] summary::before{content:"– "}
         <span><i class="ley-prereq"></i>Cadena de prerrequisitos</span>
         <span><i class="ley-desbloquea"></i>Materias que desbloquea</span>
         <span><i class="ley-alternativa"></i>Línea discontinua: alternativa «o»</span>
-        <span>Las conexiones aparecen únicamente al hacer doble clic.</span>
+        <span>Las conexiones aparecen con doble clic y se quitan con otro doble clic.</span>
       </div>
     </section>
     <div class="leyenda">
@@ -1916,8 +1916,6 @@ details.gen-avanzado[open] summary::before{content:"– "}
       <p class="pie-titulo">Recursos</p>
       <ul class="pie-lista">
         <li><a href="#como-funciona" data-accion="como-funciona">[ Cómo funciona ]</a></li>
-        <li><a href="horario.html">[ Armador del SIA ]</a></li>
-        <li><a href="estadisticas.html">[ Estadísticas ]</a></li>
         <li><a href="https://github.com/aroberto-ux/horarios_unal" target="_blank" rel="noopener">[ Código en GitHub ]</a></li>
       </ul>
     </div>

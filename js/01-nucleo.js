@@ -30,12 +30,14 @@ const $ = s => document.querySelector(s);
 const REPO_RAW = "https://raw.githubusercontent.com/aroberto-ux/horarios_unal/main/";
 const DIA_HOY = ["DOMINGO","LUNES","MARTES","MIÉRCOLES","JUEVES","VIERNES","SÁBADO"][new Date().getDay()];
 const DIAS = ["LUNES","MARTES","MIÉRCOLES","JUEVES","VIERNES","SÁBADO"];
-/* Colores de las asignaturas, afinados con el tema de Wordtex: el morado del
-   acento y el azul de los brillos lideran, y el resto son tonos de la misma
-   luminosidad para que se lean igual sobre negro y sobre blanco. La grilla no
-   los usa tal cual: los mezcla con el color del texto del tema (ver .bloque en
+/* Colores de las asignaturas, a juego con el acento verde del sitio: tonos
+   de la naturaleza (verde azulado, cielo, ámbar, lima, naranja, verde, azul y
+   coral), sin morados ni fucsias, todos de la misma luminosidad para que se
+   lean igual sobre negro y sobre blanco. Vecinos en la lista = tonos lejanos,
+   así dos materias seguidas no se confunden. La grilla no los usa tal cual:
+   los mezcla con el color del texto del tema (ver .bloque en
    css/portfolio-theme.css), así el contraste aguanta en ambos temas. */
-const PALETA = ["#8b5cf6","#0593f9","#d946ef","#14b8a6","#f59e0b","#6366f1","#ec4899","#84cc16"];
+const PALETA = ["#2dd4bf","#fbbf24","#38bdf8","#fb923c","#a3e635","#60a5fa","#f87171","#4ade80"];
 
 /* Paleta de los semestres del plan futuro. Se usa en dos sitios que deben
    coincidir visualmente:
@@ -43,8 +45,8 @@ const PALETA = ["#8b5cf6","#0593f9","#d946ef","#14b8a6","#f59e0b","#6366f1","#ec
      · el borde derecho y la etiqueta «P1», «P2»… de las cajas de la malla. */
 /* (Ya no se usa: ver colorPlan() en js/puros.js. Se deja por si se quiere volver a colores sueltos.) */
 const PALETA_PLAN = [
-  "#8b5cf6", "#0593f9", "#d946ef", "#14b8a6", "#f59e0b", "#6366f1",
-  "#ec4899", "#84cc16", "#a78bfa", "#38bdf8", "#f472b6", "#2dd4bf"
+  "#2dd4bf", "#fbbf24", "#38bdf8", "#fb923c", "#a3e635", "#60a5fa",
+  "#f87171", "#4ade80", "#5eead4", "#fcd34d", "#7dd3fc", "#fdba74"
 ];
 
 /* Lee un color del tema actual (variables CSS de portfolio-theme.css). */
