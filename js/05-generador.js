@@ -268,6 +268,8 @@ function generarHorarios(){
       ? ` Ordenados por qué tan rápido vuelan los cupos; eso mide demanda (fama, horario cómodo, grupo pequeño), no calidad de la enseñanza.`
       : ` Todavía no hay suficiente historial de cupos para ordenar por demanda: se muestran por huecos.`;
   }
+  if($("#genOrden").value==="indice" && !INDICE_DOC)
+    extra += ` Sin datos para este orden: se muestran por huecos.`;
   estado.textContent = `${RESULTADOS.length}${cortado?"+":""} horarios sin cruces` +
     ` (de ${combos.toLocaleString("es")} combinaciones posibles)` +
     (cortado ? ". Se muestran los primeros que se encontraron; afina las franjas para reducirlos." : ".") +
@@ -290,7 +292,8 @@ function ordenarResultados(lista){
   // criterio desempata dentro de cada nivel.
   const prio = normSetProf(PROF_PRIORIZAR);
   const puntos = c => prio.size ? c.filter(e=>!e.relleno && tieneProf(e.g,prio)).length : 0;
-  return lista.map(c=>({c, p:puntos(c), m:metricas(c), d:modo==="demanda"?demandaCombo(c):null})).sort((a,b)=>{
+  return lista.map(c=>({c, p:puntos(c), m:metricas(c), d:modo==="demanda"?demandaCombo(c):null,
+                        i:modo==="indice"?indiceCombo(c):0})).sort((a,b)=>{
     if(b.p!==a.p) return b.p-a.p;
     if(modo==="mas_huecos") return b.m.huecos-a.m.huecos || a.m.dias-b.m.dias;
     if(modo==="dias")     return a.m.dias-b.m.dias || a.m.huecos-b.m.huecos;
@@ -298,6 +301,7 @@ function ordenarResultados(lista){
     if(modo==="temprano") return a.m.fin-b.m.fin   || a.m.huecos-b.m.huecos;
     // Demanda: de mayor a menor, y a igualdad de demanda el de menos huecos
     if(modo==="demanda")  return b.d.media-a.d.media || a.m.huecos-b.m.huecos;
+    if(modo==="indice")   return b.i-a.i || a.m.huecos-b.m.huecos;
     return a.m.huecos-b.m.huecos || a.m.dias-b.m.dias;
   }).map(x=>x.c);
 }
@@ -783,6 +787,21 @@ function demandaGrupo(k){
 /* Demanda de una combinación: promedio de los grupos que tienen historial.
    Los que no lo tienen se omiten en vez de contar como cero, para no castigar a
    una electiva recién raspada frente a una materia con meses de lecturas. */
+/* Orden «?»: promedio del índice por docente (INDICE_DOC) de las materias del
+   horario. Un grupo sin docente con índice cuenta como 50 (neutro). */
+function indiceCombo(combo){
+  let suma=0, n=0;
+  for(const e of combo){
+    if(e.relleno) continue;
+    const vs = partirDocentes(e.g.profesores)
+      .map(p => INDICE_DOC && INDICE_DOC.get(claveDocente(p)))
+      .filter(v => v != null);
+    suma += vs.length ? vs.reduce((a,b)=>a+b,0)/vs.length : 50;
+    n++;
+  }
+  return n ? suma/n : 50;
+}
+
 function demandaCombo(combo){
   let suma=0, n=0;
   for(const {m,g} of combo){

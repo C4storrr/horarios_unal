@@ -68,7 +68,11 @@
   let ticking = false;
 
   function actualizarNavbar() {
-    if (HEADER) HEADER.classList.toggle("scrolled", window.scrollY > 50);
+    if (HEADER) {
+      const arriba = window.scrollY <= 50;
+      HEADER.classList.toggle("scrolled", !arriba);
+      HEADER.classList.toggle("arriba", arriba);
+    }
     ticking = false;
   }
 

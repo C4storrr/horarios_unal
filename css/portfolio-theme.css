@@ -324,17 +324,22 @@ body > header {
   min-height: var(--nav-h);
   padding: 0;
   border: 0;
-  border-bottom: 1px solid transparent;
-  background: transparent;
+  /* Opaca por defecto: aunque falle o tarde el JS, el contenido nunca se ve
+     a través de la barra. Solo arriba del todo (.arriba) es transparente. */
+  border-bottom: 1px solid var(--border-suave);
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--title);
   transition: background-color .3s, border-color .3s;
 }
 
-body > header.scrolled:not(.menu-abierto) {
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  border-bottom-color: var(--border-suave);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+body > header.arriba,
+body > header.menu-abierto {
+  background: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .head-top {
@@ -4628,6 +4633,9 @@ html[data-tema="claro"] .hero-planta { opacity: .36; }
    planeador; Generador, Tendencias y Herramientas usan todo el ancho. */
 .marco[data-vista]:not([data-vista="horario"]) {
   grid-template-columns: minmax(0, 1fr);
+  /* Sin portada encima, la vista empieza justo bajo la barra fija: se le da
+     el alto de la barra más un respiro para que el título no quede debajo. */
+  padding-top: calc(var(--header-h) + clamp(1.5rem, 4vw, 3rem));
 }
 
 .marco[data-vista]:not([data-vista="horario"]) > section.panel:not([hidden]) {
