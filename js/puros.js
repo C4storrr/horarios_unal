@@ -213,6 +213,89 @@
     return h === 0 ? [p1] : [p1, p2];               // h = 0: tangentes
   }
 
+  /* ---------------- Orden de horarios del generador ----------------
+     Métricas de una semana: sesiones [{dia, ini, fin}] en minutos. Además de
+     los extremos de la semana, guarda el promedio por día: «entrar tarde» no
+     es lo mismo un día que los cinco. */
+  function metricasSemana(sesiones) {
+    const porDia = new Map();
+    for (const s of sesiones) {
+      if (!porDia.has(s.dia)) porDia.set(s.dia, []);
+      porDia.get(s.dia).push(s);
+    }
+    let huecos = 0, ini = 24 * 60, fin = 0, sumaIni = 0, sumaFin = 0, jornada = 0, huecoMax = 0;
+    for (const ss of porDia.values()) {
+      ss.sort((a, b) => a.ini - b.ini);
+      let tope = ss[0].fin;
+      for (let i = 1; i < ss.length; i++) {
+        const h = Math.max(0, ss[i].ini - tope);
+        huecos += h; if (h > huecoMax) huecoMax = h;
+        tope = Math.max(tope, ss[i].fin);
+      }
+      ini = Math.min(ini, ss[0].ini); fin = Math.max(fin, tope);
+      sumaIni += ss[0].ini; sumaFin += tope; jornada += tope - ss[0].ini;
+    }
+    const dias = porDia.size;
+    if (!dias) return { dias: 0, huecos: 0, ini: 0, fin: 0, iniProm: 0, finProm: 0, jornada: 0, huecoMax: 0 };
+    return { dias, huecos, ini, fin, iniProm: sumaIni / dias, finProm: sumaFin / dias, jornada, huecoMax };
+  }
+
+  /* Clave de orden (un arreglo; menor = mejor) para cada criterio del
+     generador. Se compara en orden lexicográfico, así cada criterio trae sus
+     propios desempates en vez de dejar empates en el orden de llegada.
+     m = metricasSemana(...), extra = {prio, demanda, indice}. Los promedios se
+     redondean a 15 min para que un cuarto de hora no le gane a un día menos. */
+  const q15 = (x) => Math.round(x / 15);
+  function claveOrden(modo, m, extra) {
+    const e = extra || {};
+    const prio = -(e.prio || 0);   // docentes priorizados: siempre primero
+    switch (modo) {
+      case "mas_huecos": return [prio, -m.huecos, m.dias, m.jornada];
+      case "dias":       return [prio, m.dias, m.huecos, m.jornada];
+      case "tarde":      return [prio, -m.ini, -q15(m.iniProm), m.huecos, m.dias];
+      case "temprano":   return [prio, m.fin, q15(m.finProm), m.huecos, m.dias];
+      case "demanda":    return [prio, -Math.round((e.demanda ?? -1) * 100), m.huecos, m.dias];
+      case "indice":     return [prio, -Math.round(e.indice ?? 50), m.huecos, m.dias];
+      default:           return [prio, m.huecos, m.dias, m.huecoMax, m.jornada];   // "huecos"
+    }
+  }
+  function compararClaves(a, b) {
+    for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i];
+    return 0;
+  }
+
+  /* Guarda los k mejores elementos vistos (montículo con el PEOR arriba), en
+     O(log k) por inserción. orden() los devuelve del mejor al peor; a igual
+     clave, primero el que llegó antes (orden estable). */
+  function crearTopK(k) {
+    const h = [];
+    let n = 0;
+    const peor = (x, y) => compararClaves(x.clave, y.clave) || (x.n - y.n);   // >0: x es peor
+    const subir = (i) => { while (i > 0) { const p = (i - 1) >> 1; if (peor(h[i], h[p]) <= 0) break; [h[i], h[p]] = [h[p], h[i]]; i = p; } };
+    const bajar = (i) => {
+      for (;;) {
+        const l = 2 * i + 1, r = l + 1; let m = i;
+        if (l < h.length && peor(h[l], h[m]) > 0) m = l;
+        if (r < h.length && peor(h[r], h[m]) > 0) m = r;
+        if (m === i) return; [h[i], h[m]] = [h[m], h[i]]; i = m;
+      }
+    };
+    return {
+      get lleno() { return h.length >= k; },
+      get tamano() { return h.length; },
+      peorClave() { return h.length ? h[0].clave : null; },
+      /* ¿Una clave así entraría? Sirve para podar antes de construir el combo. */
+      admite(clave) { return h.length < k || compararClaves(clave, h[0].clave) < 0; },
+      agregar(clave, valor) {
+        const x = { clave, valor, n: n++ };
+        if (h.length < k) { h.push(x); subir(h.length - 1); return true; }
+        if (peor(x, h[0]) >= 0) return false;
+        h[0] = x; bajar(0); return true;
+      },
+      orden() { return h.slice().sort(peor).map((x) => x.valor); }
+    };
+  }
+
   /* ---------------- Exportación doble (navegador + Node) ---------------- */
   const api = {
     GRADIENTE_PLAN, oklchALineal, colorPlan, aclarar,
@@ -221,7 +304,7 @@
     parseCSV, sesionesChocan, paresEnConflicto,
     aMin, deMin, numCupos, nc, normTexto,
     TZ_OFFSET_BOGOTA_MIN, icsUTC, primerDia, fechaISOLocal, escICS, plegarICS,
-    geoInterseccion
+    geoInterseccion, metricasSemana, claveOrden, compararClaves, crearTopK
   };
 
   if (typeof module !== "undefined" && module.exports) {
