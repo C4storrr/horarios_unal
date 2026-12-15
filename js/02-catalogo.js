@@ -93,7 +93,21 @@ function enlacesDocentes(txt){
   ).join(" · ");
 }
 
+/* Las materias que estás usando (en tu horario o en el generador) reciben
+   colores distintos entre sí: cada una toma el primero de la paleta que no
+   tenga otra activa, y lo conserva mientras siga activa. Las demás usan un
+   color fijo según su código. */
+const COLOR_ACTIVO = new Map();
 function colorDe(codigo){
+  const activos = new Set([...seleccion.map(k=>k.split("|")[0]), ...CANDIDATAS]);
+  if(activos.has(codigo)){
+    for(const c of [...COLOR_ACTIVO.keys()]) if(!activos.has(c)) COLOR_ACTIVO.delete(c);
+    if(!COLOR_ACTIVO.has(codigo)){
+      const usados = new Set(COLOR_ACTIVO.values());
+      COLOR_ACTIVO.set(codigo, PALETA.find(x=>!usados.has(x)) ?? PALETA[COLOR_ACTIVO.size % PALETA.length]);
+    }
+    return COLOR_ACTIVO.get(codigo);
+  }
   if(!COLORES){
     COLORES = new Map();
     const plan = [...MATERIAS.values()].filter(m=>!m.libre).map(m=>m.codigo).sort();

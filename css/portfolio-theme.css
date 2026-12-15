@@ -61,7 +61,7 @@ html[data-tema="oscuro"] {
   --vidrio-brillo: inset 0 1px 0 0 rgba(255, 255, 255, .1);
   --boton-bg: #ffffff;
   --boton-ink: #000000;
-  --azul-seleccion: #0593f9;
+  --azul-seleccion: var(--accent);
   --ring: 2px solid #ffffff;
 
   /* Variables propias de la planilla, mapeadas a la paleta de arriba */
@@ -2026,26 +2026,28 @@ svg {
 :root,
 html[data-tema="oscuro"] {
   /* Componentes del plan de estudios (borde izquierdo de cada materia) */
-  --comp-B: #0593f9;   /* fundamentación: el azul de Wordtex */
-  --comp-C: #8b5cf6;   /* disciplinar: violeta categórico */
-  --comp-L: #d946ef;   /* libre elección */
+  /* A juego con el acento verde: cielo, ámbar y coral. El verde queda para
+     «aprobada» (--ok) y para el acento, así no se confunden. */
+  --comp-B: #38bdf8;   /* fundamentación: azul cielo */
+  --comp-C: #fbbf24;   /* disciplinar: ámbar */
+  --comp-L: #fb7185;   /* libre elección: coral */
   --comp-P: #8a8794;   /* nivelación */
   --ok: #4ade80;
   --enlace-prereq: var(--accent);
-  --enlace-desbloquea: #38a9fb;
+  --enlace-desbloquea: #38bdf8;
   /* Los diagramas de Herramientas se dibujan con tinta oscura: en el tema
      oscuro van sobre un panel claro, como los TikZ de color en Wordtex. */
   --papel-diagrama: #ececea;
 }
 
 html[data-tema="claro"] {
-  --comp-B: #0284c7;
-  --comp-C: #7c3aed;
-  --comp-L: #c026d3;
+  --comp-B: #0369a1;
+  --comp-C: #b45309;
+  --comp-L: #be123c;
   --comp-P: #77757d;
   --ok: #168449;
   --enlace-prereq: var(--accent);
-  --enlace-desbloquea: #0284c7;
+  --enlace-desbloquea: #0369a1;
   --papel-diagrama: #ffffff;
 }
 
@@ -2861,10 +2863,10 @@ footer.site-footer {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: rgba(5, 147, 249, .23);
+  background: color-mix(in srgb, var(--accent) 23%, transparent);
 }
 
-.seleccion-asa { position: absolute; top: 0; bottom: 0; z-index: 1; width: 2px; background: var(--azul-seleccion, #0593f9); }
+.seleccion-asa { position: absolute; top: 0; bottom: 0; z-index: 1; width: 2px; background: var(--azul-seleccion, #22c55e); }
 .seleccion-asa-izq { left: 0; }
 .seleccion-asa-der { right: 0; }
 
@@ -2875,7 +2877,7 @@ footer.site-footer {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: var(--azul-seleccion, #0593f9);
+  background: var(--azul-seleccion, #22c55e);
   transform: translateX(-50%);
 }
 
@@ -4655,7 +4657,7 @@ html[data-tema="claro"] .fondo-deco {
       color-mix(in srgb, var(--accent) 11%, var(--fondo)) 0%,
       var(--fondo) 45%,
       var(--fondo) 60%,
-      color-mix(in srgb, #0593f9 7%, var(--fondo)) 100%);
+      color-mix(in srgb, #14b8a6 7%, var(--fondo)) 100%);
 }
 
 html[data-tema="claro"] .fondo-deco {
@@ -4664,7 +4666,7 @@ html[data-tema="claro"] .fondo-deco {
       color-mix(in srgb, var(--accent) 6%, var(--fondo)) 0%,
       var(--fondo) 45%,
       var(--fondo) 60%,
-      color-mix(in srgb, #0593f9 5%, var(--fondo)) 100%);
+      color-mix(in srgb, #14b8a6 5%, var(--fondo)) 100%);
 }
 
 /* ---- Barrita del índice por docente (sin texto a propósito) ----
@@ -5120,20 +5122,6 @@ html[data-tema="claro"] .hero-planta { opacity: .32; }
 html[data-tema="claro"] .chip-inf.prob.media, html[data-tema="claro"] .gen-prob.media { color: #9a6b00; }
 html[data-tema="claro"] .chip-inf.prob.baja, html[data-tema="claro"] .gen-prob.baja { color: #c0262d; }
 .gen-card header .gen-prob { margin-top: 4px; }
-
-/* ---- Cuellos de botella en la malla ---- */
-.caja.cuello { box-shadow: inset 0 -3px 0 #e5484d; }
-.caja .cuello-marca {
-  display: inline-block;
-  margin-top: 3px;
-  padding: 0 4px;
-  border-radius: 3px;
-  background: color-mix(in srgb, #e5484d 18%, transparent);
-  color: #e5484d;
-  font: 600 .58rem var(--fuente-mono);
-  letter-spacing: .04em;
-  text-transform: uppercase;
-}
 
 /* ---- Tendencias: lo que dicen los datos ---- */
 .inferencias { margin-top: clamp(2.5rem, 5vw, 4rem); }

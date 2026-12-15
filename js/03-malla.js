@@ -475,8 +475,11 @@ function programarAprobarMalla2D(id){
   clearTimeout(MALLA2D.clickTimer);
   MALLA2D.clickTimer=setTimeout(()=>{ MALLA2D.clickTimer=null; alternarAprobada(id); },230);
 }
+/* Doble clic: muestra las conexiones de la materia; otro doble clic sobre la
+   misma materia las quita. */
 function mostrarRelacionesMalla2D(id){
   clearTimeout(MALLA2D.clickTimer); MALLA2D.clickTimer=null;
+  if(MALLA2D.seleccion===id && MALLA2D.relacionesVisibles){ limpiarSeleccionMalla2D(); return; }
   seleccionarMalla2D(id,{mostrarRelaciones:true});
 }
 
@@ -487,8 +490,8 @@ function limpiarSeleccionMalla2D(){
   malla.querySelectorAll(".caja").forEach(b=>b.classList.remove("seleccionada","prerrequisito","desbloqueada","no-relacionada"));
   $("#mallaLineas").replaceChildren(); $("#malla2dBuscar").value=""; $("#malla2dLimpiar").hidden=true;
   $("#malla2dDetalleTitulo").textContent="Selecciona una asignatura";
-  $("#malla2dDetalleMeta").textContent="Un clic aprueba o desmarca; el doble clic muestra conexiones.";
-  $("#malla2dResumen").textContent="Marca tu avance con un clic. Las relaciones aparecen al hacer doble clic sobre una materia.";
+  $("#malla2dDetalleMeta").textContent="Un clic aprueba o desmarca; el doble clic muestra o quita las conexiones.";
+  $("#malla2dResumen").textContent="Marca tu avance con un clic. Las relaciones aparecen al hacer doble clic sobre una materia; otro doble clic las quita.";
   $("#malla2dAprobar").hidden=true;
 }
 
@@ -583,17 +586,14 @@ function cajaAsignatura(cod, d, enHorario, planIdx){
   b.classList.add(ev.estado==="aprobada" ? "ok" : ev.estado==="libre" ? "lista" : "bloq");
   if(enHorario.has(cod)) b.classList.add("encurso");
   b.innerHTML=`<span class="n">${d.nom}</span><span class="c">${cod} · ${d.cr} cr</span>`;
-  b.title = ev.estado==="aprobada" ? "Aprobada · clic: desmarcar · doble clic: ver conexiones"
-    : ev.faltan.length ? "Falta: " + ev.faltan.map(listaOps).join(", ") + " · clic para marcar como aprobada · doble clic para ver conexiones"
-    : ev.ca ? "Falta: " + textoCA(ev.ca) + " · clic para marcar como aprobada · doble clic para ver conexiones"
-    : "Puedes inscribirla · clic: marcar como aprobada · doble clic: ver conexiones";
+  b.title = ev.estado==="aprobada" ? "Aprobada · clic: desmarcar · doble clic: ver o quitar conexiones"
+    : ev.faltan.length ? "Falta: " + ev.faltan.map(listaOps).join(", ") + " · clic para marcar como aprobada · doble clic para ver o quitar conexiones"
+    : ev.ca ? "Falta: " + textoCA(ev.ca) + " · clic para marcar como aprobada · doble clic para ver o quitar conexiones"
+    : "Puedes inscribirla · clic: marcar como aprobada · doble clic: ver o quitar conexiones";
+  // Cuello de botella (prediccion/inferencias.py): sin marca visible, solo
+  // se menciona en el aviso al pasar el cursor.
   const cue = typeof cuelloDe==="function" ? cuelloDe(cod) : null;
-  if(cue){
-    // Cuello de botella (prediccion/inferencias.py): se llena rápido y abre muchas
-    b.classList.add("cuello");
-    b.insertAdjacentHTML("beforeend", `<span class="cuello-marca" aria-hidden="true">cuello</span>`);
-    b.title += ` · Cuello de botella: en 2026-2 se tomó el ${Math.round(cue.f50*100)} % de su cupo a mitad de la inscripción y abre ${cue.desbloquea} materias`;
-  }
+  if(cue) b.title += ` · Cuello de botella: en 2026-2 se tomó el ${Math.round(cue.f50*100)} % de su cupo a mitad de la inscripción y abre ${cue.desbloquea} materias`;
   marcarPlanEnCaja(b, planIdx ? planIdx.get(cod) : undefined);
   b.addEventListener("click",e=>{ if(e.detail<2) programarAprobarMalla2D(cod); });
   b.addEventListener("dblclick",e=>{ e.preventDefault(); mostrarRelacionesMalla2D(cod); });
@@ -615,12 +615,12 @@ function cajaRanura(r, cubiertas, enHorario, planIdx){
   b.innerHTML = `<span class="n">${r.nom}</span>${pie}`;
 
   if(ev.cubre){
-    b.title = `Cubierta por ${nombrePlan(ev.cubre)} (${ev.cubre}) · doble clic: ver conexiones`;
+    b.title = `Cubierta por ${nombrePlan(ev.cubre)} (${ev.cubre}) · doble clic: ver o quitar conexiones`;
   }else{
-    b.title = ev.estado==="aprobada" ? "Marcada como aprobada · clic: desmarcar · doble clic: ver conexiones"
-      : ev.ca ? "Falta: " + textoCA(ev.ca) + " · clic para marcarla · doble clic para ver conexiones"
-      : r.grupo ? "Se marca sola al aprobar una asignatura del grupo · clic para marcarla a mano · doble clic: ver conexiones"
-      : "Casilla flexible del plan · clic para marcarla · doble clic: ver conexiones";
+    b.title = ev.estado==="aprobada" ? "Marcada como aprobada · clic: desmarcar · doble clic: ver o quitar conexiones"
+      : ev.ca ? "Falta: " + textoCA(ev.ca) + " · clic para marcarla · doble clic para ver o quitar conexiones"
+      : r.grupo ? "Se marca sola al aprobar una asignatura del grupo · clic para marcarla a mano · doble clic: ver o quitar conexiones"
+      : "Casilla flexible del plan · clic para marcarla · doble clic: ver o quitar conexiones";
   }
   marcarPlanEnCaja(b, planIdx ? planIdx.get(r.id) : undefined);
   b.addEventListener("click",e=>{ if(e.detail<2 && !ev.cubre) programarAprobarMalla2D(r.id); });

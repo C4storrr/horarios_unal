@@ -21,8 +21,8 @@
   "use strict";
 
   /* ---------------- Color de los semestres del plan (OKLCH) ---------------- */
-  // Del azul de Wordtex (h≈240) al fucsia (h≈330), pasando por el morado del acento
-  const GRADIENTE_PLAN = { h0: 240, h1: 330, L: 0.62, C: 0.19 };
+  // Del azul cielo (h≈230) al ámbar (h≈70), pasando por el verde del acento
+  const GRADIENTE_PLAN = { h0: 230, h1: 70, L: 0.72, C: 0.16 };
 
   /* OKLCH -> RGB lineal (sin recortar). Devuelve [r,g,b] que pueden salirse de
      [0,1] si el color no cabe en la pantalla; de eso se encarga colorPlan(). */
@@ -39,7 +39,7 @@
   }
 
   /* Color (hex) del semestre planeado i de un total de n. Degradado en OKLCH:
-     verde (primer semestre) -> azul-morado (último), con el croma máximo que la
+     azul cielo (primer semestre) -> verde -> ámbar (último), con el croma máximo que la
      pantalla admite para cada tono. */
   function colorPlan(i, n) {
     if (n == null) n = (typeof PLAN !== "undefined" && PLAN.length) || 1;

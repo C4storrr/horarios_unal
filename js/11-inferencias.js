@@ -6,7 +6,7 @@
      · la probabilidad de que un grupo siga con cupo a la hora de tu cita
        (catálogo, generador y su orden «más fácil de conseguir cupo»);
      · los grupos que parecen reservados (catálogo);
-     · los cuellos de botella (malla);
+     · los cuellos de botella (aviso al pasar el cursor en la malla);
      · y en Tendencias: materias con falta de cupos, cuellos, el «precio» de
        cada franja, electivas que se agotan primero, cuánta gente cursa cada
        semestre y cuándo reaparecen los cupos.
@@ -168,7 +168,7 @@ function tarjetaCuellos(cue) {
   if (!cue.length) return "";
   return `<article class="inf-card">
     <h3>Cuellos de botella de la malla</h3>
-    <p class="inf-lead">Materias que se llenan rápido <b>y</b> de las que dependen muchas otras (directa o indirectamente). Quedarse sin ellas puede atrasar varios semestres. En la malla tienen una marca.</p>
+    <p class="inf-lead">Materias que se llenan rápido <b>y</b> de las que dependen muchas otras (directa o indirectamente). Quedarse sin ellas puede atrasar varios semestres.</p>
     <ol class="inf-lista">${cue.slice(0, 8).map((r) => `<li><b>${esc(nombreMat(r))}</b>
       <span>${r.sem ? `sem ${r.sem} · ` : "nivelación · "}abre ${r.desbloquea} materias · ${fmtPct(r.f50)} tomado a mitad${r.h_agotada != null ? ` · agotada a las ${Math.round(r.h_agotada)} h` : ""}</span></li>`).join("")}</ol>
   </article>`;
