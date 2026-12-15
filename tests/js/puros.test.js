@@ -10,7 +10,8 @@ const {
   parseCSV, sesionesChocan, paresEnConflicto,
   colorPlan, aclarar, etiquetaPeriodo, etiquetaAct, firmaDe, etiquetaFam,
   aMin, deMin, numCupos, nc, normTexto,
-  icsUTC, primerDia, fechaISOLocal, escICS, plegarICS, geoInterseccion
+  icsUTC, primerDia, fechaISOLocal, escICS, plegarICS, geoInterseccion,
+  metricasSemana, claveOrden, compararClaves, crearTopK
 } = require("../../js/puros.js");
 
 /* ---------------- parseCSV ---------------- */
@@ -254,4 +255,66 @@ test("geoInterseccion: sin intersección (muy lejos o uno dentro del otro)", () 
   assert.deepEqual(geoInterseccion(0, 0, 1, 10, 0, 1), []); // separados
   assert.deepEqual(geoInterseccion(0, 0, 5, 0, 0, 1), []);  // concéntricos distinto radio
   assert.deepEqual(geoInterseccion(0, 0, 2, 0, 0, 2), []);  // concéntricos (d===0)
+});
+
+/* ---------------- Orden de horarios del generador ---------------- */
+const sx = (dia, h0, h1) => ({ dia, ini: h0 * 60, fin: h1 * 60 });
+
+test("metricasSemana: huecos, extremos y promedios por día", () => {
+  const m = metricasSemana([sx("LU", 7, 9), sx("LU", 11, 13), sx("MI", 9, 11)]);
+  assert.equal(m.dias, 2);
+  assert.equal(m.huecos, 120);
+  assert.equal(m.huecoMax, 120);
+  assert.equal(m.ini, 7 * 60);
+  assert.equal(m.fin, 13 * 60);
+  assert.equal(m.iniProm, 8 * 60);      // (7 + 9) / 2
+  assert.equal(m.jornada, 6 * 60 + 2 * 60);
+  assert.equal(metricasSemana([]).dias, 0);
+});
+
+test("metricasSemana: sesiones solapadas no cuentan hueco negativo", () => {
+  const m = metricasSemana([sx("LU", 7, 10), sx("LU", 9, 11), sx("LU", 12, 13)]);
+  assert.equal(m.huecos, 60);
+});
+
+test("claveOrden «tarde»: a igual peor día, gana el que entra tarde más días", () => {
+  const unDia = metricasSemana([sx("LU", 7, 9), sx("MA", 7, 9), sx("MI", 7, 9)]);
+  const variosTarde = metricasSemana([sx("LU", 7, 9), sx("MA", 11, 13), sx("MI", 11, 13)]);
+  assert.ok(compararClaves(claveOrden("tarde", variosTarde), claveOrden("tarde", unDia)) < 0);
+});
+
+test("claveOrden: los docentes priorizados van antes que el criterio", () => {
+  const malo = metricasSemana([sx("LU", 7, 9), sx("LU", 14, 16)]);
+  const bueno = metricasSemana([sx("LU", 7, 9), sx("LU", 9, 11)]);
+  assert.ok(compararClaves(claveOrden("huecos", malo, { prio: 1 }), claveOrden("huecos", bueno, { prio: 0 })) < 0);
+  assert.ok(compararClaves(claveOrden("huecos", bueno), claveOrden("huecos", malo)) < 0);
+});
+
+test("claveOrden «huecos»: a igual hueco total, gana el de menos días", () => {
+  const dos = metricasSemana([sx("LU", 7, 9), sx("MI", 7, 9)]);
+  const tres = metricasSemana([sx("LU", 7, 9), sx("MI", 7, 9), sx("VI", 7, 9)]);
+  assert.ok(compararClaves(claveOrden("huecos", dos), claveOrden("huecos", tres)) < 0);
+});
+
+test("crearTopK: guarda los k mejores, ordenados y estables", () => {
+  const top = crearTopK(3);
+  const datos = [5, 1, 9, 3, 7, 1, 2];
+  datos.forEach((v, i) => top.agregar([v], `${v}#${i}`));
+  assert.deepEqual(top.orden(), ["1#1", "1#5", "2#6"]);
+  assert.ok(top.lleno);
+  assert.deepEqual(top.peorClave(), [2]);
+  assert.ok(top.admite([1]) && !top.admite([2]) && !top.admite([4]));
+});
+
+test("crearTopK: coincide con ordenar todo y cortar (aleatorio)", () => {
+  let x = 12345;
+  const azar = () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648;
+  for (let r = 0; r < 20; r++) {
+    const k = 1 + Math.floor(azar() * 10), n = Math.floor(azar() * 60);
+    const v = Array.from({ length: n }, () => [Math.floor(azar() * 8), Math.floor(azar() * 8)]);
+    const top = crearTopK(k);
+    v.forEach((c, i) => top.agregar(c, i));
+    const esperado = v.map((c, i) => ({ c, i })).sort((a, b) => compararClaves(a.c, b.c) || a.i - b.i).slice(0, k).map((o) => o.i);
+    assert.deepEqual(top.orden(), esperado);
+  }
 });

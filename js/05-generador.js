@@ -17,11 +17,20 @@
    Producto cartesiano de los grupos de cada materia candidata, podado con
    backtracking: en cuanto un grupo choca con lo ya elegido se corta la rama,
    así no hay que enumerar combinaciones imposibles. Las materias con menos
-   grupos van primero, que es lo que más poda. */
+   grupos van primero, que es lo que más poda.
+
+   La búsqueda no se detiene en los primeros 400 horarios que encuentra: los
+   recorre todos y se queda con los 400 mejores según el orden elegido (un
+   montículo «top-K», ver crearTopK en js/puros.js). Cuando el criterio solo
+   puede empeorar al añadir materias (días, hora de entrada, hora de salida),
+   se poda la rama en cuanto ya no puede entrar entre los 400. Dentro de cada
+   materia se prueban primero los grupos más prometedores para ese criterio,
+   así que si se alcanza el techo de tiempo lo encontrado ya es bueno. */
 const GEN_PASO   = 60;      // resolución de la rejilla de bloqueos, en minutos (franjas de 1 hora)
 const GEN_DESDE  = 6*60, GEN_HASTA = 22*60;
-const GEN_LIMITE = 400;     // horarios que se guardan como máximo
-const GEN_NODOS  = 400000;  // techo de seguridad para no congelar el navegador
+const GEN_LIMITE = 400;      // horarios que se muestran: los 400 MEJORES según el orden elegido
+const GEN_NODOS  = 3000000;  // techo de seguridad para no congelar el navegador…
+const GEN_MS     = 2500;     // …y lo mismo en tiempo (ms)
 
 const genAlmacen = {
   leer(){ try{ return JSON.parse(localStorage.getItem("generadorUNAL")||"{}"); }catch(e){ return {}; } },
@@ -72,22 +81,42 @@ function chocanGrupos(a,b){
   return false;
 }
 
-/* Días, huecos, hora de entrada y de salida de una combinación. */
+/* Días, huecos, hora de entrada y de salida (y sus promedios por día) de una
+   combinación. El cálculo vive en js/puros.js (metricasSemana). */
 function metricas(combo){
-  const porDia = new Map();
-  for(const {g} of combo) for(const s of g.sesiones){
-    if(!porDia.has(s.dia)) porDia.set(s.dia, []);
-    porDia.get(s.dia).push(s);
+  const ses = [];
+  for(const {g} of combo) for(const x of g.sesiones) ses.push(x);
+  return metricasSemana(ses);
+}
+
+/* Clave de orden de un horario completo (menor = mejor). */
+function claveCombo(modo, combo, prio){
+  const extra = {
+    prio: prio.size ? combo.filter(e=>!e.relleno && tieneProf(e.g,prio)).length : 0,
+    demanda: modo==="demanda" ? demandaCombo(combo).media : undefined,
+    indice:  modo==="indice"  ? indiceCombo(combo) : undefined
+  };
+  return claveOrden(modo, metricas(combo), extra);
+}
+
+/* Qué tan prometedor es un grupo suelto para el criterio (menor = antes).
+   Solo decide el orden en que se exploran, no el resultado. */
+function promesaGrupo(modo, g, m){
+  const ses = g.sesiones;
+  if(!ses.length) return 0;
+  const ini = Math.min(...ses.map(x=>x.ini)), fin = Math.max(...ses.map(x=>x.fin));
+  const dias = new Set(ses.map(x=>x.dia)).size;
+  switch(modo){
+    case "tarde":    return -ini;
+    case "temprano": return fin;
+    case "dias":     return dias;
+    case "indice":   return -indiceGrupo(g);
+    case "demanda": {
+      const d = demandaGrupo(`${m.codigo}|${g.grupo}`);
+      return d ? -d.velRel : 1;
+    }
+    default: return dias;   // menos días suele traer menos huecos
   }
-  let huecos=0, ini=24*60, fin=0;
-  for(const ss of porDia.values()){
-    ss.sort((a,b)=>a.ini-b.ini);
-    let tope = ss[0].fin;
-    for(let i=1;i<ss.length;i++){ huecos += Math.max(0, ss[i].ini-tope); tope = Math.max(tope, ss[i].fin); }
-    ini = Math.min(ini, ss[0].ini); fin = Math.max(fin, tope);
-  }
-  if(!porDia.size){ ini=0; fin=0; }
-  return {dias:porDia.size, huecos, ini, fin};
 }
 
 /* ================= Relleno de huecos con electivas =================
@@ -161,6 +190,7 @@ function generarHorarios(){
   }
 
   const soloCupos = $("#genSoloCupos").checked;
+  const modo = $("#genOrden").value;
   const evit = normSetProf(PROF_EVITAR), prio = normSetProf(PROF_PRIORIZAR);
   // Una decisión por COMPONENTE: una asignatura con magistral y teórica
   // separadas aporta dos elecciones al producto, no una.
@@ -177,9 +207,11 @@ function generarHorarios(){
       const librePorBloqueo = todos.filter(g=>!chocaBloqueo(g));
       const sinEvitados = evit.size ? librePorBloqueo.filter(g=>!tieneProf(g,evit)) : librePorBloqueo;
       const gs0 = soloCupos ? sinEvitados.filter(g=>g.cupos===null||g.cupos>0) : sinEvitados;
-      // Los del docente priorizado se exploran primero: si el backtracking se
-      // corta en GEN_LIMITE, lo que queda fuera no es lo que el usuario quería.
-      const gs = prio.size ? [...gs0].sort((a,b)=>tieneProf(b,prio)-tieneProf(a,prio)) : gs0;
+      // Orden de exploración: primero el docente priorizado y luego los grupos
+      // más prometedores para el criterio. Si se alcanza el techo de tiempo, lo
+      // revisado es lo que el usuario más quería.
+      const gs = [...gs0].map(g=>({g, p:prio.size?-tieneProf(g,prio):0, q:promesaGrupo(modo,g,m)}))
+        .sort((a,b)=>a.p-b.p || a.q-b.q).map(x=>x.g);
       const nom = (m.multi && fam) ? `${m.nombre} (${fam.etiqueta.toLowerCase()})` : m.nombre;
       if(!gs.length) sinSalida.push({nom, todos:todos.length, tras:librePorBloqueo.length, sinEv:sinEvitados.length});
       ops.push({m, fam, gs, nom});
@@ -200,20 +232,75 @@ function generarHorarios(){
   }
 
   ops.sort((a,b)=>a.gs.length-b.gs.length);   // menos alternativas primero: poda más
-  let nodos=0, cortado=false;
-  const elegidos=[];
+
+  /* Choques precalculados: cada grupo recibe un número y se arma una tabla
+     de cuáles chocan entre sí, así el backtracking no compara sesiones. */
+  const lista = [], uid = new Map();
+  for(const o of ops) for(const g of o.gs) if(!uid.has(g)){ uid.set(g, lista.length); lista.push(g); }
+  const N = lista.length, choque = new Uint8Array(N*N);
+  for(let a=0;a<N;a++) for(let b=a+1;b<N;b++)
+    if(chocanGrupos(lista[a], lista[b])) choque[a*N+b] = choque[b*N+a] = 1;
+
+  /* Podas por cota: estos valores solo pueden empeorar al añadir materias. Con
+     docentes priorizados no se poda (la prioridad va antes que el criterio). */
+  const podaDias = modo==="dias" && !prio.size;
+  const podaIni  = modo==="tarde" && !prio.size;
+  const podaFin  = modo==="temprano" && !prio.size;
+  /* «?»: cota optimista = lo que llevo + el mejor grupo de cada materia que
+     falta. Si ni así entra entre los 400, la rama sobra. */
+  const podaInd = modo==="indice" && !prio.size;
+  const mejorResto = new Array(ops.length+1).fill(0);
+  if(podaInd) for(let k=ops.length-1;k>=0;k--)
+    mejorResto[k] = mejorResto[k+1] + Math.max(...ops[k].gs.map(indiceGrupo));
+  let sumaInd = 0;
+  const cuentaDia = new Map();
+  let diasUsados = 0;
+  const pilaIni = [24*60], pilaFin = [0];
+
+  const top = crearTopK(GEN_LIMITE);
+  const t0 = performance.now();
+  let nodos=0, hallados=0, cortado=false, podo=false;
+  const elegidos=[], ids=[];
   (function bt(i){
-    if(RESULTADOS.length>=GEN_LIMITE || nodos>GEN_NODOS){ cortado=true; return; }
-    if(i===ops.length){ RESULTADOS.push(elegidos.slice()); return; }
+    if(cortado) return;
+    if(i===ops.length){
+      hallados++;
+      const combo = elegidos.slice();
+      top.agregar(claveCombo(modo, combo, prio), combo);
+      return;
+    }
     for(const g of ops[i].gs){
-      nodos++;
-      if(elegidos.some(e=>chocanGrupos(e.g,g))) continue;
-      elegidos.push({m:ops[i].m, g, fam:ops[i].fam});
+      if(++nodos > GEN_NODOS || ((nodos & 2047)===0 && performance.now()-t0 > GEN_MS)){ cortado=true; return; }
+      const u = uid.get(g);
+      let choca = false;
+      for(const v of ids) if(choque[u*N+v]){ choca = true; break; }
+      if(choca) continue;
+      // nuevos días que abriría este grupo y extremos de la jornada
+      const nuevos = [];
+      let gi = pilaIni[pilaIni.length-1], gf = pilaFin[pilaFin.length-1];
+      for(const x of g.sesiones){
+        if(!cuentaDia.get(x.dia) && !nuevos.includes(x.dia)) nuevos.push(x.dia);
+        if(x.ini<gi) gi=x.ini; if(x.fin>gf) gf=x.fin;
+      }
+      if(top.lleno){
+        const peor = top.peorClave();
+        if(podaDias && diasUsados+nuevos.length > peor[1]){ podo=true; continue; }
+        if(podaIni  && -gi > peor[1]){ podo=true; continue; }
+        if(podaFin  && gf  > peor[1]){ podo=true; continue; }
+        if(podaInd  && -Math.round((sumaInd + indiceGrupo(g) + mejorResto[i+1]) / ops.length) > peor[1]){ podo=true; continue; }
+      }
+      for(const x of g.sesiones) cuentaDia.set(x.dia, (cuentaDia.get(x.dia)||0)+1);
+      diasUsados += nuevos.length; pilaIni.push(gi); pilaFin.push(gf);
+      if(podaInd) sumaInd += indiceGrupo(g);
+      elegidos.push({m:ops[i].m, g, fam:ops[i].fam}); ids.push(u);
       bt(i+1);
-      elegidos.pop();
-      if(RESULTADOS.length>=GEN_LIMITE || nodos>GEN_NODOS){ cortado=true; return; }
+      elegidos.pop(); ids.pop(); pilaIni.pop(); pilaFin.pop(); diasUsados -= nuevos.length;
+      if(podaInd) sumaInd -= indiceGrupo(g);
+      for(const x of g.sesiones) cuentaDia.set(x.dia, cuentaDia.get(x.dia)-1);
+      if(cortado) return;
     }
   })(0);
+  RESULTADOS = top.orden();
 
   if(!RESULTADOS.length){
     estado.className="error";
@@ -270,9 +357,15 @@ function generarHorarios(){
   }
   if($("#genOrden").value==="indice" && !INDICE_DOC)
     extra += ` Sin datos para este orden: se muestran por huecos.`;
-  estado.textContent = `${RESULTADOS.length}${cortado?"+":""} horarios sin cruces` +
+  const podados = !cortado && podo;
+  // Si se podó o se cortó no se contaron todos: el número es un mínimo.
+  estado.textContent = `${cortado||podados?"Al menos ":""}${hallados.toLocaleString("es")} horarios sin cruces` +
     ` (de ${combos.toLocaleString("es")} combinaciones posibles)` +
-    (cortado ? ". Se muestran los primeros que se encontraron; afina las franjas para reducirlos." : ".") +
+    (cortado
+      ? `. La búsqueda se detuvo tras revisar ${nodos.toLocaleString("es")} opciones para no congelar la página: se muestran los ${RESULTADOS.length} mejores encontrados; afina las franjas para revisarlas todas.`
+      : hallados > RESULTADOS.length || podados
+      ? `. Se muestran los ${RESULTADOS.length} mejores según el orden elegido.`
+      : ".") +
     extra;
   pintarResultados();
   evento('generar_horario', {
@@ -284,26 +377,14 @@ function generarHorarios(){
 /* Rellenar es caro, así que solo se hace sobre los mejores. */
 const GEN_RELLENO_TOPE = 40;
 
-/* Ordena las combinaciones según el criterio elegido arriba. */
+/* Ordena las combinaciones según el criterio elegido arriba. Los docentes
+   priorizados van antes que el criterio, y cada criterio trae sus propios
+   desempates (ver claveOrden en js/puros.js). */
 function ordenarResultados(lista){
   const modo = $("#genOrden").value;
-  // Docentes priorizados: cuántas materias del horario los tienen. Va ANTES del
-  // criterio elegido (es lo único que el usuario pidió explícitamente), y el
-  // criterio desempata dentro de cada nivel.
   const prio = normSetProf(PROF_PRIORIZAR);
-  const puntos = c => prio.size ? c.filter(e=>!e.relleno && tieneProf(e.g,prio)).length : 0;
-  return lista.map(c=>({c, p:puntos(c), m:metricas(c), d:modo==="demanda"?demandaCombo(c):null,
-                        i:modo==="indice"?indiceCombo(c):0})).sort((a,b)=>{
-    if(b.p!==a.p) return b.p-a.p;
-    if(modo==="mas_huecos") return b.m.huecos-a.m.huecos || a.m.dias-b.m.dias;
-    if(modo==="dias")     return a.m.dias-b.m.dias || a.m.huecos-b.m.huecos;
-    if(modo==="tarde")    return b.m.ini-a.m.ini   || a.m.huecos-b.m.huecos;
-    if(modo==="temprano") return a.m.fin-b.m.fin   || a.m.huecos-b.m.huecos;
-    // Demanda: de mayor a menor, y a igualdad de demanda el de menos huecos
-    if(modo==="demanda")  return b.d.media-a.d.media || a.m.huecos-b.m.huecos;
-    if(modo==="indice")   return b.i-a.i || a.m.huecos-b.m.huecos;
-    return a.m.huecos-b.m.huecos || a.m.dias-b.m.dias;
-  }).map(x=>x.c);
+  return lista.map((c,n)=>({c, n, k:claveCombo(modo, c, prio)}))
+    .sort((a,b)=>compararClaves(a.k,b.k) || a.n-b.n).map(x=>x.c);
 }
 
 function pintarResultados(){
@@ -788,16 +869,25 @@ function demandaGrupo(k){
    Los que no lo tienen se omiten en vez de contar como cero, para no castigar a
    una electiva recién raspada frente a una materia con meses de lecturas. */
 /* Orden «?»: promedio del índice por docente (INDICE_DOC) de las materias del
-   horario. Un grupo sin docente con índice cuenta como 50 (neutro). */
+   horario. Un grupo sin docente con índice cuenta como 50 (neutro). El valor
+   de cada grupo se guarda: el generador lo consulta millones de veces. */
+const CACHE_INDICE = new WeakMap();
+function indiceGrupo(g){
+  let v = CACHE_INDICE.get(g);
+  if(v === undefined){
+    const vs = partirDocentes(g.profesores)
+      .map(p => INDICE_DOC && INDICE_DOC.get(claveDocente(p)))
+      .filter(x => x != null);
+    v = vs.length ? vs.reduce((a,b)=>a+b,0)/vs.length : 50;
+    if(INDICE_DOC) CACHE_INDICE.set(g, v);   // antes de cargar el índice no se guarda
+  }
+  return v;
+}
 function indiceCombo(combo){
   let suma=0, n=0;
   for(const e of combo){
     if(e.relleno) continue;
-    const vs = partirDocentes(e.g.profesores)
-      .map(p => INDICE_DOC && INDICE_DOC.get(claveDocente(p)))
-      .filter(v => v != null);
-    suma += vs.length ? vs.reduce((a,b)=>a+b,0)/vs.length : 50;
-    n++;
+    suma += indiceGrupo(e.g); n++;
   }
   return n ? suma/n : 50;
 }

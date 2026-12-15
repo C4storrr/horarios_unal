@@ -186,9 +186,9 @@ for(const tipo of ["evitar","priorizar"]){
 }
 $("#genOrden").addEventListener("change", ()=>{
   if(!RESULTADOS.length) return;
-  // Con relleno activo hay que rehacerlo: el criterio decide cuáles son los
-  // «mejores» a los que se les buscan electivas.
-  if(Number($("#genRelleno").value||0) > 0) generarHorarios(); else pintarResultados();
+  // Se vuelve a buscar: el criterio decide cuáles son los 400 mejores entre
+  // TODAS las combinaciones, no solo cómo se ordenan los que ya están.
+  generarHorarios();
 });
 $("#genSoloCupos").addEventListener("change", ()=>{ RESULTADOS.length && generarHorarios(); });
 $("#genRelleno").addEventListener("change", async ()=>{
