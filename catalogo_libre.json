@@ -9,7 +9,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:14:02-05:00",
+    "ts_lectura": "2026-12-18T00:28:40-05:00",
     "orden_lectura": 0
   },
   {
@@ -78,7 +78,7 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:04-05:00",
+    "ts_lectura": "2026-12-18T00:28:41-05:00",
     "orden_lectura": 1
   },
   {
@@ -95,7 +95,7 @@
         "grupo": "(INT1) GRUPO INTERSEMESTRAL",
         "actividad": "",
         "profesores": "Docente Ajuste Derecho",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "",
         "duracion": "Semestral",
@@ -103,7 +103,7 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:05-05:00",
+    "ts_lectura": "2026-12-18T00:28:42-05:00",
     "orden_lectura": 2
   },
   {
@@ -149,7 +149,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:06-05:00",
+    "ts_lectura": "2026-12-18T00:28:44-05:00",
     "orden_lectura": 3
   },
   {
@@ -166,7 +166,7 @@
         "grupo": "(1) Grupo 1 - Clase Presencial",
         "actividad": "CLASE TEORICA",
         "profesores": "Eduard Alexis Larrañaga Rubio; ÁNGELA PAOLA VARGAS LÓPEZ",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -195,7 +195,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:08-05:00",
+    "ts_lectura": "2026-12-18T00:28:45-05:00",
     "orden_lectura": 4
   },
   {
@@ -241,7 +241,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:09-05:00",
+    "ts_lectura": "2026-12-18T00:28:46-05:00",
     "orden_lectura": 5
   },
   {
@@ -258,7 +258,7 @@
         "grupo": "(1) Alemán Electivo III",
         "actividad": "CLASE TEORICA",
         "profesores": "Daniel Uriel Ventura Caceres",
-        "cupos_disponibles": "8",
+        "cupos_disponibles": "9",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -287,7 +287,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:10-05:00",
+    "ts_lectura": "2026-12-18T00:28:47-05:00",
     "orden_lectura": 6
   },
   {
@@ -300,7 +300,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:14:11-05:00",
+    "ts_lectura": "2026-12-18T00:28:49-05:00",
     "orden_lectura": 7
   },
   {
@@ -317,7 +317,7 @@
         "grupo": "(1) Grupo 1 - Clase Remota - Sede Bogotá",
         "actividad": "CLASE TEORICA",
         "profesores": "Omar Joaquin Agudelo Suarez",
-        "cupos_disponibles": "2",
+        "cupos_disponibles": "3",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -336,7 +336,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:13-05:00",
+    "ts_lectura": "2026-12-18T00:28:50-05:00",
     "orden_lectura": 8
   },
   {
@@ -349,7 +349,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:14:14-05:00",
+    "ts_lectura": "2026-12-18T00:28:51-05:00",
     "orden_lectura": 9
   },
   {
@@ -362,7 +362,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:14:15-05:00",
+    "ts_lectura": "2026-12-18T00:28:53-05:00",
     "orden_lectura": 10
   },
   {
@@ -375,7 +375,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:14:17-05:00",
+    "ts_lectura": "2026-12-18T00:28:54-05:00",
     "orden_lectura": 11
   },
   {
@@ -392,7 +392,7 @@
         "grupo": "(1) Grupo 1 - Clase presencial",
         "actividad": "CLASE TEORICA",
         "profesores": "Miguel Angel Herrera Zgaib",
-        "cupos_disponibles": "13",
+        "cupos_disponibles": "16",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -411,7 +411,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:18-05:00",
+    "ts_lectura": "2026-12-18T00:28:55-05:00",
     "orden_lectura": 12
   },
   {
@@ -436,7 +436,7 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:19-05:00",
+    "ts_lectura": "2026-12-18T00:28:57-05:00",
     "orden_lectura": 13
   },
   {
@@ -453,7 +453,7 @@
         "grupo": "(1) Grupo 1 - Clase presencial",
         "actividad": "CLASE TEORICA",
         "profesores": "Joanita Jimena Barbosa Gomez",
-        "cupos_disponibles": "5",
+        "cupos_disponibles": "6",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -472,7 +472,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:21-05:00",
+    "ts_lectura": "2026-12-18T00:28:58-05:00",
     "orden_lectura": 14
   },
   {
@@ -485,7 +485,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:14:22-05:00",
+    "ts_lectura": "2026-12-18T00:28:59-05:00",
     "orden_lectura": 15
   },
   {
@@ -510,7 +510,7 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:23-05:00",
+    "ts_lectura": "2026-12-18T00:29:00-05:00",
     "orden_lectura": 16
   },
   {
@@ -527,7 +527,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "CLASE TEORICA",
         "profesores": "Docente Ajuste Derecho",
-        "cupos_disponibles": "1",
+        "cupos_disponibles": "0",
         "cupos_totales": "NA",
         "fecha": "",
         "duracion": "Semestral",
@@ -535,7 +535,7 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:24-05:00",
+    "ts_lectura": "2026-12-18T00:29:02-05:00",
     "orden_lectura": 17
   },
   {
@@ -552,7 +552,7 @@
         "grupo": "(1) Grupo 1 - Clase Presencial",
         "actividad": "",
         "profesores": "Leonardo Castañeda Colorado",
-        "cupos_disponibles": "3",
+        "cupos_disponibles": "4",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -616,7 +616,7 @@
         "grupo": "(3) Grupo 3 - Clase Presencial",
         "actividad": "",
         "profesores": "SANTIAGO VARGAS DOMINGUEZ",
-        "cupos_disponibles": "2",
+        "cupos_disponibles": "3",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -645,7 +645,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:26-05:00",
+    "ts_lectura": "2026-12-18T00:29:03-05:00",
     "orden_lectura": 18
   },
   {
@@ -662,7 +662,7 @@
         "grupo": "(1) Grupo 1 - Clase Presencial - Sede Bogotá",
         "actividad": "CLASE TEORICA",
         "profesores": "Egberto Bermudez Cujar",
-        "cupos_disponibles": "28",
+        "cupos_disponibles": "29",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -681,7 +681,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:27-05:00",
+    "ts_lectura": "2026-12-18T00:29:05-05:00",
     "orden_lectura": 19
   },
   {
@@ -694,7 +694,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:14:28-05:00",
+    "ts_lectura": "2026-12-18T00:29:06-05:00",
     "orden_lectura": 20
   },
   {
@@ -719,7 +719,7 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:29-05:00",
+    "ts_lectura": "2026-12-18T00:29:07-05:00",
     "orden_lectura": 21
   },
   {
@@ -732,7 +732,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:14:31-05:00",
+    "ts_lectura": "2026-12-18T00:29:08-05:00",
     "orden_lectura": 22
   },
   {
@@ -745,7 +745,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:14:32-05:00",
+    "ts_lectura": "2026-12-18T00:29:10-05:00",
     "orden_lectura": 23
   },
   {
@@ -762,7 +762,7 @@
         "grupo": "(1) Grupo 1 - Clase presencial",
         "actividad": "CLASE TEORICA",
         "profesores": "Nubia Carmenza Moreno Sarmiento",
-        "cupos_disponibles": "4",
+        "cupos_disponibles": "7",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -781,7 +781,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:33-05:00",
+    "ts_lectura": "2026-12-18T00:29:11-05:00",
     "orden_lectura": 24
   },
   {
@@ -794,7 +794,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:14:34-05:00",
+    "ts_lectura": "2026-12-18T00:29:12-05:00",
     "orden_lectura": 25
   },
   {
@@ -811,7 +811,7 @@
         "grupo": "(1) GRUPO 1",
         "actividad": "CLASE TEORICA",
         "profesores": "Maria Elvira Naranjo Botero",
-        "cupos_disponibles": "18",
+        "cupos_disponibles": "20",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -830,7 +830,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:36-05:00",
+    "ts_lectura": "2026-12-18T00:29:14-05:00",
     "orden_lectura": 26
   },
   {
@@ -843,7 +843,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:14:37-05:00",
+    "ts_lectura": "2026-12-18T00:29:15-05:00",
     "orden_lectura": 27
   },
   {
@@ -860,7 +860,7 @@
         "grupo": "(1) Grupo 1 - Clase Presencial",
         "actividad": "CLASE TEORICA",
         "profesores": "Andrea Carolina Jimenez Martin",
-        "cupos_disponibles": "4",
+        "cupos_disponibles": "8",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -879,7 +879,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:39-05:00",
+    "ts_lectura": "2026-12-18T00:29:16-05:00",
     "orden_lectura": 28
   },
   {
@@ -896,7 +896,7 @@
         "grupo": "(1) Grupo 1 - Clase presencial",
         "actividad": "CLASE TEORÍCA",
         "profesores": "Liven Fernando Martinez Bernal",
-        "cupos_disponibles": "18",
+        "cupos_disponibles": "21",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -915,7 +915,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:40-05:00",
+    "ts_lectura": "2026-12-18T00:29:18-05:00",
     "orden_lectura": 29
   },
   {
@@ -932,7 +932,7 @@
         "grupo": "(1) Grupo 1 - Clase Remota - Grupo Bogotá",
         "actividad": "CLASE TEORICA",
         "profesores": "Diego Alexander Garzon Alvarado; EDUARDO ALFONSO RUEDA BARRERA",
-        "cupos_disponibles": "23",
+        "cupos_disponibles": "29",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -951,7 +951,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:41-05:00",
+    "ts_lectura": "2026-12-18T00:29:19-05:00",
     "orden_lectura": 30
   },
   {
@@ -968,7 +968,7 @@
         "grupo": "(1) Grupo 1 - Clase presencial",
         "actividad": "",
         "profesores": "Julian David Chala Hernandez; Eulises Torres",
-        "cupos_disponibles": "9",
+        "cupos_disponibles": "10",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -987,7 +987,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:43-05:00",
+    "ts_lectura": "2026-12-18T00:29:20-05:00",
     "orden_lectura": 31
   },
   {
@@ -1003,7 +1003,7 @@
       {
         "grupo": "(1) Grupo 1 - Presencial",
         "actividad": "CLASE TEORICA",
-        "profesores": "No informado",
+        "profesores": "William Castro Garcia",
         "cupos_disponibles": "0",
         "cupos_totales": "NA",
         "fecha": "01/11/2026 - 16/12/2026",
@@ -1023,7 +1023,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:44-05:00",
+    "ts_lectura": "2026-12-18T00:29:22-05:00",
     "orden_lectura": 32
   },
   {
@@ -1036,7 +1036,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:14:45-05:00",
+    "ts_lectura": "2026-12-18T00:29:23-05:00",
     "orden_lectura": 33
   },
   {
@@ -1072,7 +1072,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:46-05:00",
+    "ts_lectura": "2026-12-18T00:29:24-05:00",
     "orden_lectura": 34
   },
   {
@@ -1111,7 +1111,7 @@
         "grupo": "(1) Grupo Bogotá",
         "actividad": "",
         "profesores": "Fernando José Rodríguez Mesa",
-        "cupos_disponibles": "19",
+        "cupos_disponibles": "24",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 17/12/2026",
         "duracion": "Semestral",
@@ -1196,7 +1196,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:48-05:00",
+    "ts_lectura": "2026-12-18T00:29:25-05:00",
     "orden_lectura": 35
   },
   {
@@ -1209,7 +1209,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:14:49-05:00",
+    "ts_lectura": "2026-12-18T00:29:27-05:00",
     "orden_lectura": 36
   },
   {
@@ -1222,7 +1222,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:14:50-05:00",
+    "ts_lectura": "2026-12-18T00:29:28-05:00",
     "orden_lectura": 37
   },
   {
@@ -1235,7 +1235,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:14:51-05:00",
+    "ts_lectura": "2026-12-18T00:29:29-05:00",
     "orden_lectura": 38
   },
   {
@@ -1252,7 +1252,7 @@
         "grupo": "(1) Grupo 1 - Clase Presencial - Sede Bogotá",
         "actividad": "CLASE TEORICA",
         "profesores": "Andres Leonardo Gongora Sierra; Ginna Marcela Rivera Rodriguez",
-        "cupos_disponibles": "15",
+        "cupos_disponibles": "19",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -1271,7 +1271,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:53-05:00",
+    "ts_lectura": "2026-12-18T00:29:30-05:00",
     "orden_lectura": 39
   },
   {
@@ -1284,7 +1284,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:14:54-05:00",
+    "ts_lectura": "2026-12-18T00:29:32-05:00",
     "orden_lectura": 40
   },
   {
@@ -1297,7 +1297,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:14:55-05:00",
+    "ts_lectura": "2026-12-18T00:29:33-05:00",
     "orden_lectura": 41
   },
   {
@@ -1314,7 +1314,7 @@
         "grupo": "(1) Grupo 1 - Clase Presencial - Sede Bogotá",
         "actividad": "CLASE TEORICA",
         "profesores": "LIZ KAREN HERRERA QUINTERO",
-        "cupos_disponibles": "20",
+        "cupos_disponibles": "27",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -1333,7 +1333,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:56-05:00",
+    "ts_lectura": "2026-12-18T00:29:34-05:00",
     "orden_lectura": 42
   },
   {
@@ -1346,7 +1346,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:14:58-05:00",
+    "ts_lectura": "2026-12-18T00:29:36-05:00",
     "orden_lectura": 43
   },
   {
@@ -1363,7 +1363,7 @@
         "grupo": "(1) Grupo 1 - Clase Presencial - Sede Bogotá",
         "actividad": "CLASE TEORICA",
         "profesores": "Ana Maria Lozano Rocha; William Alfonso Lopez Rosas; David Lozano Moreno",
-        "cupos_disponibles": "5",
+        "cupos_disponibles": "7",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -1382,7 +1382,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:14:59-05:00",
+    "ts_lectura": "2026-12-18T00:29:37-05:00",
     "orden_lectura": 44
   },
   {
@@ -1399,7 +1399,7 @@
         "grupo": "(1) Grupo 1 - Clase Presencial - Sede Bogotá",
         "actividad": "CLASE TEORICA",
         "profesores": "Jose Ernesto Mancera Pineda",
-        "cupos_disponibles": "32",
+        "cupos_disponibles": "35",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -1418,7 +1418,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:00-05:00",
+    "ts_lectura": "2026-12-18T00:29:38-05:00",
     "orden_lectura": 45
   },
   {
@@ -1435,7 +1435,7 @@
         "grupo": "(1) Grupo 1 - Clase Presencial - Sede Bogotá",
         "actividad": "CLASE TEORICA",
         "profesores": "Nancy Liliana Henao Kaffure; MILENA LIMA DE MORAES",
-        "cupos_disponibles": "10",
+        "cupos_disponibles": "11",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -1454,7 +1454,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:01-05:00",
+    "ts_lectura": "2026-12-18T00:29:39-05:00",
     "orden_lectura": 46
   },
   {
@@ -1467,7 +1467,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:15:03-05:00",
+    "ts_lectura": "2026-12-18T00:29:41-05:00",
     "orden_lectura": 47
   },
   {
@@ -1484,7 +1484,7 @@
         "grupo": "(1) Grupo 1 - Clase Remota - Grupo Bogotá",
         "actividad": "CLASE TEORICA",
         "profesores": "Harold Enrique Tenorio Quiñones",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -1503,7 +1503,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:04-05:00",
+    "ts_lectura": "2026-12-18T00:29:42-05:00",
     "orden_lectura": 48
   },
   {
@@ -1539,7 +1539,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:05-05:00",
+    "ts_lectura": "2026-12-18T00:29:43-05:00",
     "orden_lectura": 49
   },
   {
@@ -1585,7 +1585,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:06-05:00",
+    "ts_lectura": "2026-12-18T00:29:45-05:00",
     "orden_lectura": 50
   },
   {
@@ -1602,7 +1602,7 @@
         "grupo": "(1) Grupo 1 - Clase Remota - Grupo Bogotá",
         "actividad": "CLASE TEORICA",
         "profesores": "Maria Del Rosario Rojas Robles",
-        "cupos_disponibles": "16",
+        "cupos_disponibles": "17",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -1621,7 +1621,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:08-05:00",
+    "ts_lectura": "2026-12-18T00:29:46-05:00",
     "orden_lectura": 51
   },
   {
@@ -1657,7 +1657,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:09-05:00",
+    "ts_lectura": "2026-12-18T00:29:47-05:00",
     "orden_lectura": 52
   },
   {
@@ -1670,7 +1670,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:15:10-05:00",
+    "ts_lectura": "2026-12-18T00:29:49-05:00",
     "orden_lectura": 53
   },
   {
@@ -1706,7 +1706,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:11-05:00",
+    "ts_lectura": "2026-12-18T00:29:50-05:00",
     "orden_lectura": 54
   },
   {
@@ -1723,7 +1723,7 @@
         "grupo": "(1) Grupo 1 - Clase Virtual",
         "actividad": "CLASE TEORICA",
         "profesores": "Jasmin Garcia Pineros",
-        "cupos_disponibles": "78",
+        "cupos_disponibles": "80",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -1899,7 +1899,7 @@
         "grupo": "(17) Grupo 17 - Clase Virtual",
         "actividad": "CLASE TEORICA",
         "profesores": "Jasmin Garcia Pineros",
-        "cupos_disponibles": "67",
+        "cupos_disponibles": "66",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -1921,7 +1921,7 @@
         "grupo": "(18) Grupo 18 - Clase Virtual",
         "actividad": "CLASE TEORICA",
         "profesores": "Jasmin Garcia Pineros",
-        "cupos_disponibles": "59",
+        "cupos_disponibles": "60",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -1943,7 +1943,7 @@
         "grupo": "(19) Grupo 19 - Clase Virtual",
         "actividad": "CLASE TEORICA",
         "profesores": "Jasmin Garcia Pineros",
-        "cupos_disponibles": "81",
+        "cupos_disponibles": "82",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -1965,7 +1965,7 @@
         "grupo": "(2) Grupo 2 - Clase Virtual",
         "actividad": "CLASE TEORICA",
         "profesores": "Jasmin Garcia Pineros",
-        "cupos_disponibles": "67",
+        "cupos_disponibles": "68",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 17/12/2026",
         "duracion": "Semestral",
@@ -1987,7 +1987,7 @@
         "grupo": "(20) Grupo 20 - Clase Virtual",
         "actividad": "CLASE TEORICA",
         "profesores": "Jasmin Garcia Pineros",
-        "cupos_disponibles": "67",
+        "cupos_disponibles": "66",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -2031,7 +2031,7 @@
         "grupo": "(3) Grupo 3 - Clase Virtual",
         "actividad": "CLASE TEORICA",
         "profesores": "Jasmin Garcia Pineros",
-        "cupos_disponibles": "63",
+        "cupos_disponibles": "64",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -2053,7 +2053,7 @@
         "grupo": "(4) Grupo 4 - Clase Virtual",
         "actividad": "CLASE TEORICA",
         "profesores": "Jasmin Garcia Pineros",
-        "cupos_disponibles": "71",
+        "cupos_disponibles": "73",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -2097,7 +2097,7 @@
         "grupo": "(6) Grupo 6 - Clase Virtual",
         "actividad": "CLASE TEORICA",
         "profesores": "Jasmin Garcia Pineros",
-        "cupos_disponibles": "11",
+        "cupos_disponibles": "12",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -2160,7 +2160,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:13-05:00",
+    "ts_lectura": "2026-12-18T00:29:51-05:00",
     "orden_lectura": 55
   },
   {
@@ -2173,7 +2173,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:15:14-05:00",
+    "ts_lectura": "2026-12-18T00:29:52-05:00",
     "orden_lectura": 56
   },
   {
@@ -2190,7 +2190,7 @@
         "grupo": "(1) Grupo 1 - Clase Remota - Grupo Bogotá",
         "actividad": "CLASE TEORICA",
         "profesores": "Adriana Isabel Orjuela Martinez; SANDRA PATRICIA DAZA CAICEDO",
-        "cupos_disponibles": "1",
+        "cupos_disponibles": "0",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -2209,7 +2209,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:15-05:00",
+    "ts_lectura": "2026-12-18T00:29:54-05:00",
     "orden_lectura": 57
   },
   {
@@ -2226,7 +2226,7 @@
         "grupo": "(1) Grupo 1 - Clase Remota - Grupo Bogotá",
         "actividad": "CLASE TEORICA",
         "profesores": "Luis Alberto Sanchez Alfaro",
-        "cupos_disponibles": "1",
+        "cupos_disponibles": "2",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -2245,7 +2245,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:17-05:00",
+    "ts_lectura": "2026-12-18T00:29:55-05:00",
     "orden_lectura": 58
   },
   {
@@ -2291,7 +2291,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:18-05:00",
+    "ts_lectura": "2026-12-18T00:29:56-05:00",
     "orden_lectura": 59
   },
   {
@@ -2308,7 +2308,7 @@
         "grupo": "(1) Grupo 1 - Clase Remota - Sede Bogotá",
         "actividad": "CLASE TEORICA",
         "profesores": "Viviana Vargas Franco",
-        "cupos_disponibles": "4",
+        "cupos_disponibles": "7",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -2327,7 +2327,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:19-05:00",
+    "ts_lectura": "2026-12-18T00:29:57-05:00",
     "orden_lectura": 60
   },
   {
@@ -2340,7 +2340,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:15:20-05:00",
+    "ts_lectura": "2026-12-18T00:29:59-05:00",
     "orden_lectura": 61
   },
   {
@@ -2357,7 +2357,7 @@
         "grupo": "(1) Grupo 1 - Clase Remota - Grupo Bogotá",
         "actividad": "CLASE TEORICA",
         "profesores": "MONICA AYDE VALLEJO VELASQUEZ",
-        "cupos_disponibles": "5",
+        "cupos_disponibles": "7",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -2386,7 +2386,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:22-05:00",
+    "ts_lectura": "2026-12-18T00:30:00-05:00",
     "orden_lectura": 62
   },
   {
@@ -2399,7 +2399,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:15:23-05:00",
+    "ts_lectura": "2026-12-18T00:30:01-05:00",
     "orden_lectura": 63
   },
   {
@@ -2412,7 +2412,7 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:15:24-05:00",
+    "ts_lectura": "2026-12-18T00:30:03-05:00",
     "orden_lectura": 64
   },
   {
@@ -2429,7 +2429,7 @@
         "grupo": "(1) Grupo 1 - Clase Remota - Grupo Bogotá",
         "actividad": "CLASE TEORICA",
         "profesores": "María Luisa Villalba Morales",
-        "cupos_disponibles": "3",
+        "cupos_disponibles": "4",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -2448,7 +2448,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:25-05:00",
+    "ts_lectura": "2026-12-18T00:30:04-05:00",
     "orden_lectura": 65
   },
   {
@@ -2461,8 +2461,21 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:15:27-05:00",
+    "ts_lectura": "2026-12-18T00:30:05-05:00",
     "orden_lectura": 66
+  },
+  {
+    "codigo": "1000117-B",
+    "nombre": "Cátedra nacional sentidos plurales de la paz, historia, educación y enfoque diferencial",
+    "tipologia": "LIBRE ELECCIÓN",
+    "creditos": "3",
+    "facultad": "SEDE BOGOTÁ",
+    "planes": [
+      "2542 INGENIERÍA CIVIL"
+    ],
+    "grupos": [],
+    "ts_lectura": "2026-12-18T00:30:07-05:00",
+    "orden_lectura": 67
   },
   {
     "codigo": "1000174-B",
@@ -2497,8 +2510,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:28-05:00",
-    "orden_lectura": 67
+    "ts_lectura": "2026-12-18T00:30:08-05:00",
+    "orden_lectura": 68
   },
   {
     "codigo": "1000169-B",
@@ -2533,8 +2546,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:29-05:00",
-    "orden_lectura": 68
+    "ts_lectura": "2026-12-18T00:30:09-05:00",
+    "orden_lectura": 69
   },
   {
     "codigo": "1000161-B",
@@ -2546,8 +2559,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:15:31-05:00",
-    "orden_lectura": 69
+    "ts_lectura": "2026-12-18T00:30:11-05:00",
+    "orden_lectura": 70
   },
   {
     "codigo": "2028643",
@@ -2563,7 +2576,7 @@
         "grupo": "(1) Grupo 1 - Virtual Bogotá",
         "actividad": "",
         "profesores": "Jose Ismael Peña Reyes",
-        "cupos_disponibles": "5",
+        "cupos_disponibles": "10",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 17/12/2026",
         "duracion": "Semestral",
@@ -2582,8 +2595,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:32-05:00",
-    "orden_lectura": 70
+    "ts_lectura": "2026-12-18T00:30:12-05:00",
+    "orden_lectura": 71
   },
   {
     "codigo": "1000157-B",
@@ -2595,8 +2608,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:15:33-05:00",
-    "orden_lectura": 71
+    "ts_lectura": "2026-12-18T00:30:13-05:00",
+    "orden_lectura": 72
   },
   {
     "codigo": "2029903",
@@ -2608,8 +2621,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:15:35-05:00",
-    "orden_lectura": 72
+    "ts_lectura": "2026-12-18T00:30:15-05:00",
+    "orden_lectura": 73
   },
   {
     "codigo": "2029864",
@@ -2625,7 +2638,7 @@
         "grupo": "(1) Chino Electivo III",
         "actividad": "CLASE TEORICA",
         "profesores": "WAQIANG HOU",
-        "cupos_disponibles": "8",
+        "cupos_disponibles": "7",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -2654,8 +2667,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:36-05:00",
-    "orden_lectura": 73
+    "ts_lectura": "2026-12-18T00:30:16-05:00",
+    "orden_lectura": 74
   },
   {
     "codigo": "2021758",
@@ -2703,7 +2716,7 @@
         "grupo": "(2) Grupo 2 - Chino Electivo I",
         "actividad": "CLASE TEORICA",
         "profesores": "JESSICA LUCIA MORENO NOVOA",
-        "cupos_disponibles": "3",
+        "cupos_disponibles": "2",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -2732,8 +2745,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:37-05:00",
-    "orden_lectura": 74
+    "ts_lectura": "2026-12-18T00:30:17-05:00",
+    "orden_lectura": 75
   },
   {
     "codigo": "2021760",
@@ -2749,7 +2762,7 @@
         "grupo": "(1) Chino Electivo II",
         "actividad": "CHINO II",
         "profesores": "JESSICA LUCIA MORENO NOVOA",
-        "cupos_disponibles": "5",
+        "cupos_disponibles": "6",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -2778,8 +2791,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:38-05:00",
-    "orden_lectura": 75
+    "ts_lectura": "2026-12-18T00:30:19-05:00",
+    "orden_lectura": 76
   },
   {
     "codigo": "2030004",
@@ -2795,7 +2808,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "CLASE TEORICA",
         "profesores": "John Eder Gualteros Valenzuela",
-        "cupos_disponibles": "3",
+        "cupos_disponibles": "4",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -2854,8 +2867,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:40-05:00",
-    "orden_lectura": 76
+    "ts_lectura": "2026-12-18T00:30:20-05:00",
+    "orden_lectura": 77
   },
   {
     "codigo": "2016133",
@@ -2871,7 +2884,7 @@
         "grupo": "(1) Grupo 1 - Clase Presencial",
         "actividad": "CLASE TEORICA",
         "profesores": "Alvaro Ibata Ceballos",
-        "cupos_disponibles": "14",
+        "cupos_disponibles": "16",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 17/12/2026",
         "duracion": "Semestral",
@@ -2890,8 +2903,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:41-05:00",
-    "orden_lectura": 77
+    "ts_lectura": "2026-12-18T00:30:21-05:00",
+    "orden_lectura": 78
   },
   {
     "codigo": "2030020",
@@ -2907,7 +2920,7 @@
         "grupo": "(INT1) GRUPO INTERSEMESTRAL",
         "actividad": "",
         "profesores": "Docente Ajuste Derecho",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "",
         "duracion": "Semestral",
@@ -2915,8 +2928,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:42-05:00",
-    "orden_lectura": 78
+    "ts_lectura": "2026-12-18T00:30:22-05:00",
+    "orden_lectura": 79
   },
   {
     "codigo": "2021142",
@@ -2964,7 +2977,7 @@
         "grupo": "(2) Grupo 2",
         "actividad": "",
         "profesores": "Raul Eduardo Gomez Torres",
-        "cupos_disponibles": "12",
+        "cupos_disponibles": "11",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -2993,8 +3006,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:43-05:00",
-    "orden_lectura": 79
+    "ts_lectura": "2026-12-18T00:30:24-05:00",
+    "orden_lectura": 80
   },
   {
     "codigo": "2028571",
@@ -3029,8 +3042,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:45-05:00",
-    "orden_lectura": 80
+    "ts_lectura": "2026-12-18T00:30:25-05:00",
+    "orden_lectura": 81
   },
   {
     "codigo": "2029900",
@@ -3046,7 +3059,7 @@
         "grupo": "(1) GRUPO 1",
         "actividad": "CLASE TEORICA",
         "profesores": "Oscar Antonio Caballero Rodriguez",
-        "cupos_disponibles": "1",
+        "cupos_disponibles": "2",
         "cupos_totales": "NA",
         "fecha": "24/08/2026 - 17/12/2026",
         "duracion": "Semestral",
@@ -3065,8 +3078,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:46-05:00",
-    "orden_lectura": 81
+    "ts_lectura": "2026-12-18T00:30:26-05:00",
+    "orden_lectura": 82
   },
   {
     "codigo": "2023244",
@@ -3078,8 +3091,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:15:47-05:00",
-    "orden_lectura": 82
+    "ts_lectura": "2026-12-18T00:30:27-05:00",
+    "orden_lectura": 83
   },
   {
     "codigo": "2026204",
@@ -3124,8 +3137,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:49-05:00",
-    "orden_lectura": 83
+    "ts_lectura": "2026-12-18T00:30:29-05:00",
+    "orden_lectura": 84
   },
   {
     "codigo": "2019336",
@@ -3137,8 +3150,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:15:50-05:00",
-    "orden_lectura": 84
+    "ts_lectura": "2026-12-18T00:30:30-05:00",
+    "orden_lectura": 85
   },
   {
     "codigo": "2029421",
@@ -3173,8 +3186,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:51-05:00",
-    "orden_lectura": 85
+    "ts_lectura": "2026-12-18T00:30:31-05:00",
+    "orden_lectura": 86
   },
   {
     "codigo": "2026908",
@@ -3186,8 +3199,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:15:53-05:00",
-    "orden_lectura": 86
+    "ts_lectura": "2026-12-18T00:30:33-05:00",
+    "orden_lectura": 87
   },
   {
     "codigo": "2030078",
@@ -3202,8 +3215,8 @@
       {
         "grupo": "(1) Grupo 1 - Presencial",
         "actividad": "CLASE TEORICA",
-        "profesores": "No informado",
-        "cupos_disponibles": "24",
+        "profesores": "Fabian Rodolfo Acosta Sanchez",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "01/11/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -3211,8 +3224,8 @@
         "sesiones": [
           {
             "dia": "SÁBADO",
-            "hora_inicio": "07:00",
-            "hora_fin": "09:00",
+            "hora_inicio": "16:00",
+            "hora_fin": "18:00",
             "salon": "",
             "salon_nombre": "",
             "edificio": "",
@@ -3222,8 +3235,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:54-05:00",
-    "orden_lectura": 87
+    "ts_lectura": "2026-12-18T00:30:34-05:00",
+    "orden_lectura": 88
   },
   {
     "codigo": "2017564",
@@ -3235,8 +3248,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:15:55-05:00",
-    "orden_lectura": 88
+    "ts_lectura": "2026-12-18T00:30:35-05:00",
+    "orden_lectura": 89
   },
   {
     "codigo": "2011303",
@@ -3248,8 +3261,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:15:56-05:00",
-    "orden_lectura": 89
+    "ts_lectura": "2026-12-18T00:30:37-05:00",
+    "orden_lectura": 90
   },
   {
     "codigo": "2027223",
@@ -3396,8 +3409,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:58-05:00",
-    "orden_lectura": 90
+    "ts_lectura": "2026-12-18T00:30:38-05:00",
+    "orden_lectura": 91
   },
   {
     "codigo": "2027224",
@@ -3534,8 +3547,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:15:59-05:00",
-    "orden_lectura": 91
+    "ts_lectura": "2026-12-18T00:30:39-05:00",
+    "orden_lectura": 92
   },
   {
     "codigo": "2021152",
@@ -3547,8 +3560,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:00-05:00",
-    "orden_lectura": 92
+    "ts_lectura": "2026-12-18T00:30:40-05:00",
+    "orden_lectura": 93
   },
   {
     "codigo": "7000293-B",
@@ -3572,8 +3585,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:02-05:00",
-    "orden_lectura": 93
+    "ts_lectura": "2026-12-18T00:30:42-05:00",
+    "orden_lectura": 94
   },
   {
     "codigo": "2029500",
@@ -3585,8 +3598,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:03-05:00",
-    "orden_lectura": 94
+    "ts_lectura": "2026-12-18T00:30:43-05:00",
+    "orden_lectura": 95
   },
   {
     "codigo": "2029512",
@@ -3602,7 +3615,7 @@
         "grupo": "(1) Grupo 1 - Clase Presencial",
         "actividad": "CLASE TEORICA",
         "profesores": "David Alberto Roll Velez",
-        "cupos_disponibles": "7",
+        "cupos_disponibles": "8",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -3621,8 +3634,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:04-05:00",
-    "orden_lectura": 95
+    "ts_lectura": "2026-12-18T00:30:44-05:00",
+    "orden_lectura": 96
   },
   {
     "codigo": "2026702",
@@ -3657,8 +3670,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:06-05:00",
-    "orden_lectura": 96
+    "ts_lectura": "2026-12-18T00:30:46-05:00",
+    "orden_lectura": 97
   },
   {
     "codigo": "2028615",
@@ -3670,8 +3683,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:07-05:00",
-    "orden_lectura": 97
+    "ts_lectura": "2026-12-18T00:30:47-05:00",
+    "orden_lectura": 98
   },
   {
     "codigo": "2026205",
@@ -3687,7 +3700,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "",
         "profesores": "Diego Isaías Peña Porras",
-        "cupos_disponibles": "2",
+        "cupos_disponibles": "3",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 17/12/2026",
         "duracion": "Semestral",
@@ -3706,8 +3719,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:08-05:00",
-    "orden_lectura": 98
+    "ts_lectura": "2026-12-18T00:30:48-05:00",
+    "orden_lectura": 99
   },
   {
     "codigo": "2025976",
@@ -3723,7 +3736,7 @@
         "grupo": "(1) Grupo 1 - Clase presencial",
         "actividad": "CLASE TEORICA",
         "profesores": "Antonio Jose Mejia Umaña",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "3",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -3752,8 +3765,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:10-05:00",
-    "orden_lectura": 99
+    "ts_lectura": "2026-12-18T00:30:50-05:00",
+    "orden_lectura": 100
   },
   {
     "codigo": "2024034",
@@ -3765,8 +3778,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:11-05:00",
-    "orden_lectura": 100
+    "ts_lectura": "2026-12-18T00:30:51-05:00",
+    "orden_lectura": 101
   },
   {
     "codigo": "2020414",
@@ -3778,8 +3791,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:12-05:00",
-    "orden_lectura": 101
+    "ts_lectura": "2026-12-18T00:30:52-05:00",
+    "orden_lectura": 102
   },
   {
     "codigo": "2022180",
@@ -3791,8 +3804,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:14-05:00",
-    "orden_lectura": 102
+    "ts_lectura": "2026-12-18T00:30:54-05:00",
+    "orden_lectura": 103
   },
   {
     "codigo": "2020915",
@@ -3804,8 +3817,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:15-05:00",
-    "orden_lectura": 103
+    "ts_lectura": "2026-12-18T00:30:55-05:00",
+    "orden_lectura": 104
   },
   {
     "codigo": "2028647",
@@ -3817,8 +3830,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:16-05:00",
-    "orden_lectura": 104
+    "ts_lectura": "2026-12-18T00:30:56-05:00",
+    "orden_lectura": 105
   },
   {
     "codigo": "2029283",
@@ -3830,8 +3843,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:17-05:00",
-    "orden_lectura": 105
+    "ts_lectura": "2026-12-18T00:30:57-05:00",
+    "orden_lectura": 106
   },
   {
     "codigo": "2029398",
@@ -3847,7 +3860,7 @@
         "grupo": "(1) GRUPO 1",
         "actividad": "CLASE TEORICA",
         "profesores": "JUAN GABRIEL GOMEZ ALBARELLO",
-        "cupos_disponibles": "4",
+        "cupos_disponibles": "3",
         "cupos_totales": "NA",
         "fecha": "24/08/2026 - 17/12/2026",
         "duracion": "Semestral",
@@ -3866,8 +3879,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:19-05:00",
-    "orden_lectura": 106
+    "ts_lectura": "2026-12-18T00:30:59-05:00",
+    "orden_lectura": 107
   },
   {
     "codigo": "2023915",
@@ -3883,7 +3896,7 @@
         "grupo": "(1) GRUPO 1 (2023915)",
         "actividad": "CLASE TEORICA",
         "profesores": "Alvaro Daniel Reyes Gomez",
-        "cupos_disponibles": "3",
+        "cupos_disponibles": "2",
         "cupos_totales": "NA",
         "fecha": "24/08/2026 - 17/12/2026",
         "duracion": "Semestral",
@@ -3902,8 +3915,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:20-05:00",
-    "orden_lectura": 107
+    "ts_lectura": "2026-12-18T00:31:00-05:00",
+    "orden_lectura": 108
   },
   {
     "codigo": "2015633",
@@ -3919,7 +3932,7 @@
         "grupo": "(1) Grupo 1 - 2015633",
         "actividad": "CLASE TEORICA",
         "profesores": "Alvaro Daniel Reyes Gomez",
-        "cupos_disponibles": "13",
+        "cupos_disponibles": "12",
         "cupos_totales": "NA",
         "fecha": "24/08/2026 - 17/12/2026",
         "duracion": "Semestral",
@@ -3938,8 +3951,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:21-05:00",
-    "orden_lectura": 108
+    "ts_lectura": "2026-12-18T00:31:01-05:00",
+    "orden_lectura": 109
   },
   {
     "codigo": "2029789",
@@ -3951,8 +3964,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:22-05:00",
-    "orden_lectura": 109
+    "ts_lectura": "2026-12-18T00:31:03-05:00",
+    "orden_lectura": 110
   },
   {
     "codigo": "2024990",
@@ -3964,8 +3977,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:24-05:00",
-    "orden_lectura": 110
+    "ts_lectura": "2026-12-18T00:31:04-05:00",
+    "orden_lectura": 111
   },
   {
     "codigo": "2022188",
@@ -3977,8 +3990,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:25-05:00",
-    "orden_lectura": 111
+    "ts_lectura": "2026-12-18T00:31:05-05:00",
+    "orden_lectura": 112
   },
   {
     "codigo": "2025336",
@@ -3994,7 +4007,7 @@
         "grupo": "(2) Grupo 2 - Clase Presencial",
         "actividad": "CLASE TEORICA",
         "profesores": "Kim Yongbeom",
-        "cupos_disponibles": "6",
+        "cupos_disponibles": "7",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -4023,8 +4036,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:26-05:00",
-    "orden_lectura": 112
+    "ts_lectura": "2026-12-18T00:31:06-05:00",
+    "orden_lectura": 113
   },
   {
     "codigo": "2025814",
@@ -4069,8 +4082,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:28-05:00",
-    "orden_lectura": 113
+    "ts_lectura": "2026-12-18T00:31:08-05:00",
+    "orden_lectura": 114
   },
   {
     "codigo": "2027940",
@@ -4082,8 +4095,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:29-05:00",
-    "orden_lectura": 114
+    "ts_lectura": "2026-12-18T00:31:09-05:00",
+    "orden_lectura": 115
   },
   {
     "codigo": "2027941",
@@ -4099,7 +4112,7 @@
         "grupo": "(1) Grupo 1 - Clase Presencial",
         "actividad": "CLASE TEORICA",
         "profesores": "EDMON CASTELL GINOVART",
-        "cupos_disponibles": "13",
+        "cupos_disponibles": "11",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -4118,8 +4131,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:30-05:00",
-    "orden_lectura": 115
+    "ts_lectura": "2026-12-18T00:31:10-05:00",
+    "orden_lectura": 116
   },
   {
     "codigo": "2019054",
@@ -4131,8 +4144,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:32-05:00",
-    "orden_lectura": 116
+    "ts_lectura": "2026-12-18T00:31:12-05:00",
+    "orden_lectura": 117
   },
   {
     "codigo": "2030037",
@@ -4144,8 +4157,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:33-05:00",
-    "orden_lectura": 117
+    "ts_lectura": "2026-12-18T00:31:13-05:00",
+    "orden_lectura": 118
   },
   {
     "codigo": "2021154",
@@ -4161,7 +4174,7 @@
         "grupo": "(1) Grupo 1 - Clase presencial",
         "actividad": "CLASE TEORÍCA",
         "profesores": "Dario Indalecio Restrepo Botero",
-        "cupos_disponibles": "15",
+        "cupos_disponibles": "16",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -4190,8 +4203,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:34-05:00",
-    "orden_lectura": 118
+    "ts_lectura": "2026-12-18T00:31:14-05:00",
+    "orden_lectura": 119
   },
   {
     "codigo": "2018617",
@@ -4203,8 +4216,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:35-05:00",
-    "orden_lectura": 119
+    "ts_lectura": "2026-12-18T00:31:15-05:00",
+    "orden_lectura": 120
   },
   {
     "codigo": "2029676",
@@ -4249,8 +4262,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:37-05:00",
-    "orden_lectura": 120
+    "ts_lectura": "2026-12-18T00:31:17-05:00",
+    "orden_lectura": 121
   },
   {
     "codigo": "2029371",
@@ -4285,8 +4298,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:38-05:00",
-    "orden_lectura": 121
+    "ts_lectura": "2026-12-18T00:31:18-05:00",
+    "orden_lectura": 122
   },
   {
     "codigo": "2029870",
@@ -4298,8 +4311,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:39-05:00",
-    "orden_lectura": 122
+    "ts_lectura": "2026-12-18T00:31:19-05:00",
+    "orden_lectura": 123
   },
   {
     "codigo": "2019519",
@@ -4334,8 +4347,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:40-05:00",
-    "orden_lectura": 123
+    "ts_lectura": "2026-12-18T00:31:21-05:00",
+    "orden_lectura": 124
   },
   {
     "codigo": "2017803",
@@ -4347,8 +4360,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:42-05:00",
-    "orden_lectura": 124
+    "ts_lectura": "2026-12-18T00:31:22-05:00",
+    "orden_lectura": 125
   },
   {
     "codigo": "2015705",
@@ -4364,7 +4377,7 @@
         "grupo": "(2) Grupo 2 - Clase presencial",
         "actividad": "CLASE TEORICA",
         "profesores": "No informado",
-        "cupos_disponibles": "15",
+        "cupos_disponibles": "21",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -4393,8 +4406,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:43-05:00",
-    "orden_lectura": 125
+    "ts_lectura": "2026-12-18T00:31:23-05:00",
+    "orden_lectura": 126
   },
   {
     "codigo": "2015706",
@@ -4439,8 +4452,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:44-05:00",
-    "orden_lectura": 126
+    "ts_lectura": "2026-12-18T00:31:24-05:00",
+    "orden_lectura": 127
   },
   {
     "codigo": "2024999",
@@ -4456,7 +4469,7 @@
         "grupo": "(1) Grupo 1 - Presencial",
         "actividad": "CLASE TEORICA",
         "profesores": "Jorge Enrique Londono Pinzón; Jairo Danilo Moreno Hernandez",
-        "cupos_disponibles": "20",
+        "cupos_disponibles": "18",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -4475,8 +4488,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:46-05:00",
-    "orden_lectura": 127
+    "ts_lectura": "2026-12-18T00:31:26-05:00",
+    "orden_lectura": 128
   },
   {
     "codigo": "2026000",
@@ -4488,8 +4501,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:47-05:00",
-    "orden_lectura": 128
+    "ts_lectura": "2026-12-18T00:31:27-05:00",
+    "orden_lectura": 129
   },
   {
     "codigo": "2025997",
@@ -4501,8 +4514,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:48-05:00",
-    "orden_lectura": 129
+    "ts_lectura": "2026-12-18T00:31:28-05:00",
+    "orden_lectura": 130
   },
   {
     "codigo": "2021849",
@@ -4518,7 +4531,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "",
         "profesores": "DIEGO ALEJANDRO GRAJALES PARRA",
-        "cupos_disponibles": "10",
+        "cupos_disponibles": "12",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -4537,8 +4550,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:50-05:00",
-    "orden_lectura": 130
+    "ts_lectura": "2026-12-18T00:31:30-05:00",
+    "orden_lectura": 131
   },
   {
     "codigo": "2027716",
@@ -4550,8 +4563,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:51-05:00",
-    "orden_lectura": 131
+    "ts_lectura": "2026-12-18T00:31:31-05:00",
+    "orden_lectura": 132
   },
   {
     "codigo": "2026001",
@@ -4563,8 +4576,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:52-05:00",
-    "orden_lectura": 132
+    "ts_lectura": "2026-12-18T00:31:32-05:00",
+    "orden_lectura": 133
   },
   {
     "codigo": "2026002",
@@ -4576,8 +4589,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:53-05:00",
-    "orden_lectura": 133
+    "ts_lectura": "2026-12-18T00:31:34-05:00",
+    "orden_lectura": 134
   },
   {
     "codigo": "2024077",
@@ -4589,8 +4602,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:16:55-05:00",
-    "orden_lectura": 134
+    "ts_lectura": "2026-12-18T00:31:35-05:00",
+    "orden_lectura": 135
   },
   {
     "codigo": "2026501",
@@ -4606,7 +4619,7 @@
         "grupo": "(1) Grupo 1 - (VIRTUAL)",
         "actividad": "",
         "profesores": "Diego Alejandro Torres Galindo",
-        "cupos_disponibles": "23",
+        "cupos_disponibles": "28",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -4625,8 +4638,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:56-05:00",
-    "orden_lectura": 135
+    "ts_lectura": "2026-12-18T00:31:36-05:00",
+    "orden_lectura": 136
   },
   {
     "codigo": "2026053",
@@ -4642,7 +4655,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "CLASE TEORICA",
         "profesores": "Ana Milena Ladino Rojas",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -4714,7 +4727,7 @@
         "grupo": "(2) Grupo 2",
         "actividad": "CLASE TEORICA",
         "profesores": "Luz Angela Segura Barrero",
-        "cupos_disponibles": "1",
+        "cupos_disponibles": "2",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -4776,7 +4789,7 @@
         "grupo": "(3) Grupo 3",
         "actividad": "CLASE TEORICA",
         "profesores": "MARYURY USECHE LEÓN",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -4835,8 +4848,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:58-05:00",
-    "orden_lectura": 136
+    "ts_lectura": "2026-12-18T00:31:38-05:00",
+    "orden_lectura": 137
   },
   {
     "codigo": "2027096",
@@ -4986,7 +4999,7 @@
         "grupo": "(3) Grupo 3",
         "actividad": "",
         "profesores": "Carlos Efren Villamizar Mogollon",
-        "cupos_disponibles": "3",
+        "cupos_disponibles": "4",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -5045,8 +5058,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:16:59-05:00",
-    "orden_lectura": 137
+    "ts_lectura": "2026-12-18T00:31:39-05:00",
+    "orden_lectura": 138
   },
   {
     "codigo": "2022625",
@@ -5091,8 +5104,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:00-05:00",
-    "orden_lectura": 138
+    "ts_lectura": "2026-12-18T00:31:40-05:00",
+    "orden_lectura": 139
   },
   {
     "codigo": "2022626",
@@ -5108,7 +5121,7 @@
         "grupo": "(1) Francés Electivo II",
         "actividad": "CLASE TEORICA",
         "profesores": "Nadid Hernandez Hernandez",
-        "cupos_disponibles": "9",
+        "cupos_disponibles": "8",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -5137,8 +5150,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:01-05:00",
-    "orden_lectura": 139
+    "ts_lectura": "2026-12-18T00:31:42-05:00",
+    "orden_lectura": 140
   },
   {
     "codigo": "2022627",
@@ -5154,7 +5167,7 @@
         "grupo": "(1) Francés Electivo III",
         "actividad": "CLASE TEORICA",
         "profesores": "Fabio Alejandro Pulido Sandoval",
-        "cupos_disponibles": "5",
+        "cupos_disponibles": "6",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -5183,8 +5196,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:02-05:00",
-    "orden_lectura": 140
+    "ts_lectura": "2026-12-18T00:31:43-05:00",
+    "orden_lectura": 141
   },
   {
     "codigo": "2026739",
@@ -5229,8 +5242,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:04-05:00",
-    "orden_lectura": 141
+    "ts_lectura": "2026-12-18T00:31:44-05:00",
+    "orden_lectura": 142
   },
   {
     "codigo": "2017810",
@@ -5275,8 +5288,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:05-05:00",
-    "orden_lectura": 142
+    "ts_lectura": "2026-12-18T00:31:45-05:00",
+    "orden_lectura": 143
   },
   {
     "codigo": "2021149",
@@ -5311,8 +5324,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:07-05:00",
-    "orden_lectura": 143
+    "ts_lectura": "2026-12-18T00:31:47-05:00",
+    "orden_lectura": 144
   },
   {
     "codigo": "2028914",
@@ -5324,8 +5337,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:17:08-05:00",
-    "orden_lectura": 144
+    "ts_lectura": "2026-12-18T00:31:48-05:00",
+    "orden_lectura": 145
   },
   {
     "codigo": "2020994",
@@ -5360,8 +5373,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:09-05:00",
-    "orden_lectura": 145
+    "ts_lectura": "2026-12-18T00:31:49-05:00",
+    "orden_lectura": 146
   },
   {
     "codigo": "2023215",
@@ -5373,8 +5386,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:17:11-05:00",
-    "orden_lectura": 146
+    "ts_lectura": "2026-12-18T00:31:51-05:00",
+    "orden_lectura": 147
   },
   {
     "codigo": "2020404",
@@ -5386,8 +5399,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:17:12-05:00",
-    "orden_lectura": 147
+    "ts_lectura": "2026-12-18T00:31:52-05:00",
+    "orden_lectura": 148
   },
   {
     "codigo": "1000151-B",
@@ -5399,8 +5412,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:17:13-05:00",
-    "orden_lectura": 148
+    "ts_lectura": "2026-12-18T00:31:53-05:00",
+    "orden_lectura": 149
   },
   {
     "codigo": "2030002",
@@ -5445,8 +5458,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:14-05:00",
-    "orden_lectura": 149
+    "ts_lectura": "2026-12-18T00:31:55-05:00",
+    "orden_lectura": 150
   },
   {
     "codigo": "2029505",
@@ -5462,7 +5475,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "",
         "profesores": "Diana Marcela Rojas Rivera",
-        "cupos_disponibles": "3",
+        "cupos_disponibles": "2",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 17/12/2026",
         "duracion": "Semestral",
@@ -5481,8 +5494,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:16-05:00",
-    "orden_lectura": 150
+    "ts_lectura": "2026-12-18T00:31:57-05:00",
+    "orden_lectura": 151
   },
   {
     "codigo": "2023250",
@@ -5527,8 +5540,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:17-05:00",
-    "orden_lectura": 151
+    "ts_lectura": "2026-12-18T00:31:58-05:00",
+    "orden_lectura": 152
   },
   {
     "codigo": "2029607",
@@ -5563,8 +5576,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:19-05:00",
-    "orden_lectura": 152
+    "ts_lectura": "2026-12-18T00:31:59-05:00",
+    "orden_lectura": 153
   },
   {
     "codigo": "2023286",
@@ -5576,8 +5589,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:17:20-05:00",
-    "orden_lectura": 153
+    "ts_lectura": "2026-12-18T00:32:00-05:00",
+    "orden_lectura": 154
   },
   {
     "codigo": "2026054",
@@ -5593,7 +5606,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "CLASE TEORICA",
         "profesores": "Jenny Alejandra Acosta Reyes",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -5801,7 +5814,7 @@
         "grupo": "(4) Grupo 4",
         "actividad": "CLASE TEORICA",
         "profesores": "Karen Dayana Rodriguez Castaneda",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -6110,8 +6123,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:21-05:00",
-    "orden_lectura": 154
+    "ts_lectura": "2026-12-18T00:32:02-05:00",
+    "orden_lectura": 155
   },
   {
     "codigo": "2026055",
@@ -6488,8 +6501,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:22-05:00",
-    "orden_lectura": 155
+    "ts_lectura": "2026-12-18T00:32:03-05:00",
+    "orden_lectura": 156
   },
   {
     "codigo": "2026056",
@@ -6762,8 +6775,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:24-05:00",
-    "orden_lectura": 156
+    "ts_lectura": "2026-12-18T00:32:04-05:00",
+    "orden_lectura": 157
   },
   {
     "codigo": "2028496",
@@ -6808,8 +6821,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:25-05:00",
-    "orden_lectura": 157
+    "ts_lectura": "2026-12-18T00:32:06-05:00",
+    "orden_lectura": 158
   },
   {
     "codigo": "2023251",
@@ -6821,8 +6834,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:17:27-05:00",
-    "orden_lectura": 158
+    "ts_lectura": "2026-12-18T00:32:07-05:00",
+    "orden_lectura": 159
   },
   {
     "codigo": "2026057",
@@ -6969,8 +6982,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:28-05:00",
-    "orden_lectura": 159
+    "ts_lectura": "2026-12-18T00:32:09-05:00",
+    "orden_lectura": 160
   },
   {
     "codigo": "2027100",
@@ -7117,8 +7130,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:29-05:00",
-    "orden_lectura": 160
+    "ts_lectura": "2026-12-18T00:32:10-05:00",
+    "orden_lectura": 161
   },
   {
     "codigo": "2026058",
@@ -7399,8 +7412,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:31-05:00",
-    "orden_lectura": 161
+    "ts_lectura": "2026-12-18T00:32:11-05:00",
+    "orden_lectura": 162
   },
   {
     "codigo": "2027101",
@@ -7416,7 +7429,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "CLASE TEORICA",
         "profesores": "Brillyth Rohincen Ramirez Basurto",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -7550,7 +7563,7 @@
         "grupo": "(3) Grupo 3",
         "actividad": "CLASE TEORICA",
         "profesores": "Sandra Patricia Rodriguez Castañeda",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -7609,8 +7622,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:32-05:00",
-    "orden_lectura": 162
+    "ts_lectura": "2026-12-18T00:32:12-05:00",
+    "orden_lectura": 163
   },
   {
     "codigo": "2011183",
@@ -7626,7 +7639,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "CLASE TEORICA",
         "profesores": "Docente Ajuste Resto",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "2",
         "cupos_totales": "NA",
         "fecha": "",
         "duracion": "Semestral",
@@ -7634,8 +7647,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:33-05:00",
-    "orden_lectura": 163
+    "ts_lectura": "2026-12-18T00:32:14-05:00",
+    "orden_lectura": 164
   },
   {
     "codigo": "2026630",
@@ -7659,8 +7672,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:34-05:00",
-    "orden_lectura": 164
+    "ts_lectura": "2026-12-18T00:32:15-05:00",
+    "orden_lectura": 165
   },
   {
     "codigo": "2026631",
@@ -7684,8 +7697,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:36-05:00",
-    "orden_lectura": 165
+    "ts_lectura": "2026-12-18T00:32:16-05:00",
+    "orden_lectura": 166
   },
   {
     "codigo": "2028821",
@@ -7701,7 +7714,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "",
         "profesores": "Docente Ajuste Resto",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "5",
         "cupos_totales": "NA",
         "fecha": "",
         "duracion": "Semestral",
@@ -7709,8 +7722,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:37-05:00",
-    "orden_lectura": 166
+    "ts_lectura": "2026-12-18T00:32:18-05:00",
+    "orden_lectura": 167
   },
   {
     "codigo": "2028822",
@@ -7734,8 +7747,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:38-05:00",
-    "orden_lectura": 167
+    "ts_lectura": "2026-12-18T00:32:19-05:00",
+    "orden_lectura": 168
   },
   {
     "codigo": "2014269",
@@ -7759,8 +7772,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:40-05:00",
-    "orden_lectura": 168
+    "ts_lectura": "2026-12-18T00:32:20-05:00",
+    "orden_lectura": 169
   },
   {
     "codigo": "2011283",
@@ -7776,7 +7789,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "CLASE TEORICA",
         "profesores": "Docente Ajuste Resto",
-        "cupos_disponibles": "3",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "",
         "duracion": "Semestral",
@@ -7784,8 +7797,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:41-05:00",
-    "orden_lectura": 169
+    "ts_lectura": "2026-12-18T00:32:22-05:00",
+    "orden_lectura": 170
   },
   {
     "codigo": "2014290",
@@ -7809,8 +7822,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:42-05:00",
-    "orden_lectura": 170
+    "ts_lectura": "2026-12-18T00:32:23-05:00",
+    "orden_lectura": 171
   },
   {
     "codigo": "2023216",
@@ -7826,7 +7839,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "CLASE TEORICA",
         "profesores": "Jorge Enrique Garcia Farieta",
-        "cupos_disponibles": "8",
+        "cupos_disponibles": "9",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -7858,7 +7871,7 @@
         "grupo": "(2) Grupo 2",
         "actividad": "CLASE TEORICA",
         "profesores": "Eduard Alexis Larrañaga Rubio; DAVID FELIPE BAMBAGUE SICHACA",
-        "cupos_disponibles": "3",
+        "cupos_disponibles": "5",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -7887,8 +7900,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:43-05:00",
-    "orden_lectura": 171
+    "ts_lectura": "2026-12-18T00:32:24-05:00",
+    "orden_lectura": 172
   },
   {
     "codigo": "2025981",
@@ -7945,8 +7958,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:45-05:00",
-    "orden_lectura": 172
+    "ts_lectura": "2026-12-18T00:32:25-05:00",
+    "orden_lectura": 173
   },
   {
     "codigo": "2025053",
@@ -7962,7 +7975,7 @@
         "grupo": "(1) Grupo 1 - Clase Presencial",
         "actividad": "",
         "profesores": "Myeonjin yu",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -7994,7 +8007,7 @@
         "grupo": "(2) Grupo 2 - Clase Presencial",
         "actividad": "",
         "profesores": "Kim Yongbeom",
-        "cupos_disponibles": "12",
+        "cupos_disponibles": "13",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 17/12/2026",
         "duracion": "Semestral",
@@ -8023,8 +8036,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:46-05:00",
-    "orden_lectura": 173
+    "ts_lectura": "2026-12-18T00:32:27-05:00",
+    "orden_lectura": 174
   },
   {
     "codigo": "2029556",
@@ -8040,7 +8053,7 @@
         "grupo": "(1) Grupo 1 - Clase Presencial",
         "actividad": "",
         "profesores": "Zsoka Horvath",
-        "cupos_disponibles": "3",
+        "cupos_disponibles": "4",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -8069,8 +8082,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:47-05:00",
-    "orden_lectura": 174
+    "ts_lectura": "2026-12-18T00:32:28-05:00",
+    "orden_lectura": 175
   },
   {
     "codigo": "2025063",
@@ -8082,8 +8095,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:17:49-05:00",
-    "orden_lectura": 175
+    "ts_lectura": "2026-12-18T00:32:29-05:00",
+    "orden_lectura": 176
   },
   {
     "codigo": "2026987",
@@ -8095,8 +8108,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:17:50-05:00",
-    "orden_lectura": 176
+    "ts_lectura": "2026-12-18T00:32:31-05:00",
+    "orden_lectura": 177
   },
   {
     "codigo": "2029615",
@@ -8141,8 +8154,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:51-05:00",
-    "orden_lectura": 177
+    "ts_lectura": "2026-12-18T00:32:32-05:00",
+    "orden_lectura": 178
   },
   {
     "codigo": "2022630",
@@ -8154,8 +8167,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:17:52-05:00",
-    "orden_lectura": 178
+    "ts_lectura": "2026-12-18T00:32:33-05:00",
+    "orden_lectura": 179
   },
   {
     "codigo": "2022631",
@@ -8200,8 +8213,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:54-05:00",
-    "orden_lectura": 179
+    "ts_lectura": "2026-12-18T00:32:34-05:00",
+    "orden_lectura": 180
   },
   {
     "codigo": "2021471",
@@ -8246,8 +8259,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:55-05:00",
-    "orden_lectura": 180
+    "ts_lectura": "2026-12-18T00:32:36-05:00",
+    "orden_lectura": 181
   },
   {
     "codigo": "2021472",
@@ -8292,8 +8305,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:56-05:00",
-    "orden_lectura": 181
+    "ts_lectura": "2026-12-18T00:32:37-05:00",
+    "orden_lectura": 182
   },
   {
     "codigo": "2021473",
@@ -8338,8 +8351,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:17:57-05:00",
-    "orden_lectura": 182
+    "ts_lectura": "2026-12-18T00:32:39-05:00",
+    "orden_lectura": 183
   },
   {
     "codigo": "2017949",
@@ -8351,8 +8364,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:17:59-05:00",
-    "orden_lectura": 183
+    "ts_lectura": "2026-12-18T00:32:40-05:00",
+    "orden_lectura": 184
   },
   {
     "codigo": "2029790",
@@ -8387,8 +8400,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:00-05:00",
-    "orden_lectura": 184
+    "ts_lectura": "2026-12-18T00:32:41-05:00",
+    "orden_lectura": 185
   },
   {
     "codigo": "2023919",
@@ -8423,8 +8436,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:02-05:00",
-    "orden_lectura": 185
+    "ts_lectura": "2026-12-18T00:32:42-05:00",
+    "orden_lectura": 186
   },
   {
     "codigo": "2029046",
@@ -8440,7 +8453,7 @@
         "grupo": "(1) Grupo 1 - Clase Remota - Sede Bogotá",
         "actividad": "CLASE TEORICA",
         "profesores": "Maria Clemencia Del Pilar Castro Vergara; Sebastian Cuellar Sarmiento; Claudia Patricia Sierra Pardo",
-        "cupos_disponibles": "4",
+        "cupos_disponibles": "19",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -8462,7 +8475,7 @@
         "grupo": "(2) Grupo 2 - Clase Remota - Sede Manizales",
         "actividad": "CLASE TEORICA",
         "profesores": "Jorge Hernan Arbelaez Pareja",
-        "cupos_disponibles": "27",
+        "cupos_disponibles": "30",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -8503,8 +8516,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:03-05:00",
-    "orden_lectura": 186
+    "ts_lectura": "2026-12-18T00:32:44-05:00",
+    "orden_lectura": 187
   },
   {
     "codigo": "2028036",
@@ -8520,7 +8533,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "CLASE TEORICA",
         "profesores": "WILLIAM CHAVARRO ROJAS",
-        "cupos_disponibles": "2",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -8549,8 +8562,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:04-05:00",
-    "orden_lectura": 187
+    "ts_lectura": "2026-12-18T00:32:45-05:00",
+    "orden_lectura": 188
   },
   {
     "codigo": "2027041",
@@ -8566,7 +8579,7 @@
         "grupo": "(1) Grupo 1 (La esquizofrenia:del trastorno a la estructura)",
         "actividad": "CLASE TEORICA",
         "profesores": "Gloria Gomez",
-        "cupos_disponibles": "6",
+        "cupos_disponibles": "7",
         "cupos_totales": "NA",
         "fecha": "24/08/2026 - 17/12/2026",
         "duracion": "Semestral",
@@ -8585,8 +8598,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:05-05:00",
-    "orden_lectura": 188
+    "ts_lectura": "2026-12-18T00:32:47-05:00",
+    "orden_lectura": 189
   },
   {
     "codigo": "2027253",
@@ -8602,7 +8615,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "CLASE PRACTICA",
         "profesores": "Oscar Gutierrez",
-        "cupos_disponibles": "2",
+        "cupos_disponibles": "3",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -8631,8 +8644,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:07-05:00",
-    "orden_lectura": 189
+    "ts_lectura": "2026-12-18T00:32:48-05:00",
+    "orden_lectura": 190
   },
   {
     "codigo": "2030045",
@@ -8648,7 +8661,7 @@
         "grupo": "(1) Grupo 1 - Presencial",
         "actividad": "CLASE TEORICA",
         "profesores": "SANDRA PATRICIA DAZA CAICEDO",
-        "cupos_disponibles": "17",
+        "cupos_disponibles": "16",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -8667,8 +8680,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:08-05:00",
-    "orden_lectura": 190
+    "ts_lectura": "2026-12-18T00:32:50-05:00",
+    "orden_lectura": 191
   },
   {
     "codigo": "2026611",
@@ -8703,8 +8716,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:09-05:00",
-    "orden_lectura": 191
+    "ts_lectura": "2026-12-18T00:32:51-05:00",
+    "orden_lectura": 192
   },
   {
     "codigo": "2024401",
@@ -8716,8 +8729,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:18:11-05:00",
-    "orden_lectura": 192
+    "ts_lectura": "2026-12-18T00:32:52-05:00",
+    "orden_lectura": 193
   },
   {
     "codigo": "2029696",
@@ -8762,8 +8775,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:12-05:00",
-    "orden_lectura": 193
+    "ts_lectura": "2026-12-18T00:32:54-05:00",
+    "orden_lectura": 194
   },
   {
     "codigo": "2028840",
@@ -8779,7 +8792,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "",
         "profesores": "Diana Yazmin Valbuena Torres",
-        "cupos_disponibles": "1",
+        "cupos_disponibles": "0",
         "cupos_totales": "NA",
         "fecha": "24/08/2026 - 17/12/2026",
         "duracion": "Semestral",
@@ -8840,8 +8853,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:13-05:00",
-    "orden_lectura": 194
+    "ts_lectura": "2026-12-18T00:32:55-05:00",
+    "orden_lectura": 195
   },
   {
     "codigo": "2029557",
@@ -8857,7 +8870,7 @@
         "grupo": "(1) Grupo 1 - Clase Presencial",
         "actividad": "",
         "profesores": "Zsoka Horvath",
-        "cupos_disponibles": "2",
+        "cupos_disponibles": "3",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -8886,8 +8899,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:15-05:00",
-    "orden_lectura": 195
+    "ts_lectura": "2026-12-18T00:32:56-05:00",
+    "orden_lectura": 196
   },
   {
     "codigo": "2029844",
@@ -8932,8 +8945,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:16-05:00",
-    "orden_lectura": 196
+    "ts_lectura": "2026-12-18T00:32:58-05:00",
+    "orden_lectura": 197
   },
   {
     "codigo": "2023240",
@@ -8978,8 +8991,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:17-05:00",
-    "orden_lectura": 197
+    "ts_lectura": "2026-12-18T00:32:59-05:00",
+    "orden_lectura": 198
   },
   {
     "codigo": "2029611",
@@ -9024,8 +9037,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:19-05:00",
-    "orden_lectura": 198
+    "ts_lectura": "2026-12-18T00:33:00-05:00",
+    "orden_lectura": 199
   },
   {
     "codigo": "2023241",
@@ -9070,8 +9083,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:20-05:00",
-    "orden_lectura": 199
+    "ts_lectura": "2026-12-18T00:33:01-05:00",
+    "orden_lectura": 200
   },
   {
     "codigo": "2016253",
@@ -9116,8 +9129,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:22-05:00",
-    "orden_lectura": 200
+    "ts_lectura": "2026-12-18T00:33:03-05:00",
+    "orden_lectura": 201
   },
   {
     "codigo": "2022221",
@@ -9133,7 +9146,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "CLASE TEORICA",
         "profesores": "Juan Diego Antonio Pablo Caicedo Gonzalez",
-        "cupos_disponibles": "31",
+        "cupos_disponibles": "34",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -9152,8 +9165,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:23-05:00",
-    "orden_lectura": 201
+    "ts_lectura": "2026-12-18T00:33:04-05:00",
+    "orden_lectura": 202
   },
   {
     "codigo": "2023218",
@@ -9165,8 +9178,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:18:24-05:00",
-    "orden_lectura": 202
+    "ts_lectura": "2026-12-18T00:33:05-05:00",
+    "orden_lectura": 203
   },
   {
     "codigo": "2027191",
@@ -9182,7 +9195,7 @@
         "grupo": "(1) Grupo 1 (2026-2S)",
         "actividad": "",
         "profesores": "MIGUEL ANTONIO MORÓN CAMPOS",
-        "cupos_disponibles": "3",
+        "cupos_disponibles": "4",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 17/12/2026",
         "duracion": "Semestral",
@@ -9201,8 +9214,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:25-05:00",
-    "orden_lectura": 203
+    "ts_lectura": "2026-12-18T00:33:06-05:00",
+    "orden_lectura": 204
   },
   {
     "codigo": "2020922",
@@ -9214,8 +9227,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:18:27-05:00",
-    "orden_lectura": 204
+    "ts_lectura": "2026-12-18T00:33:08-05:00",
+    "orden_lectura": 205
   },
   {
     "codigo": "2020933",
@@ -9227,8 +9240,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:18:28-05:00",
-    "orden_lectura": 205
+    "ts_lectura": "2026-12-18T00:33:10-05:00",
+    "orden_lectura": 206
   },
   {
     "codigo": "2025828",
@@ -9240,8 +9253,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:18:30-05:00",
-    "orden_lectura": 206
+    "ts_lectura": "2026-12-18T00:33:11-05:00",
+    "orden_lectura": 207
   },
   {
     "codigo": "2025703",
@@ -9276,8 +9289,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:31-05:00",
-    "orden_lectura": 207
+    "ts_lectura": "2026-12-18T00:33:12-05:00",
+    "orden_lectura": 208
   },
   {
     "codigo": "2018622",
@@ -9289,8 +9302,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:18:32-05:00",
-    "orden_lectura": 208
+    "ts_lectura": "2026-12-18T00:33:14-05:00",
+    "orden_lectura": 209
   },
   {
     "codigo": "2018623",
@@ -9302,8 +9315,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:18:33-05:00",
-    "orden_lectura": 209
+    "ts_lectura": "2026-12-18T00:33:16-05:00",
+    "orden_lectura": 210
   },
   {
     "codigo": "2022225",
@@ -9319,7 +9332,7 @@
         "grupo": "(1) Grupo 1 - Clase Presencial",
         "actividad": "CLASE TEORICA",
         "profesores": "Ricardo Montezuma Enriquez",
-        "cupos_disponibles": "8",
+        "cupos_disponibles": "9",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -9338,8 +9351,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:35-05:00",
-    "orden_lectura": 210
+    "ts_lectura": "2026-12-18T00:33:17-05:00",
+    "orden_lectura": 211
   },
   {
     "codigo": "2026688",
@@ -9355,7 +9368,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "",
         "profesores": "Fabian Rodolfo Acosta Sanchez",
-        "cupos_disponibles": "2",
+        "cupos_disponibles": "3",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -9384,8 +9397,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:36-05:00",
-    "orden_lectura": 211
+    "ts_lectura": "2026-12-18T00:33:18-05:00",
+    "orden_lectura": 212
   },
   {
     "codigo": "2024006",
@@ -9420,8 +9433,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:37-05:00",
-    "orden_lectura": 212
+    "ts_lectura": "2026-12-18T00:33:19-05:00",
+    "orden_lectura": 213
   },
   {
     "codigo": "2028610",
@@ -9433,8 +9446,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:18:39-05:00",
-    "orden_lectura": 213
+    "ts_lectura": "2026-12-18T00:33:21-05:00",
+    "orden_lectura": 214
   },
   {
     "codigo": "2027394",
@@ -9446,8 +9459,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:18:40-05:00",
-    "orden_lectura": 214
+    "ts_lectura": "2026-12-18T00:33:23-05:00",
+    "orden_lectura": 215
   },
   {
     "codigo": "2024994",
@@ -9482,8 +9495,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:41-05:00",
-    "orden_lectura": 215
+    "ts_lectura": "2026-12-18T00:33:24-05:00",
+    "orden_lectura": 216
   },
   {
     "codigo": "2022229",
@@ -9495,8 +9508,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:18:43-05:00",
-    "orden_lectura": 216
+    "ts_lectura": "2026-12-18T00:33:25-05:00",
+    "orden_lectura": 217
   },
   {
     "codigo": "2024221",
@@ -9512,7 +9525,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "CLASE TEORICA",
         "profesores": "ISAAC QUILCUE PUMBA",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "24/08/2026 - 17/12/2026",
         "duracion": "Semestral",
@@ -9531,8 +9544,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:44-05:00",
-    "orden_lectura": 217
+    "ts_lectura": "2026-12-18T00:33:26-05:00",
+    "orden_lectura": 218
   },
   {
     "codigo": "2028288",
@@ -9567,8 +9580,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:45-05:00",
-    "orden_lectura": 218
+    "ts_lectura": "2026-12-18T00:33:28-05:00",
+    "orden_lectura": 219
   },
   {
     "codigo": "2023217",
@@ -9584,7 +9597,7 @@
         "grupo": "(1) Grupo 01",
         "actividad": "",
         "profesores": "Benjamin Calvo Mozo; DANIEL ALEXDY TORRES BALLESTEROS",
-        "cupos_disponibles": "2",
+        "cupos_disponibles": "4",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -9613,8 +9626,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:47-05:00",
-    "orden_lectura": 219
+    "ts_lectura": "2026-12-18T00:33:29-05:00",
+    "orden_lectura": 220
   },
   {
     "codigo": "2029650",
@@ -9630,7 +9643,7 @@
         "grupo": "(1) Grupo 1 - Clase presencial",
         "actividad": "CLASE TEORICA",
         "profesores": "CLAUDIA MARINA MUÑOZ DIAZ",
-        "cupos_disponibles": "8",
+        "cupos_disponibles": "9",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -9649,8 +9662,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:48-05:00",
-    "orden_lectura": 220
+    "ts_lectura": "2026-12-18T00:33:30-05:00",
+    "orden_lectura": 221
   },
   {
     "codigo": "2021118",
@@ -9662,8 +9675,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:18:49-05:00",
-    "orden_lectura": 221
+    "ts_lectura": "2026-12-18T00:33:32-05:00",
+    "orden_lectura": 222
   },
   {
     "codigo": "2028465",
@@ -9679,7 +9692,7 @@
         "grupo": "(1) Grupo 1 - Clase Presencial - Sede Bogotá",
         "actividad": "CLASE TEORICA",
         "profesores": "Egberto Bermudez Cujar",
-        "cupos_disponibles": "104",
+        "cupos_disponibles": "105",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 17/12/2026",
         "duracion": "Semestral",
@@ -9698,8 +9711,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:51-05:00",
-    "orden_lectura": 222
+    "ts_lectura": "2026-12-18T00:33:33-05:00",
+    "orden_lectura": 223
   },
   {
     "codigo": "2021160",
@@ -9715,7 +9728,7 @@
         "grupo": "(1) Grupo 1 - Clase Remota - Sede Bogotá",
         "actividad": "CLASE TEORICA",
         "profesores": "Jairo Alexis Rodriguez Lopez",
-        "cupos_disponibles": "5",
+        "cupos_disponibles": "4",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -9744,8 +9757,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:52-05:00",
-    "orden_lectura": 223
+    "ts_lectura": "2026-12-18T00:33:35-05:00",
+    "orden_lectura": 224
   },
   {
     "codigo": "2026444",
@@ -9757,8 +9770,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:18:53-05:00",
-    "orden_lectura": 224
+    "ts_lectura": "2026-12-18T00:33:36-05:00",
+    "orden_lectura": 225
   },
   {
     "codigo": "2029315",
@@ -9770,8 +9783,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:18:55-05:00",
-    "orden_lectura": 225
+    "ts_lectura": "2026-12-18T00:33:37-05:00",
+    "orden_lectura": 226
   },
   {
     "codigo": "2029728",
@@ -9806,8 +9819,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:56-05:00",
-    "orden_lectura": 226
+    "ts_lectura": "2026-12-18T00:33:39-05:00",
+    "orden_lectura": 227
   },
   {
     "codigo": "2025665",
@@ -9842,8 +9855,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:57-05:00",
-    "orden_lectura": 227
+    "ts_lectura": "2026-12-18T00:33:40-05:00",
+    "orden_lectura": 228
   },
   {
     "codigo": "2029896",
@@ -9859,7 +9872,7 @@
         "grupo": "(1) GRUPO 1",
         "actividad": "CLASE TEORICA",
         "profesores": "No informado",
-        "cupos_disponibles": "21",
+        "cupos_disponibles": "22",
         "cupos_totales": "NA",
         "fecha": "",
         "duracion": "Semestral",
@@ -9867,8 +9880,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-11-21T02:18:59-05:00",
-    "orden_lectura": 228
+    "ts_lectura": "2026-12-18T00:33:42-05:00",
+    "orden_lectura": 229
   },
   {
     "codigo": "2019869",
@@ -9884,7 +9897,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "",
         "profesores": "Ivan Dario Serrano Arrieta",
-        "cupos_disponibles": "1",
+        "cupos_disponibles": "2",
         "cupos_totales": "NA",
         "fecha": "24/08/2026 - 17/12/2026",
         "duracion": "Semestral",
@@ -9913,8 +9926,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:00-05:00",
-    "orden_lectura": 229
+    "ts_lectura": "2026-12-18T00:33:43-05:00",
+    "orden_lectura": 230
   },
   {
     "codigo": "2021478",
@@ -9959,8 +9972,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:01-05:00",
-    "orden_lectura": 230
+    "ts_lectura": "2026-12-18T00:33:44-05:00",
+    "orden_lectura": 231
   },
   {
     "codigo": "2021479",
@@ -10005,8 +10018,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:03-05:00",
-    "orden_lectura": 231
+    "ts_lectura": "2026-12-18T00:33:46-05:00",
+    "orden_lectura": 232
   },
   {
     "codigo": "2021480",
@@ -10022,7 +10035,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "CLASE TEORICA",
         "profesores": "No informado",
-        "cupos_disponibles": "4",
+        "cupos_disponibles": "5",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -10051,8 +10064,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:04-05:00",
-    "orden_lectura": 232
+    "ts_lectura": "2026-12-18T00:33:47-05:00",
+    "orden_lectura": 233
   },
   {
     "codigo": "2026065",
@@ -10068,7 +10081,7 @@
         "grupo": "(1) Grupo 1",
         "actividad": "CLASE TEORICA",
         "profesores": "Laura Vivian Gutierrez Perez",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -10199,8 +10212,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:05-05:00",
-    "orden_lectura": 233
+    "ts_lectura": "2026-12-18T00:33:48-05:00",
+    "orden_lectura": 234
   },
   {
     "codigo": "2027119",
@@ -10288,7 +10301,7 @@
         "grupo": "(2) Grupo 2",
         "actividad": "",
         "profesores": "JANIO VASCONCELOS PEREIRA",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -10347,8 +10360,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:07-05:00",
-    "orden_lectura": 234
+    "ts_lectura": "2026-12-18T00:33:50-05:00",
+    "orden_lectura": 235
   },
   {
     "codigo": "2029561",
@@ -10363,17 +10376,17 @@
       {
         "grupo": "(1) Grupo 1 - Ing. Agronómica",
         "actividad": "CLASE TEORICA",
-        "profesores": "Liliana Carolina Castillo Villamor",
-        "cupos_disponibles": "4",
+        "profesores": "Eulises Torres; Liliana Carolina Castillo Villamor",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
         "jornada": "DIURNO",
         "sesiones": [
           {
-            "dia": "SÁBADO",
-            "hora_inicio": "07:00",
-            "hora_fin": "09:00",
+            "dia": "DOMINGO",
+            "hora_inicio": "08:00",
+            "hora_fin": "10:00",
             "salon": "",
             "salon_nombre": "",
             "edificio": "",
@@ -10386,7 +10399,7 @@
         "grupo": "(10) Grupo 10 - Ingeniería Química",
         "actividad": "CLASE TEORICA",
         "profesores": "Cesar Augusto Sanchez Correa",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "5",
         "cupos_totales": "NA",
         "fecha": "",
         "duracion": "Semestral",
@@ -10397,7 +10410,7 @@
         "grupo": "(11) Grupo 11 - Ingeniería Química",
         "actividad": "CLASE TEORICA",
         "profesores": "Oscar Yesid Suarez Palacios",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "5",
         "cupos_totales": "NA",
         "fecha": "",
         "duracion": "Semestral",
@@ -10408,12 +10421,56 @@
         "grupo": "(12) Grupo 12 - Ingeniería Química",
         "actividad": "CLASE TEORICA",
         "profesores": "Gustavo Adolfo Orozco Alvarado",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "5",
         "cupos_totales": "NA",
         "fecha": "",
         "duracion": "Semestral",
         "jornada": "DIURNO",
         "sesiones": []
+      },
+      {
+        "grupo": "(13) Grupo 13 - Ingeniería de Sistemas y Computación",
+        "actividad": "CLASE TEORICA",
+        "profesores": "Gloria Ines Beltran Calvo",
+        "cupos_disponibles": "4",
+        "cupos_totales": "NA",
+        "fecha": "28/08/2026 - 16/12/2026",
+        "duracion": "Semestral",
+        "jornada": "DIURNO",
+        "sesiones": [
+          {
+            "dia": "SÁBADO",
+            "hora_inicio": "07:00",
+            "hora_fin": "08:00",
+            "salon": "EXT-BOG",
+            "salon_nombre": "NO NECESITA SALON",
+            "edificio": "ESPACIOS EXTERNOS DE LA UNIVERSIDAD",
+            "tipo_espacio": "SALON",
+            "lugar_raw": "NO NECESITA SALON. EXT-BOG. ESPACIOS EXTERNOS DE LA UNIVERSIDAD. SALON."
+          }
+        ]
+      },
+      {
+        "grupo": "(14) Grupo 14 - Ingeniería Mecatronica",
+        "actividad": "CLASE TEORICA",
+        "profesores": "Adriana Fernanda Sierra Alarcon",
+        "cupos_disponibles": "0",
+        "cupos_totales": "NA",
+        "fecha": "27/08/2026 - 16/12/2026",
+        "duracion": "Semestral",
+        "jornada": "DIURNO",
+        "sesiones": [
+          {
+            "dia": "SÁBADO",
+            "hora_inicio": "09:00",
+            "hora_fin": "11:00",
+            "salon": "",
+            "salon_nombre": "",
+            "edificio": "",
+            "tipo_espacio": "",
+            "lugar_raw": ""
+          }
+        ]
       },
       {
         "grupo": "(2) Grupo 2 - Ingeniería Química",
@@ -10441,7 +10498,7 @@
         "grupo": "(3) Grupo 3 - Ingenieria Química",
         "actividad": "CLASE TEORICA",
         "profesores": "Hugo Ricardo Zea Ramirez",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "4",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -10463,7 +10520,7 @@
         "grupo": "(4) Grupo 4 - Odontología",
         "actividad": "CLASE TEORICA",
         "profesores": "Claudia Milena Rincon Bermudez",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "5",
         "cupos_totales": "NA",
         "fecha": "",
         "duracion": "Semestral",
@@ -10474,7 +10531,7 @@
         "grupo": "(6) Grupo 6 - Odontología",
         "actividad": "CLASE TEORICA",
         "profesores": "Diego Sabogal Rojas",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "5",
         "cupos_totales": "NA",
         "fecha": "",
         "duracion": "Semestral",
@@ -10485,7 +10542,7 @@
         "grupo": "(7) Grupo 7 - Odontología",
         "actividad": "CLASE TEORICA",
         "profesores": "Sandra Lucia Patiño Niño",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "5",
         "cupos_totales": "NA",
         "fecha": "",
         "duracion": "Semestral",
@@ -10496,7 +10553,7 @@
         "grupo": "(8) Grupo 8 - Ingenieria Química",
         "actividad": "CLASE TEORICA",
         "profesores": "Alvaro Orjuela Londono",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "5",
         "cupos_totales": "NA",
         "fecha": "",
         "duracion": "Semestral",
@@ -10526,8 +10583,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:08-05:00",
-    "orden_lectura": 235
+    "ts_lectura": "2026-12-18T00:33:51-05:00",
+    "orden_lectura": 236
   },
   {
     "codigo": "2029562",
@@ -10543,7 +10600,7 @@
         "grupo": "(2) Grupo 2 - Ingeniería Química",
         "actividad": "CLASE TEORICA",
         "profesores": "Juan Hernando Reyes Pacheco",
-        "cupos_disponibles": "1",
+        "cupos_disponibles": "0",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -10562,8 +10619,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:09-05:00",
-    "orden_lectura": 236
+    "ts_lectura": "2026-12-18T00:33:52-05:00",
+    "orden_lectura": 237
   },
   {
     "codigo": "2016762",
@@ -10645,7 +10702,7 @@
         "grupo": "(12) Grupo 12",
         "actividad": "CLASE TEORICA",
         "profesores": "Francisco Javier Amortegui Gil",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "4",
         "cupos_totales": "NA",
         "fecha": "28/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -10655,6 +10712,28 @@
             "dia": "SÁBADO",
             "hora_inicio": "09:00",
             "hora_fin": "10:00",
+            "salon": "EXT-BOG",
+            "salon_nombre": "NO NECESITA SALON",
+            "edificio": "ESPACIOS EXTERNOS DE LA UNIVERSIDAD",
+            "tipo_espacio": "SALON",
+            "lugar_raw": "NO NECESITA SALON. EXT-BOG. ESPACIOS EXTERNOS DE LA UNIVERSIDAD. SALON."
+          }
+        ]
+      },
+      {
+        "grupo": "(13) Grupo 13",
+        "actividad": "CLASE TEORICA",
+        "profesores": "Juan Edilberto Rincon Pardo",
+        "cupos_disponibles": "4",
+        "cupos_totales": "NA",
+        "fecha": "28/08/2026 - 16/12/2026",
+        "duracion": "Semestral",
+        "jornada": "DIURNO",
+        "sesiones": [
+          {
+            "dia": "SÁBADO",
+            "hora_inicio": "08:00",
+            "hora_fin": "09:00",
             "salon": "EXT-BOG",
             "salon_nombre": "NO NECESITA SALON",
             "edificio": "ESPACIOS EXTERNOS DE LA UNIVERSIDAD",
@@ -10840,8 +10919,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:11-05:00",
-    "orden_lectura": 237
+    "ts_lectura": "2026-12-18T00:33:54-05:00",
+    "orden_lectura": 238
   },
   {
     "codigo": "2016763",
@@ -10901,7 +10980,7 @@
         "grupo": "(11) Grupo 11",
         "actividad": "CLASE TEORICA",
         "profesores": "Nestor Algecira Enciso",
-        "cupos_disponibles": "2",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "28/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -11055,7 +11134,7 @@
         "grupo": "(18) Grupo 18",
         "actividad": "CLASE TEORICA",
         "profesores": "Sergio Raul Rivera Rodriguez",
-        "cupos_disponibles": "4",
+        "cupos_disponibles": "3",
         "cupos_totales": "NA",
         "fecha": "28/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -11099,7 +11178,7 @@
         "grupo": "(2) Grupo 2",
         "actividad": "CLASE TEORICA",
         "profesores": "Julio Cesar Cañon Rodriguez",
-        "cupos_disponibles": "3",
+        "cupos_disponibles": "4",
         "cupos_totales": "NA",
         "fecha": "28/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -11165,7 +11244,7 @@
         "grupo": "(22) Grupo 22",
         "actividad": "CLASE TEORICA",
         "profesores": "CAMILO RIOS FRESNEDA",
-        "cupos_disponibles": "2",
+        "cupos_disponibles": "3",
         "cupos_totales": "NA",
         "fecha": "28/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -11231,7 +11310,7 @@
         "grupo": "(25) Grupo 25",
         "actividad": "CLASE TEORICA",
         "profesores": "Carlos Julio Lozano Piedrahita",
-        "cupos_disponibles": "4",
+        "cupos_disponibles": "2",
         "cupos_totales": "NA",
         "fecha": "28/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -11429,7 +11508,7 @@
         "grupo": "(33) Grupo 33",
         "actividad": "CLASE TEORICA",
         "profesores": "Luis Miguel Serrano Bermudez",
-        "cupos_disponibles": "5",
+        "cupos_disponibles": "4",
         "cupos_totales": "NA",
         "fecha": "28/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -11473,7 +11552,7 @@
         "grupo": "(35) Grupo 35",
         "actividad": "CLASE TEORICA",
         "profesores": "Sandra Milena Tellez Gutierrez",
-        "cupos_disponibles": "5",
+        "cupos_disponibles": "4",
         "cupos_totales": "NA",
         "fecha": "28/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -11539,7 +11618,29 @@
         "grupo": "(38) Grupo 38",
         "actividad": "CLASE TEORICA",
         "profesores": "Luis Eduardo Gallego Vega",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "5",
+        "cupos_totales": "NA",
+        "fecha": "28/08/2026 - 16/12/2026",
+        "duracion": "Semestral",
+        "jornada": "DIURNO",
+        "sesiones": [
+          {
+            "dia": "SÁBADO",
+            "hora_inicio": "08:00",
+            "hora_fin": "09:00",
+            "salon": "EXT-BOG",
+            "salon_nombre": "NO NECESITA SALON",
+            "edificio": "ESPACIOS EXTERNOS DE LA UNIVERSIDAD",
+            "tipo_espacio": "SALON",
+            "lugar_raw": "NO NECESITA SALON. EXT-BOG. ESPACIOS EXTERNOS DE LA UNIVERSIDAD. SALON."
+          }
+        ]
+      },
+      {
+        "grupo": "(39) Grupo 39",
+        "actividad": "CLASE TEORICA",
+        "profesores": "Carlos Alberto Narvaez Tovar",
+        "cupos_disponibles": "5",
         "cupos_totales": "NA",
         "fecha": "28/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -11571,6 +11672,72 @@
             "dia": "SÁBADO",
             "hora_inicio": "08:00",
             "hora_fin": "09:00",
+            "salon": "EXT-BOG",
+            "salon_nombre": "NO NECESITA SALON",
+            "edificio": "ESPACIOS EXTERNOS DE LA UNIVERSIDAD",
+            "tipo_espacio": "SALON",
+            "lugar_raw": "NO NECESITA SALON. EXT-BOG. ESPACIOS EXTERNOS DE LA UNIVERSIDAD. SALON."
+          }
+        ]
+      },
+      {
+        "grupo": "(40) Grupo 40",
+        "actividad": "CLASE TEORICA",
+        "profesores": "Gerardo Rodriguez Nino",
+        "cupos_disponibles": "4",
+        "cupos_totales": "NA",
+        "fecha": "28/08/2026 - 16/12/2026",
+        "duracion": "Semestral",
+        "jornada": "DIURNO",
+        "sesiones": [
+          {
+            "dia": "SÁBADO",
+            "hora_inicio": "07:00",
+            "hora_fin": "08:00",
+            "salon": "EXT-BOG",
+            "salon_nombre": "NO NECESITA SALON",
+            "edificio": "ESPACIOS EXTERNOS DE LA UNIVERSIDAD",
+            "tipo_espacio": "SALON",
+            "lugar_raw": "NO NECESITA SALON. EXT-BOG. ESPACIOS EXTERNOS DE LA UNIVERSIDAD. SALON."
+          }
+        ]
+      },
+      {
+        "grupo": "(41) Grupo 41",
+        "actividad": "CLASE TEORICA",
+        "profesores": "Luis Miguel Mendez Moreno",
+        "cupos_disponibles": "4",
+        "cupos_totales": "NA",
+        "fecha": "28/08/2026 - 16/12/2026",
+        "duracion": "Semestral",
+        "jornada": "DIURNO",
+        "sesiones": [
+          {
+            "dia": "SÁBADO",
+            "hora_inicio": "07:00",
+            "hora_fin": "08:00",
+            "salon": "EXT-BOG",
+            "salon_nombre": "NO NECESITA SALON",
+            "edificio": "ESPACIOS EXTERNOS DE LA UNIVERSIDAD",
+            "tipo_espacio": "SALON",
+            "lugar_raw": "NO NECESITA SALON. EXT-BOG. ESPACIOS EXTERNOS DE LA UNIVERSIDAD. SALON."
+          }
+        ]
+      },
+      {
+        "grupo": "(42) Grupo 42",
+        "actividad": "CLASE TEORICA",
+        "profesores": "Ricardo Emiro Ramirez Heredia",
+        "cupos_disponibles": "3",
+        "cupos_totales": "NA",
+        "fecha": "28/08/2026 - 16/12/2026",
+        "duracion": "Semestral",
+        "jornada": "DIURNO",
+        "sesiones": [
+          {
+            "dia": "SÁBADO",
+            "hora_inicio": "07:00",
+            "hora_fin": "08:00",
             "salon": "EXT-BOG",
             "salon_nombre": "NO NECESITA SALON",
             "edificio": "ESPACIOS EXTERNOS DE LA UNIVERSIDAD",
@@ -11627,7 +11794,7 @@
         "grupo": "(7) Grupo 7",
         "actividad": "CLASE TEORICA",
         "profesores": "Alvaro Orjuela Londono",
-        "cupos_disponibles": "3",
+        "cupos_disponibles": "2",
         "cupos_totales": "NA",
         "fecha": "28/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -11690,8 +11857,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:13-05:00",
-    "orden_lectura": 238
+    "ts_lectura": "2026-12-18T00:33:56-05:00",
+    "orden_lectura": 239
   },
   {
     "codigo": "2022240",
@@ -11726,8 +11893,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:14-05:00",
-    "orden_lectura": 239
+    "ts_lectura": "2026-12-18T00:33:57-05:00",
+    "orden_lectura": 240
   },
   {
     "codigo": "2024008",
@@ -11762,8 +11929,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:16-05:00",
-    "orden_lectura": 240
+    "ts_lectura": "2026-12-18T00:33:58-05:00",
+    "orden_lectura": 241
   },
   {
     "codigo": "2021483",
@@ -11779,7 +11946,7 @@
         "grupo": "(1) Grupo 1 (2021483)",
         "actividad": "CLASE TEORICA",
         "profesores": "Beatriz Eugenia Ramos Gonzalez",
-        "cupos_disponibles": "3",
+        "cupos_disponibles": "5",
         "cupos_totales": "NA",
         "fecha": "24/08/2026 - 17/12/2026",
         "duracion": "Semestral",
@@ -11798,8 +11965,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:17-05:00",
-    "orden_lectura": 241
+    "ts_lectura": "2026-12-18T00:33:59-05:00",
+    "orden_lectura": 242
   },
   {
     "codigo": "2021485",
@@ -11834,8 +12001,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:18-05:00",
-    "orden_lectura": 242
+    "ts_lectura": "2026-12-18T00:34:01-05:00",
+    "orden_lectura": 243
   },
   {
     "codigo": "2029382",
@@ -11851,7 +12018,7 @@
         "grupo": "(1) GRUPO 1",
         "actividad": "CLASE TEORICA",
         "profesores": "Maria Teresa Pinto Ocampo",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "24/08/2026 - 17/12/2026",
         "duracion": "Semestral",
@@ -11870,8 +12037,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:20-05:00",
-    "orden_lectura": 243
+    "ts_lectura": "2026-12-18T00:34:02-05:00",
+    "orden_lectura": 244
   },
   {
     "codigo": "2025691",
@@ -11887,7 +12054,7 @@
         "grupo": "(1) Grupo 1 - Clase presencial",
         "actividad": "CLASE TEORICA",
         "profesores": "Oscar Andres Lizarazo Cortes",
-        "cupos_disponibles": "10",
+        "cupos_disponibles": "11",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 17/12/2026",
         "duracion": "Semestral",
@@ -11906,8 +12073,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:21-05:00",
-    "orden_lectura": 244
+    "ts_lectura": "2026-12-18T00:34:04-05:00",
+    "orden_lectura": 245
   },
   {
     "codigo": "2025419",
@@ -11919,8 +12086,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:19:22-05:00",
-    "orden_lectura": 245
+    "ts_lectura": "2026-12-18T00:34:05-05:00",
+    "orden_lectura": 246
   },
   {
     "codigo": "2029856",
@@ -11936,7 +12103,7 @@
         "grupo": "(1) Grupo 1 - Clase Presencial",
         "actividad": "CLASE TEORICA",
         "profesores": "Sara Eloisa Del Castillo Matamoros",
-        "cupos_disponibles": "4",
+        "cupos_disponibles": "6",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -11955,8 +12122,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:23-05:00",
-    "orden_lectura": 246
+    "ts_lectura": "2026-12-18T00:34:06-05:00",
+    "orden_lectura": 247
   },
   {
     "codigo": "1000152-B",
@@ -11968,8 +12135,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:19:25-05:00",
-    "orden_lectura": 247
+    "ts_lectura": "2026-12-18T00:34:07-05:00",
+    "orden_lectura": 248
   },
   {
     "codigo": "2029777",
@@ -11981,8 +12148,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:19:26-05:00",
-    "orden_lectura": 248
+    "ts_lectura": "2026-12-18T00:34:09-05:00",
+    "orden_lectura": 249
   },
   {
     "codigo": "2029778",
@@ -12027,8 +12194,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:27-05:00",
-    "orden_lectura": 249
+    "ts_lectura": "2026-12-18T00:34:10-05:00",
+    "orden_lectura": 250
   },
   {
     "codigo": "2029414",
@@ -12040,8 +12207,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:19:28-05:00",
-    "orden_lectura": 250
+    "ts_lectura": "2026-12-18T00:34:12-05:00",
+    "orden_lectura": 251
   },
   {
     "codigo": "2029281",
@@ -12076,8 +12243,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:30-05:00",
-    "orden_lectura": 251
+    "ts_lectura": "2026-12-18T00:34:13-05:00",
+    "orden_lectura": 252
   },
   {
     "codigo": "2026834",
@@ -12112,8 +12279,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:31-05:00",
-    "orden_lectura": 252
+    "ts_lectura": "2026-12-18T00:34:14-05:00",
+    "orden_lectura": 253
   },
   {
     "codigo": "2028300",
@@ -12148,8 +12315,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:32-05:00",
-    "orden_lectura": 253
+    "ts_lectura": "2026-12-18T00:34:16-05:00",
+    "orden_lectura": 254
   },
   {
     "codigo": "2024124",
@@ -12165,7 +12332,7 @@
         "grupo": "(1) Grupo 1 - Clase presencial",
         "actividad": "CLASE TEORICA",
         "profesores": "Juan Diego Antonio Pablo Caicedo Gonzalez",
-        "cupos_disponibles": "77",
+        "cupos_disponibles": "78",
         "cupos_totales": "NA",
         "fecha": "26/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -12184,8 +12351,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:33-05:00",
-    "orden_lectura": 254
+    "ts_lectura": "2026-12-18T00:34:17-05:00",
+    "orden_lectura": 255
   },
   {
     "codigo": "2024476",
@@ -12197,8 +12364,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:19:35-05:00",
-    "orden_lectura": 255
+    "ts_lectura": "2026-12-18T00:34:19-05:00",
+    "orden_lectura": 256
   },
   {
     "codigo": "2024464",
@@ -12210,8 +12377,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:19:37-05:00",
-    "orden_lectura": 256
+    "ts_lectura": "2026-12-18T00:34:20-05:00",
+    "orden_lectura": 257
   },
   {
     "codigo": "2024461",
@@ -12223,8 +12390,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:19:38-05:00",
-    "orden_lectura": 257
+    "ts_lectura": "2026-12-18T00:34:21-05:00",
+    "orden_lectura": 258
   },
   {
     "codigo": "2018842",
@@ -12236,8 +12403,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:19:39-05:00",
-    "orden_lectura": 258
+    "ts_lectura": "2026-12-18T00:34:22-05:00",
+    "orden_lectura": 259
   },
   {
     "codigo": "2024622",
@@ -12249,8 +12416,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:19:40-05:00",
-    "orden_lectura": 259
+    "ts_lectura": "2026-12-18T00:34:24-05:00",
+    "orden_lectura": 260
   },
   {
     "codigo": "2020932",
@@ -12262,8 +12429,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:19:41-05:00",
-    "orden_lectura": 260
+    "ts_lectura": "2026-12-18T00:34:25-05:00",
+    "orden_lectura": 261
   },
   {
     "codigo": "2018627",
@@ -12275,8 +12442,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:19:43-05:00",
-    "orden_lectura": 261
+    "ts_lectura": "2026-12-18T00:34:26-05:00",
+    "orden_lectura": 262
   },
   {
     "codigo": "2018628",
@@ -12341,8 +12508,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:44-05:00",
-    "orden_lectura": 262
+    "ts_lectura": "2026-12-18T00:34:28-05:00",
+    "orden_lectura": 263
   },
   {
     "codigo": "2018632",
@@ -12354,8 +12521,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:19:45-05:00",
-    "orden_lectura": 263
+    "ts_lectura": "2026-12-18T00:34:29-05:00",
+    "orden_lectura": 264
   },
   {
     "codigo": "2018633",
@@ -12367,8 +12534,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:19:46-05:00",
-    "orden_lectura": 264
+    "ts_lectura": "2026-12-18T00:34:30-05:00",
+    "orden_lectura": 265
   },
   {
     "codigo": "2018626",
@@ -12380,8 +12547,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:19:48-05:00",
-    "orden_lectura": 265
+    "ts_lectura": "2026-12-18T00:34:31-05:00",
+    "orden_lectura": 266
   },
   {
     "codigo": "2018634",
@@ -12393,8 +12560,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:19:49-05:00",
-    "orden_lectura": 266
+    "ts_lectura": "2026-12-18T00:34:33-05:00",
+    "orden_lectura": 267
   },
   {
     "codigo": "2029331",
@@ -12406,8 +12573,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:19:50-05:00",
-    "orden_lectura": 267
+    "ts_lectura": "2026-12-18T00:34:34-05:00",
+    "orden_lectura": 268
   },
   {
     "codigo": "2019882",
@@ -12442,8 +12609,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:52-05:00",
-    "orden_lectura": 268
+    "ts_lectura": "2026-12-18T00:34:36-05:00",
+    "orden_lectura": 269
   },
   {
     "codigo": "2015725",
@@ -12491,7 +12658,7 @@
         "grupo": "(2) Grupo 2 - Clase Presencial",
         "actividad": "CLASE TEORICA",
         "profesores": "NEZAKET BAYKAL",
-        "cupos_disponibles": "0",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 16/12/2026",
         "duracion": "Semestral",
@@ -12552,8 +12719,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:53-05:00",
-    "orden_lectura": 269
+    "ts_lectura": "2026-12-18T00:34:37-05:00",
+    "orden_lectura": 270
   },
   {
     "codigo": "2015732",
@@ -12630,8 +12797,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:54-05:00",
-    "orden_lectura": 270
+    "ts_lectura": "2026-12-18T00:34:38-05:00",
+    "orden_lectura": 271
   },
   {
     "codigo": "2027134",
@@ -12676,8 +12843,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:56-05:00",
-    "orden_lectura": 271
+    "ts_lectura": "2026-12-18T00:34:40-05:00",
+    "orden_lectura": 272
   },
   {
     "codigo": "2023242",
@@ -12725,7 +12892,7 @@
         "grupo": "(2) Grupo 2",
         "actividad": "CLASE TEORICA",
         "profesores": "Norberto Farekatde Maribba",
-        "cupos_disponibles": "2",
+        "cupos_disponibles": "1",
         "cupos_totales": "NA",
         "fecha": "27/08/2026 - 12/12/2026",
         "duracion": "Semestral",
@@ -12754,8 +12921,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:57-05:00",
-    "orden_lectura": 272
+    "ts_lectura": "2026-12-18T00:34:41-05:00",
+    "orden_lectura": 273
   },
   {
     "codigo": "2023243",
@@ -12832,8 +12999,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:19:58-05:00",
-    "orden_lectura": 273
+    "ts_lectura": "2026-12-18T00:34:43-05:00",
+    "orden_lectura": 274
   },
   {
     "codigo": "2016197",
@@ -12845,8 +13012,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-11-21T02:20:00-05:00",
-    "orden_lectura": 274
+    "ts_lectura": "2026-12-18T00:34:44-05:00",
+    "orden_lectura": 275
   },
   {
     "codigo": "2025156",
@@ -12881,7 +13048,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-11-21T02:20:01-05:00",
-    "orden_lectura": 275
+    "ts_lectura": "2026-12-18T00:34:45-05:00",
+    "orden_lectura": 276
   }
 ]
