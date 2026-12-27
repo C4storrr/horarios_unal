@@ -33,8 +33,11 @@ Uso
   python prediccion/modelo_cupos.py predecir       # curvas previas → prediccion_cupos.json
   python prediccion/modelo_cupos.py tiempo-real    # corrige con las lecturas del semestre en curso
 
-Para separar semestres en historial/ se usan fechas: --entrenar-desde/--entrenar-hasta
-(semestre con el que se aprende) y --desde (semestre que se está prediciendo).
+Se aprende con un semestre ya cerrado (semestres/<PERIODO>/, por defecto el
+último; --entrenar 2026-2 para fijarlo) y se predice el semestre en curso
+(historial/ y horarios.csv; --desde recorta sus lecturas por fecha).
+--entrenar-desde/--entrenar-hasta siguen existiendo para recortar por fecha
+el semestre de entrenamiento.
 """
 from __future__ import annotations
 
@@ -49,7 +52,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from datos import (RAIZ, cargar_historial, cargar_pensum, detectar_calendario,  # noqa: E402
-                   variables_grupo)
+                   semestre_entrenamiento, variables_grupo)
 
 warnings.filterwarnings("ignore")
 
@@ -109,11 +112,15 @@ def cupo_inicial(m: pd.DataFrame, t0: pd.Timestamp) -> pd.Series:
     return pre.iloc[-1] if len(pre) else pd.Series(dtype=float)
 
 
-def dataset_entrenamiento(desde=None, hasta=None):
-    h = filtrar_fechas(cargar_historial(), desde, hasta)
+def dataset_entrenamiento(desde=None, hasta=None, periodo=None):
+    """Datos para aprender: historial y oferta del semestre archivado
+    `periodo` (por defecto, el último cerrado), recortados por fecha si se
+    pide."""
+    periodo = semestre_entrenamiento(periodo)
+    h = filtrar_fechas(cargar_historial(periodo=periodo), desde, hasta)
     cal, m = detectar_calendario(h)
     cap = cupo_inicial(m, cal.apertura)
-    V = preparar_variables(variables_grupo(), cap)
+    V = preparar_variables(variables_grupo(periodo=periodo), cap)
     win = m.loc[cal.rejilla]
     V = V[[k in win.columns and win[k].notna().all() for k in V.index]]
     C = V["cap"].values
@@ -204,7 +211,7 @@ def calendario_en_vivo(p0_h: pd.Series, h_now: float, p_now: float):
 # --------------------------------------------------------------- comandos
 def evaluar(args):
     from sklearn.model_selection import GroupKFold, KFold
-    V, Y, Ffull, cal = dataset_entrenamiento(args.entrenar_desde, args.entrenar_hasta)
+    V, Y, Ffull, cal = dataset_entrenamiento(args.entrenar_desde, args.entrenar_hasta, args.entrenar)
     C = V["cap"].values
     print(f"Grupos: {len(V)} · apertura detectada {cal.apertura:%Y-%m-%d %H:%M}")
     res = {}
@@ -252,7 +259,7 @@ def _calendario_json(cal):
 
 def predecir(args):
     """Curvas previas de los grupos publicados en horarios.csv."""
-    V, Y, _, cal = dataset_entrenamiento(args.entrenar_desde, args.entrenar_hasta)
+    V, Y, _, cal = dataset_entrenamiento(args.entrenar_desde, args.entrenar_hasta, args.entrenar)
     modelo = ModeloCupos().fit(V, Y)
     h_act = filtrar_fechas(cargar_historial(), args.desde, args.hasta)
     m_act = h_act.pivot_table(index="t", columns="clave", values="cupos", aggfunc="min").sort_index().ffill()
@@ -314,8 +321,9 @@ def tiempo_real(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("comando", choices=["evaluar", "predecir", "tiempo-real"])
-    ap.add_argument("--entrenar-desde", default="2026-07-01")
-    ap.add_argument("--entrenar-hasta", default="2027-01-01")
+    ap.add_argument("--entrenar", default=None, help="semestre archivado con que se aprende (por defecto, el último)")
+    ap.add_argument("--entrenar-desde", default=None, help="recorta por fecha el semestre de entrenamiento")
+    ap.add_argument("--entrenar-hasta", default=None)
     ap.add_argument("--desde", default=None, help="inicio del semestre que se predice (AAAA-MM-DD)")
     ap.add_argument("--hasta", default=None, help="solo para simular: ignora lecturas desde esta hora")
     ap.add_argument("--salida", default=None)

@@ -15,6 +15,13 @@
    ========================================================================== */
 
 /* ---------------- Tu cita de inscripción ---------------- */
+/* Semestre del que salen las inferencias (prediccion/inferencias.json →
+   "periodo"). Lo escribe prediccion/inferencias.py al reentrenar con el último
+   semestre archivado; "2026-2" cubre los inferencias.json de antes. */
+function periodoInfer() {
+  return (INFER && INFER.periodo) || "2026-2";
+}
+
 const CITA = { apertura: null, cita: null };            // milisegundos
 try {
   const c = JSON.parse(localStorage.getItem("citaUNAL") || "null");
@@ -64,11 +71,11 @@ function esFantasma(m, g) {
 function chipsInferencia(m, g) {
   let s = "";
   if (esFantasma(m, g)) {
-    s += `<span class="chip-inf reservado" title="En la inscripción de 2026-2 este grupo no perdió ni un cupo mientras los demás grupos de la materia se llenaban: casi seguro está reservado para otro plan o para admisión especial.">¿reservado?</span>`;
+    s += `<span class="chip-inf reservado" title="En la inscripción de ${periodoInfer()} este grupo no perdió ni un cupo mientras los demás grupos de la materia se llenaban: casi seguro está reservado para otro plan o para admisión especial.">¿reservado?</span>`;
   }
   const p = probGrupo(m, g);
   if (p != null) {
-    s += `<span class="chip-inf prob ${nivelProb(p)}" title="Probabilidad de que este grupo todavía tenga cupo a la hora de tu cita (modelo con la inscripción 2026-2).">${pctCinco(p)} en tu cita</span>`;
+    s += `<span class="chip-inf prob ${nivelProb(p)}" title="Probabilidad de que este grupo todavía tenga cupo a la hora de tu cita (modelo con la inscripción ${periodoInfer()}).">${pctCinco(p)} en tu cita</span>`;
   }
   return s;
 }
@@ -95,9 +102,9 @@ function textoCita() {
   const p = avanceCita();
   const dias = h >= 24 ? `${Math.floor(h / 24)} d ${Math.round(h % 24)} h` : `${Math.round(h * 10) / 10} h`;
   const demo = INFER.cita.demo
-    ? " Mientras no se publique la oferta del próximo semestre, las probabilidades se calculan con los grupos de 2026-2."
+    ? ` Mientras no se publique la oferta del próximo semestre, las probabilidades se calculan con los grupos de ${periodoInfer()}.`
     : "";
-  est.textContent = `Tu cita es ${dias} después de abrir. En 2026-2, a esa altura ya se había tomado el ${Math.round(p * 100)} % de todos los cupos.${demo}`;
+  est.textContent = `Tu cita es ${dias} después de abrir. En ${periodoInfer()}, a esa altura ya se había tomado el ${Math.round(p * 100)} % de todos los cupos.${demo}`;
 }
 
 function guardarCita() {
@@ -158,7 +165,7 @@ function tarjetaEscasez(mats) {
   const filas = mats.filter((d) => d.tipo === "plan" && d.cap >= 10).sort(ordenEscasez).slice(0, 10);
   return `<article class="inf-card">
     <h3>Materias del plan que se quedan sin cupo</h3>
-    <p class="inf-lead">Ordenadas por qué tan pronto se agotaron en la inscripción de 2026-2. «Tomado a mitad» es la parte de su cupo que ya se había tomado cuando iba la mitad de toda la inscripción.</p>
+    <p class="inf-lead">Ordenadas por qué tan pronto se agotaron en la inscripción de ${periodoInfer()}. «Tomado a mitad» es la parte de su cupo que ya se había tomado cuando iba la mitad de toda la inscripción.</p>
     <table class="inf-tabla"><thead><tr><th>Materia</th><th>Grupos</th><th>Tomado a mitad</th><th>¿Se agotó?</th></tr></thead><tbody>
     ${filas.map((d) => `<tr><td>${esc(nombreMat(d))}</td><td class="num">${d.grupos}</td><td>${barra(d.f50, 1)}<span class="num">${fmtPct(d.f50)}</span></td><td>${textoAgotada(d)}</td></tr>`).join("")}
     </tbody></table></article>`;
@@ -170,7 +177,7 @@ function tarjetaCuellos(cue) {
     <h3>Cuellos de botella de la malla</h3>
     <p class="inf-lead">Materias que se llenan rápido <b>y</b> de las que dependen muchas otras (directa o indirectamente). Quedarse sin ellas puede atrasar varios semestres.</p>
     <ol class="inf-lista">${cue.slice(0, 8).map((r) => `<li><b>${esc(nombreMat(r))}</b>
-      <span>${r.sem ? `sem ${r.sem} · ` : "nivelación · "}abre ${r.desbloquea} materias · ${fmtPct(r.f50)} tomado a mitad${r.h_agotada != null ? ` · agotada a las ${Math.round(r.h_agotada)} h` : ""}</span></li>`).join("")}</ol>
+      <span>${r.sem ? `sem ${r.sem} · ` : "nivelación · "}abre ${r.desbloquea} materias · ${fmtPct(r.f50)} tomado a mitad${r.h_agotada != null ? ` · agotada a las ${Math.round(r.h_agotada)}&nbsp;h` : ""}</span></li>`).join("")}</ol>
   </article>`;
 }
 
@@ -266,7 +273,7 @@ function tarjetaCita(c) {
     <p class="inf-lead">En el <b>Generador</b> puedes poner la hora en que abre la inscripción y la de tu cita: cada grupo muestra la probabilidad de que siga con cupo cuando te toque, y hay un orden «más fácil de conseguir cupo».</p>
     <p class="inf-lead">Probada con grupos que el modelo no vio: cuando dice…</p>
     <ul class="inf-barras">${f.map((r) => `<li><span class="et">${Math.round(r.prevista * 100)} %</span>${barra(r.real, 1)}<span class="num">pasó ${Math.round(r.real * 100)} %</span></li>`).join("")}</ul>
-    <p class="inf-nota">Se equivoca en promedio ${Math.round(v.error_calibracion * 1000) / 10} puntos. Supone que la próxima inscripción se parece a la de 2026-2 (dos jornadas, con la noche de por medio).</p>
+    <p class="inf-nota">Se equivoca en promedio ${Math.round(v.error_calibracion * 1000) / 10} puntos. Supone que la próxima inscripción se parece a la de ${periodoInfer()} (dos jornadas, con la noche de por medio).</p>
   </article>`;
 }
 
@@ -279,7 +286,7 @@ function pintarInferencias() {
   cont.innerHTML = `
     <div class="inf-cab">
       <span class="etq-seccion">[ Lo que dicen los datos ]</span>
-      <h3>Lo que dejó la inscripción de 2026-2</h3>
+      <h3>Lo que dejó la inscripción de ${periodoInfer()}</h3>
       <p class="inf-lead">Calculado con las lecturas del SIA desde que abrió la inscripción (${ap.toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long" })}, ${ap.toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit" })}). Son patrones de un solo semestre: se afinan cuando se sume el próximo.</p>
     </div>
     <div class="inf-grid">

@@ -17,9 +17,13 @@
 /* ================= Resumen por snapshot =================
    El historial viene por grupo, no por corrida. Para poder preguntar «¿qué
    cambió en la lectura de las 6 de la tarde?» hay que reagruparlo: se juntan
-   en una misma corrida todos los puntos cuyos instantes están pegados. El
-   workflow corre cada 30 minutos y un barrido tarda unos pocos, así que un
-   hueco de más de 12 minutos marca corrida nueva sin ambigüedad. */
+   en una misma corrida todos los puntos cuyos instantes están pegados: dentro
+   de un barrido las lecturas van con un minuto de diferencia y los barridos
+   salen cada 30 minutos, así que un hueco de más de 6 minutos marca corrida
+   nueva. Contra el run_id real de 2026-2 (506 corridas) da 452 snapshots:
+   junta las corridas que coinciden en el tiempo (la de GitHub y la local
+   leyendo a la vez, que para esta vista son la misma foto) y parte unas
+   pocas que se atascaron a mitad. series.json no trae el run_id. */
 const SNAP_UMBRAL = 6*60000;
 let SNAPSHOTS = null;      // se reconstruye con cada carga de datos
 let snapSel = null;        // instante del snapshot que se está mirando

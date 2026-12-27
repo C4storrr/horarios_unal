@@ -41,7 +41,7 @@ Salidas (todas con sufijo _libre para no pisar jamás las del plan):
     grupos_libre.csv       una fila por grupo
     horarios_libre.csv     una fila por sesión  <- lo que lee index.html
     cupos_libre.csv        histórico, una fila por grupo y por día
-    series_libre.json      lo mismo, compactado para la web
+    series_libre.json      las series de cupos de las electivas, compactadas para la web
     horario_libre.html     armador independiente, solo con electivas
 
 Variables de entorno útiles:
@@ -148,6 +148,17 @@ TIMEOUT_COMBO_NUEVO = 25  # espera a que ADF dibuje los combos de libre elecció
 
 # Qué estrategia de clic está funcionando ahora mismo (solo para el log).
 ESTRATEGIA = {"usada": None}
+
+
+def codigos_libre():
+    """Códigos de las electivas publicadas (horarios_libre.csv), para que
+    series_libre.json traiga solo esas series. Sin el CSV, None: sin filtro."""
+    try:
+        with open(SAL["OUTPUT_HORARIOS_CSV"], encoding="utf-8-sig", newline="") as f:
+            return {fila["codigo_asignatura"] for fila in csv.DictReader(f)
+                    if fila.get("codigo_asignatura")}
+    except FileNotFoundError:
+        return None
 
 
 @contextmanager
@@ -1064,7 +1075,7 @@ def main():
 
     with salidas_libre():
         sia.guardar(list(resultados.values()))
-        sia.generar_series_json()
+        sia.generar_series_json(codigos_libre())
 
     minutos = (time.time() - inicio) / 60
     print(f"\nListo en {minutos:.0f} min: {len(resultados)} asignaturas, "
@@ -1092,6 +1103,6 @@ if __name__ == "__main__":
         modo_detalle(sys.argv[2])
     elif modo in ("series", "stats"):
         with salidas_libre():
-            sia.generar_series_json()
+            sia.generar_series_json(codigos_libre())
     else:
         main()

@@ -86,7 +86,10 @@ jobs:
           # Solo los últimos 5 días del historial: servirlo entero son
           # decenas de MB por visita, y Pages tiene un tope de tráfico.
           # Quien quiera la serie completa que clone el repo.
-          if [ -d historial ]; then
+          # Al empezar semestre historial/ está vacío (el anterior se archivó en
+          # semestres/): sin este control, `ls` fallaría y con pipefail se
+          # caería todo el despliegue.
+          if compgen -G "historial/*.csv" > /dev/null; then
             mkdir -p _sitio/historial
             ls historial/*.csv | tail -5 | xargs -I{} cp {} _sitio/historial/
           fi

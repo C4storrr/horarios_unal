@@ -547,7 +547,8 @@ function pintarAvance(){
   const hechas = [...APROBADAS].filter(id => PENSUM[id] || RANURA[id]).length + cubiertas.size
                  - [...cubiertas.keys()].filter(id => APROBADAS.has(id)).length;
   $("#resumenAvance").textContent = `${t.TOT} de ${META.TOT} créditos · ${hechas} casillas cubiertas`;
-  actualizarInsignias();
+  // Vive en 08-interfaz.js, que carga después: en la primera pintada aún no existe.
+  if(typeof actualizarInsignias === "function") actualizarInsignias();
 
   // Mini-malla: una columna por semestre, con asignaturas y casillas flexibles
   const porSem = new Map();
@@ -585,7 +586,7 @@ function cajaAsignatura(cod, d, enHorario, planIdx){
   b.type="button"; b.className=`caja comp-${d.comp}`; b.dataset.id=cod;
   b.classList.add(ev.estado==="aprobada" ? "ok" : ev.estado==="libre" ? "lista" : "bloq");
   if(enHorario.has(cod)) b.classList.add("encurso");
-  b.innerHTML=`<span class="n">${d.nom}</span><span class="c">${cod} · ${d.cr} cr</span>`;
+  b.innerHTML=`<span class="n">${d.nom}</span><span class="c">${cod} · ${d.cr}&nbsp;cr</span>`;
   b.title = ev.estado==="aprobada" ? "Aprobada · clic: desmarcar · doble clic: ver o quitar conexiones"
     : ev.faltan.length ? "Falta: " + ev.faltan.map(listaOps).join(", ") + " · clic para marcar como aprobada · doble clic para ver o quitar conexiones"
     : ev.ca ? "Falta: " + textoCA(ev.ca) + " · clic para marcar como aprobada · doble clic para ver o quitar conexiones"
@@ -593,7 +594,7 @@ function cajaAsignatura(cod, d, enHorario, planIdx){
   // Cuello de botella (prediccion/inferencias.py): sin marca visible, solo
   // se menciona en el aviso al pasar el cursor.
   const cue = typeof cuelloDe==="function" ? cuelloDe(cod) : null;
-  if(cue) b.title += ` · Cuello de botella: en 2026-2 se tomó el ${Math.round(cue.f50*100)} % de su cupo a mitad de la inscripción y abre ${cue.desbloquea} materias`;
+  if(cue) b.title += ` · Cuello de botella: en ${typeof periodoInfer === "function" ? periodoInfer() : "2026-2"} se tomó el ${Math.round(cue.f50*100)} % de su cupo a mitad de la inscripción y abre ${cue.desbloquea} materias`;
   marcarPlanEnCaja(b, planIdx ? planIdx.get(cod) : undefined);
   b.addEventListener("click",e=>{ if(e.detail<2) programarAprobarMalla2D(cod); });
   b.addEventListener("dblclick",e=>{ e.preventDefault(); mostrarRelacionesMalla2D(cod); });
@@ -611,7 +612,7 @@ function cajaRanura(r, cubiertas, enHorario, planIdx){
 
   const pie = ev.cubre
     ? `<span class="c">${nombrePlan(ev.cubre)}</span>`
-    : `<span class="c">${r.agr} · ${r.cr} cr</span>`;
+    : `<span class="c">${r.agr} · ${r.cr}&nbsp;cr</span>`;
   b.innerHTML = `<span class="n">${r.nom}</span>${pie}`;
 
   if(ev.cubre){

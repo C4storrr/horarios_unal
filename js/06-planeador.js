@@ -41,6 +41,11 @@ const planAlmacen = {
           if(s.nombre !== auto){ s.nombre = auto; cambio = true; }
         }
       });
+      // Semestres que ya terminaron (p. ej. la columna «2026-2» de un plan
+      // guardado antes de pasar a 2027-1): vacíos se quitan; con materias se
+      // conservan, con un aviso, para que el estudiante decida qué hacer.
+      const vigentes = p.filter(s => !(esPeriodoPasado(s.nombre) && !s.items.length));
+      if(vigentes.length !== p.length){ p.splice(0, p.length, ...vigentes); cambio = true; }
       if(!p.length) p.push({nombre: etiquetaPeriodo(0), items:[]});
       if(cambio) planAlmacen.guardar(p);
       return p;
@@ -260,7 +265,8 @@ function pintarPlaneador(){
       <button type="button" class="pc-quitar" title="Quitar este semestre" aria-label="Quitar semestre">✕</button>
     </div>
     <div class="pc-progreso ${credCol>tope?'tope':''}" style="--pc-pct:${Math.min(100,credCol/tope*100)}%"><i></i></div>
-    <div class="pc-disponible">${credCol>tope?`${credCol-tope} cr por encima`:`${tope-credCol} cr disponibles`}</div>`;
+    <div class="pc-disponible">${credCol>tope?`${credCol-tope} cr por encima`:`${tope-credCol} cr disponibles`}</div>${
+      esPeriodoPasado(sem.nombre) ? `<div class="pc-pasado">Este semestre ya terminó. Marca en tu avance lo que aprobaste y quítalo del plan.</div>` : ""}`;
 
     col.querySelector(".pc-nombre").addEventListener("change", e=>{
       registrarCambioPlan();
@@ -398,7 +404,7 @@ function autocompletarPlan({guardarHistorial=true}={}){
     .filter(it=>!(it.tipo==="ranura"&&asignacionRanuras().has(it.id)));
   let i=0;
   while(pendientes.length&&i<24){
-    if(!PLAN[i]) PLAN.push({nombre:base[i]?.nombre||etiquetaPeriodo(i),items:[],...(base[i]?.tope?{tope:base[i].tope}:{})});
+    if(!PLAN[i]) PLAN.push({nombre:base[i]?.nombre||periodoTras(PLAN[i-1]?.nombre,i),items:[],...(base[i]?.tope?{tope:base[i].tope}:{})});
     const sem=PLAN[i], candidatas=pendientes.filter(it=>evaluarEnPlan(it.id,i).ok);
     const elegidas=elegirCandidatasPlan(candidatas,topeDe(sem));
     if(!elegidas.length) break;
@@ -425,8 +431,11 @@ $("#btnPlanDeshacer").addEventListener("click",deshacerPlan);
 $("#btnPlanAgregarRec").addEventListener("click",agregarRecomendadasPlan);
 $("#btnPlanSemestre").addEventListener("click",()=>{
   registrarCambioPlan(); const idx=PLAN.length;
-  PLAN.push({nombre:etiquetaPeriodo(idx),items:[]}); guardarYPintarPlan();
-  evento('agregar_semestre_plan',{indice:idx,periodo:etiquetaPeriodo(idx)});
+  // Sigue a la última columna («2027-1» → «2027-2») aunque PERIODO_BASE haya
+  // avanzado desde que se armó el plan.
+  const nombre=periodoTras(PLAN[idx-1]?.nombre, idx);
+  PLAN.push({nombre,items:[]}); guardarYPintarPlan();
+  evento('agregar_semestre_plan',{indice:idx,periodo:nombre});
 });
 $("#btnPlanVaciar").addEventListener("click",()=>{
   if(!confirm("Se borrará todo el plan de semestres futuros. ¿Sigo?")) return;

@@ -204,7 +204,7 @@ function pintarLista(){
     if(ABIERTAS.has(m.codigo)) div.classList.add("abierta");
 
     const btn=document.createElement("button");
-    btn.innerHTML=`<span class="flecha">▸</span><span class="cod">${m.codigo}</span><span class="nom">${m.nombre}</span>${selloDe(ev)}<span class="cred">${m.creditos} cr</span>`;
+    btn.innerHTML=`<span class="flecha">▸</span><span class="cod">${m.codigo}</span><span class="nom">${m.nombre}</span>${selloDe(ev)}<span class="cred">${m.creditos}&nbsp;cr</span>`;
     btn.addEventListener("click",()=>{
       // el estado vive en ABIERTAS, no en el DOM: así ningún repintado
       // (buscar, recargar los CSV, agregar un grupo) lo pierde
@@ -237,7 +237,7 @@ function pintarLista(){
       const st=statsGrupo(k);
       let vel="";
       if(st && st.vel7>0){
-        const est = estimarAgotamiento(st.actual, st.vel7);
+        const est = estimarAgotamiento(st.actual, st.vel7, st.tUlt);
         const tt = `Cupos tomados en los últimos 7 días.${est?` A este ritmo se agotaría el ${fmtFechaCorta(est.fecha)}.`:""}`;
         vel=`<span class="vel" title="${tt}">▼${st.vel7} en 7d${est?` · ${textoAgotamiento(est,true)}`:""}</span>`;
       }else if(st && st.vel7<0){
@@ -484,7 +484,8 @@ function pintarHorario(){
   }
 
   pintarDetalleImpresion();
-  actualizarInsignias();
+  // Vive en 08-interfaz.js, que carga después: en la primera pintada aún no existe.
+  if(typeof actualizarInsignias === "function") actualizarInsignias();
 }
 
 /* Tabla que solo aparece en la hoja impresa: útil para transcribir al SIA */
