@@ -1,0 +1,39 @@
+{
+ "periodo": "2026-2",
+ "siguiente": "2027-1",
+ "cerrado": "2026-12-26T20:33:47-05:00",
+ "lecturas": {
+  "primer_dia": "2026-07-20",
+  "ultimo_dia": "2026-12-15",
+  "dias": 49,
+  "filas": 228093,
+  "corridas": 506,
+  "grupos": 800,
+  "asignaturas": 247,
+  "primera_lectura": "2026-07-20T23:35:00-05:00",
+  "ultima_lectura": "2026-12-15T14:50:35-05:00"
+ },
+ "inscripcion": {
+  "apertura": "2026-08-24T06:52:24-05:00",
+  "fuente": "prediccion/inferencias.json (detectada en los datos)"
+ },
+ "corridas_runs_csv": 470,
+ "archivos": {
+  "historial": 49,
+  "textos": 220,
+  "oferta": [
+   "horarios.csv",
+   "grupos.csv",
+   "catalogo.json",
+   "horarios_libre.csv",
+   "grupos_libre.csv",
+   "catalogo_libre.json"
+  ],
+  "prediccion": [
+   "indice.json",
+   "inferencias.json",
+   "evaluacion.json",
+   "validacion_indice.json"
+  ]
+ }
+}

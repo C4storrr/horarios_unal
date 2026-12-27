@@ -69,7 +69,7 @@
   }
 
   /* ---------------- Periodo académico ---------------- */
-  const PERIODO_BASE = { year: 2026, sem: 2 };   // semestre actual: 2026-2
+  const PERIODO_BASE = { year: 2027, sem: 1 };   // semestre actual: 2027-1
   function etiquetaPeriodo(idx) {
     const total = (PERIODO_BASE.year * 2 + (PERIODO_BASE.sem - 1)) + idx;
     const y = Math.floor(total / 2);
@@ -77,6 +77,28 @@
     return `${y}-${s}`;
   }
   const NOMBRE_POR_DEFECTO = /^Semestre\s+\d+$/i;
+
+  /* Columnas del planeador con nombre de periodo («2026-2»). Al cerrar un
+     semestre PERIODO_BASE avanza, pero los planes guardados conservan sus
+     nombres: estas funciones evitan numerar mal las columnas nuevas y
+     permiten reconocer las de semestres que ya pasaron. */
+  const RE_PERIODO = /^(\d{4})-([12])$/;
+  function ordinalPeriodo(nombre) {
+    const m = RE_PERIODO.exec(String(nombre == null ? "" : nombre).trim());
+    return m ? Number(m[1]) * 2 + (Number(m[2]) - 1) : null;
+  }
+  function esPeriodoPasado(nombre) {
+    const o = ordinalPeriodo(nombre);
+    return o !== null && o < PERIODO_BASE.year * 2 + (PERIODO_BASE.sem - 1);
+  }
+  /* Nombre para una columna nueva: el periodo siguiente al de la columna
+     anterior si esa tiene forma de periodo; si no, el que le toca por
+     posición. */
+  function periodoTras(nombrePrevio, idx) {
+    const o = ordinalPeriodo(nombrePrevio);
+    if (o === null) return etiquetaPeriodo(idx);
+    return `${Math.floor((o + 1) / 2)}-${((o + 1) % 2) + 1}`;
+  }
 
   /* ---------------- Componentes/actividades de una asignatura ---------------- */
   const ACTIVIDADES = {
@@ -347,7 +369,7 @@
   /* ---------------- Exportación doble (navegador + Node) ---------------- */
   const api = {
     GRADIENTE_PLAN, oklchALineal, colorPlan, aclarar,
-    PERIODO_BASE, etiquetaPeriodo, NOMBRE_POR_DEFECTO,
+    PERIODO_BASE, etiquetaPeriodo, NOMBRE_POR_DEFECTO, esPeriodoPasado, periodoTras,
     ACTIVIDADES, etiquetaAct, firmaDe, etiquetaFam,
     parseCSV, sesionesChocan, paresEnConflicto,
     aMin, deMin, numCupos, nc, normTexto,

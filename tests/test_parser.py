@@ -310,11 +310,14 @@ def test_parse_ts_tolera_basura():
 # ---------------------------------------------------------------------------
 
 def _cargar_textos_reales(limite_archivos=4):
-    carpeta = RAIZ / "textos"
-    if not carpeta.is_dir():
-        return []
+    # Los del semestre en curso y, si aún no hay, los del último cerrado
+    # (cerrar_semestre.py los mueve a semestres/<P>/textos/).
+    candidatos = sorted((RAIZ / "textos").glob("*.jsonl.gz"))
+    if not candidatos:
+        archivados = sorted((RAIZ / "semestres").glob("*/textos"))
+        candidatos = sorted(archivados[-1].glob("*.jsonl.gz")) if archivados else []
     registros = []
-    for ruta in sorted(carpeta.glob("*.jsonl.gz"))[-limite_archivos:]:
+    for ruta in candidatos[-limite_archivos:]:
         try:
             with gzip.open(ruta, "rt", encoding="utf-8") as f:
                 for linea in f:

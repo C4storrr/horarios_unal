@@ -2559,8 +2559,12 @@ def reparsear_textos() -> int:
     return nuevas
 
 
-def generar_series_json():
+def generar_series_json(codigos=None):
     """Compacta cupos_historial.csv en series.json para la página web.
+
+    codigos: si se da, solo entran esas asignaturas. sia_libre.py lo usa para
+    que series_libre.json traiga solo las electivas: el historial es uno solo
+    y sin filtro repetía las ~800 series del plan (1,1 MB en vez de ~60 KB).
 
     Tres decisiones de formato, todas por tamaño:
 
@@ -2577,9 +2581,19 @@ def generar_series_json():
        deltas son ceros de un carácter.
 
     Las lecturas "NA" se omiten, igual que antes: NA no es 0.
+
+    Sin historial (semestre recién empezado: el anterior ya está en
+    semestres/) se escribe un series.json VACÍO pero válido. Si faltara, la
+    página caería al cupos_historial.csv de antes, que ya no existe, y
+    mostraría «Error al leer los CSV» en vez de una página sin tendencias.
     """
     if not historial.particiones():
-        print("No hay historial todavía; corre primero: python sia_scraper.py cupos")
+        with open(OUTPUT_SERIES, "w", encoding="utf-8") as f:
+            json.dump({"version": 1, "unidad_t": "epoch_min", "generado": ahora_iso(),
+                       "n_snapshots": 0, "t_ini": None, "t_fin": None, "series": {}},
+                      f, ensure_ascii=False, separators=(",", ":"))
+        print(f"  -> {Path(OUTPUT_SERIES).name} vacío: el semestre en curso todavía no tiene "
+              "lecturas (los cerrados están en semestres/)")
         return
 
     # clave -> {corrida: (epoch_min, cupos)}
@@ -2596,6 +2610,8 @@ def generar_series_json():
             if momento == datetime.min.replace(tzinfo=timezone.utc):
                 continue
             minutos = int(momento.timestamp() // 60)
+            if codigos is not None and fila["codigo"] not in codigos:
+                continue
             clave = f"{fila['codigo']}|{fila['grupo']}"
             corrida = fila.get("run_id") or ts
             corridas.add(corrida)
@@ -2637,7 +2653,7 @@ def generar_series_json():
         json.dump(salida, f, ensure_ascii=False, separators=(",", ":"))
 
     kb_json = OUTPUT_SERIES.stat().st_size / 1024
-    print(f"  -> series.json: {len(series)} series, {len(corridas)} snapshots "
+    print(f"  -> {Path(OUTPUT_SERIES).name}: {len(series)} series, {len(corridas)} snapshots "
           f"({kb_json:.0f} KB; historial: {historial.resumen()})")
 
 

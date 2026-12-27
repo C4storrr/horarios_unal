@@ -1,7 +1,7 @@
 """Preparación de datos para el modelo de cupos.
 
-Lee el historial de lecturas del SIA (historial/*.csv), el horario publicado
-(horarios.csv) y el pensum (constante PENSUM de js/01-nucleo.js) y arma:
+Lee el historial de lecturas del SIA, el horario publicado y el pensum
+(constante PENSUM de js/01-nucleo.js) y arma:
 
   · la serie de cupos de cada grupo en el tiempo,
   · la apertura de inscripciones (detectada en los datos, no fijada a mano),
@@ -10,6 +10,13 @@ Lee el historial de lecturas del SIA (historial/*.csv), el horario publicado
     horario, cupo…).
 
 Todo el código trabaja con la hora de Bogotá.
+
+Dónde están los datos
+  · historial/ y horarios.csv: el semestre EN CURSO (lo que el bot lee ahora).
+  · semestres/<PERIODO>/historial/ y semestres/<PERIODO>/horarios.csv: los
+    semestres ya cerrados (cerrar_semestre.py). Se entrena con estos: el
+    historial de un semestre solo tiene sentido junto a la oferta de ESE
+    semestre, no con la que esté publicada hoy.
 """
 from __future__ import annotations
 
@@ -23,6 +30,7 @@ import numpy as np
 import pandas as pd
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SEMESTRES = os.path.join(RAIZ, "semestres")
 ZONA = "America/Bogota"
 DIAS = ["LUNES", "MARTES", "MIÉRCOLES", "JUEVES", "VIERNES", "SÁBADO"]
 
@@ -49,14 +57,43 @@ def num_grupo(g: str) -> int:
     return int(m.group(1)) if m else -1
 
 
+# ---------------------------------------------------------------- semestres
+def semestres_archivados() -> list[str]:
+    """Semestres cerrados con historial ('2026-2', '2027-1'…), en orden."""
+    return sorted(os.path.basename(os.path.dirname(c))
+                  for c in glob.glob(os.path.join(SEMESTRES, "[0-9][0-9][0-9][0-9]-[12]", "historial"))
+                  if os.path.isdir(c))
+
+
+def semestre_entrenamiento(periodo: str | None = None) -> str:
+    """El semestre con que se entrena: el pedido o, si no, el último cerrado."""
+    archivados = semestres_archivados()
+    if periodo:
+        if periodo not in archivados:
+            raise FileNotFoundError(f"No hay semestres/{periodo}/historial (archivados: {archivados or 'ninguno'})")
+        return periodo
+    if not archivados:
+        raise FileNotFoundError("No hay semestres archivados: corre primero cerrar_semestre.py")
+    return archivados[-1]
+
+
+def carpeta_semestre(periodo: str) -> str:
+    return os.path.join(SEMESTRES, periodo)
+
+
 # ---------------------------------------------------------------- historial
-def cargar_historial(carpeta: str | None = None) -> pd.DataFrame:
+def cargar_historial(carpeta: str | None = None, periodo: str | None = None) -> pd.DataFrame:
     """Una fila por (lectura, grupo) con los cupos del grupo en esa lectura.
+
+    Sin argumentos lee el semestre en curso (historial/); con periodo, el de
+    ese semestre archivado.
 
     Un grupo puede tener varias filas por lectura (clase + taller + laboratorio);
     manda el componente con menos cupos, que es el que limita la inscripción.
     """
-    carpeta = carpeta or os.path.join(RAIZ, "historial")
+    if carpeta is None:
+        carpeta = (os.path.join(carpeta_semestre(periodo), "historial") if periodo
+                   else os.path.join(RAIZ, "historial"))
     archivos = sorted(glob.glob(os.path.join(carpeta, "*.csv")))
     if not archivos:
         raise FileNotFoundError(f"No hay CSV en {carpeta}")
@@ -159,9 +196,12 @@ def _minutos(hhmm: str) -> float:
         return np.nan
 
 
-def variables_grupo(ruta_horarios: str | None = None) -> pd.DataFrame:
-    """Una fila por grupo del plan con las variables que describen su oferta."""
-    ruta_horarios = ruta_horarios or os.path.join(RAIZ, "horarios.csv")
+def variables_grupo(ruta_horarios: str | None = None, periodo: str | None = None) -> pd.DataFrame:
+    """Una fila por grupo del plan con las variables que describen su oferta.
+    Sin argumentos, la oferta publicada hoy; con periodo, la de ese semestre
+    archivado."""
+    if ruta_horarios is None:
+        ruta_horarios = os.path.join(carpeta_semestre(periodo) if periodo else RAIZ, "horarios.csv")
     s = pd.read_csv(ruta_horarios, dtype=str, encoding="utf-8-sig")
     s["codigo"] = s["codigo_asignatura"].map(codigo_base)
     s["g"] = s["grupo"].map(num_grupo)

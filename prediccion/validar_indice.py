@@ -34,8 +34,8 @@ from indice_docentes import blup, matrices, reml, respuesta  # noqa: E402
 from modelo_cupos import dataset_entrenamiento  # noqa: E402
 
 
-def datos(desde="2026-07-01", hasta="2027-01-01"):
-    V, Y, _, _ = dataset_entrenamiento(desde, hasta)
+def datos(periodo=None):
+    V, Y, _, _ = dataset_entrenamiento(periodo=periodo)
     vivo = Y[:, -1] >= 0.02          # mismo filtro que indice_docentes.py
     V, Y = V[vivo].copy(), Y[vivo]
     return V, Y, respuesta(Y)

@@ -1,7 +1,8 @@
 """Inferencias sobre la oferta y la demanda de cupos (además del índice por
-docente). Lee el historial de cupos, horarios.csv, horarios_libre.csv y la
-malla (PENSUM en js/01-nucleo.js) y escribe prediccion/inferencias.json, que
-la planilla muestra en Tendencias, el catálogo, el generador y la malla.
+docente). Lee el historial de cupos y la oferta (horarios.csv,
+horarios_libre.csv) del último semestre cerrado en semestres/, la malla
+(PENSUM en js/01-nucleo.js) y escribe prediccion/inferencias.json, que la
+planilla muestra en Tendencias, el catálogo, el generador y la malla.
 
 Qué calcula:
   fantasmas     grupos que no perdieron ni un cupo en la inscripción mientras
@@ -28,6 +29,8 @@ Uso:
   python prediccion/inferencias.py --desde 2027-01-15
         # cupos de los grupos del semestre nuevo: los de la última lectura
         # desde esa fecha (antes de que abra su inscripción)
+  python prediccion/inferencias.py --entrenar 2026-2
+        # fija el semestre archivado del que se aprende (por defecto, el último)
 """
 from __future__ import annotations
 
@@ -42,8 +45,8 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from datos import (RAIZ, cargar_historial, codigo_base, detectar_calendario,  # noqa: E402
-                   num_grupo)
+from datos import (RAIZ, cargar_historial, carpeta_semestre, codigo_base,  # noqa: E402
+                   detectar_calendario, num_grupo, semestre_entrenamiento)
 from indice_docentes import blup, reml  # noqa: E402
 from modelo_cupos import (PJ, ModeloCupos, cupo_inicial, dataset_entrenamiento,  # noqa: E402
                           filtrar_fechas, logit, preparar_variables)
@@ -69,11 +72,13 @@ def _min(hhmm):
 
 
 # ------------------------------------------------------------------ oferta
-def oferta():
-    """Una fila por sesión de cada grupo (plan y libre) con nombre y tipo."""
+def oferta(periodo=None):
+    """Una fila por sesión de cada grupo (plan y libre) con nombre y tipo.
+    Sin periodo, la oferta publicada hoy; con periodo, la archivada."""
+    base = carpeta_semestre(periodo) if periodo else RAIZ
     filas = []
     for archivo, tipo in [("horarios.csv", "plan"), ("horarios_libre.csv", "libre")]:
-        s = pd.read_csv(os.path.join(RAIZ, archivo), dtype=str, encoding="utf-8-sig")
+        s = pd.read_csv(os.path.join(base, archivo), dtype=str, encoding="utf-8-sig")
         s["codigo"] = s["codigo_asignatura"].map(codigo_base)
         s["g"] = s["grupo"].map(num_grupo)
         s = s[s["g"] >= 0]
@@ -292,7 +297,7 @@ def liberaciones(m, cal, nombres, tipos, umbral_masivo=0.15):
 
 
 # -------------------------------------------------------- probabilidad de cupo
-def calibrar_cita(seed=0):
+def calibrar_cita(seed=0, periodo=None):
     """Curvas previas fuera de muestra (5 partes) de los grupos del plan y una
     regresión logística que convierte «llenado previsto» y «tamaño» en la
     probabilidad de que el grupo siga con cupo. Se valida con grupos que la
@@ -300,7 +305,7 @@ def calibrar_cita(seed=0):
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import brier_score_loss, roc_auc_score
     from sklearn.model_selection import KFold
-    V, Y, _, cal = dataset_entrenamiento("2026-07-01", "2027-01-01")
+    V, Y, _, cal = dataset_entrenamiento(periodo=periodo)
     oof = np.zeros_like(Y)
     for tr, te in KFold(5, shuffle=True, random_state=seed).split(V):
         oof[te] = ModeloCupos().fit(V.iloc[tr], Y[tr]).predict(V.iloc[te])
@@ -341,21 +346,24 @@ def calibrar_cita(seed=0):
         valid, oof_df, cal
 
 
-def curvas_cita(desde, oof, cal):
+def curvas_cita(desde, oof, cal, periodo=None):
     """Curva prevista de cada grupo del plan publicado. Para los grupos con
     historial en el semestre de entrenamiento se usa su curva fuera de muestra
-    (no la que «ya vio» su resultado)."""
-    V, Y, _, _ = dataset_entrenamiento("2026-07-01", "2027-01-01")
+    (no la que «ya vio» su resultado).
+
+    Con `desde`, los grupos y cupos son los del semestre en curso (historial/
+    y horarios.csv). Sin él es una demostración con los grupos del semestre de
+    entrenamiento, que es lo que la página anuncia mientras no hay oferta nueva."""
+    V, Y, _, _ = dataset_entrenamiento(periodo=periodo)
     modelo = ModeloCupos().fit(V, Y)
-    h = cargar_historial()
     if desde:
-        ha = filtrar_fechas(h, desde, None)
+        ha = filtrar_fechas(cargar_historial(), desde, None)
         ma = ha.pivot_table(index="t", columns="clave", values="cupos", aggfunc="min").sort_index().ffill()
         cap = ma.iloc[-1] if len(ma) else pd.Series(dtype=float)
     else:
-        _, m = detectar_calendario(filtrar_fechas(h, "2026-07-01", "2027-01-01"))
+        _, m = detectar_calendario(cargar_historial(periodo=semestre_entrenamiento(periodo)))
         cap = cupo_inicial(m, cal.apertura)
-    Vn = preparar_variables(variables_grupo(), cap)
+    Vn = preparar_variables(variables_grupo(periodo=None if desde else semestre_entrenamiento(periodo)), cap)
     Vn = Vn[Vn["cap"] >= 1]
     prev = modelo.predict(Vn)
     out = {}
@@ -369,13 +377,15 @@ def curvas_cita(desde, oof, cal):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--desde", default=None, help="inicio de las lecturas del semestre a predecir")
+    ap.add_argument("--entrenar", default=None, help="semestre archivado del que se aprende (por defecto, el último)")
     ap.add_argument("--salida", default=os.path.join(AQUI, "inferencias.json"))
     ap.add_argument("--informe", action="store_true")
     a = ap.parse_args()
 
-    h = filtrar_fechas(cargar_historial(), "2026-07-01", "2027-01-01")
+    periodo = semestre_entrenamiento(a.entrenar)
+    h = cargar_historial(periodo=periodo)
     cal, m = detectar_calendario(h)
-    ses = oferta()
+    ses = oferta(periodo)
     nombres = ses.groupby("codigo")["asignatura"].first().to_dict()
     pen0 = pensum()
     for c, d in pen0.items():          # materias que no están en la oferta actual
@@ -392,13 +402,13 @@ def main():
     fr = franjas(cap, F, cal, fant, ses, pen)
     coh = cohortes(mats, pen)
     lib = liberaciones(m, cal, nombres, tipos)
-    calib, valid, oof, cal2 = calibrar_cita()
-    curvas = curvas_cita(a.desde, oof, cal2)
+    calib, valid, oof, cal2 = calibrar_cita(periodo=periodo)
+    curvas = curvas_cita(a.desde, oof, cal2, periodo)
     p0 = pd.Series(cal.p.values, index=np.round(cal.horas.values, 2))
     p0 = p0[~p0.index.duplicated()]
 
     doc = {
-        "v": 1, "generado": pd.Timestamp.now(tz="America/Bogota").isoformat(),
+        "v": 1, "periodo": periodo, "generado": pd.Timestamp.now(tz="America/Bogota").isoformat(),
         "base": {"apertura": cal.apertura.isoformat(), "ventana_h": 72, "lleno": LLENO},
         "fantasmas": fant, "materias": mats, "cuellos": cue, "franjas": fr,
         "cohortes": coh, "liberaciones": lib,

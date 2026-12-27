@@ -27,6 +27,7 @@ Eso descarga cada archivo dentro de la subcarpeta "historial" de Drive al
 directorio local ./historial/, conservando sus nombres.
 """
 
+import csv
 import io
 import os
 import sys
@@ -109,6 +110,28 @@ def _descargar_por_id(file_id: str, destino: Path) -> None:
     destino.write_bytes(buffer.getvalue())
 
 
+def quitar_corridas_archivadas(ruta: Path) -> None:
+    """El runs.csv de Drive puede traer corridas de semestres ya cerrados
+    (están en semestres/<P>/runs.csv). Se quitan para que no vuelvan a
+    mezclarse con las del semestre en curso."""
+    ids = set()
+    for r in (CARPETA_SCRIPT / "semestres").glob("*/runs.csv"):
+        with open(r, encoding="utf-8-sig", newline="") as f:
+            ids.update(fila[0] for fila in csv.reader(f) if fila)
+    if not ids or not ruta.exists():
+        return
+    with open(ruta, encoding="utf-8-sig", newline="") as f:
+        filas = list(csv.reader(f))
+    if len(filas) < 2:
+        return
+    quedan = [filas[0]] + [f for f in filas[1:] if f and f[0] not in ids]
+    if len(quedan) == len(filas):
+        return
+    with open(ruta, "w", encoding="utf-8-sig", newline="") as f:
+        csv.writer(f, lineterminator="\n").writerows(quedan)
+    print(f"  -> runs.csv: quitadas {len(filas) - len(quedan)} corridas de semestres ya archivados.")
+
+
 def bajar_archivo(nombre: str, destino: Optional[Path] = None) -> bool:
     """Descarga un archivo suelto de la RAÍZ de la carpeta configurada."""
     destino = destino or (Path.cwd() / nombre)
@@ -119,6 +142,8 @@ def bajar_archivo(nombre: str, destino: Optional[Path] = None) -> bool:
             return False
         _descargar_por_id(file_id, destino)
         print(f"  -> Descargado: {nombre}")
+        if nombre == "runs.csv":
+            quitar_corridas_archivadas(destino)
         return True
     except HttpError as e:
         print(f"  ! Error de la API de Drive bajando {nombre}: {e}")
@@ -151,10 +176,20 @@ def bajar_subcarpeta(nombre: str, destino_dir: Path) -> int:
             if not token:
                 break
 
+        # Los días de semestres ya cerrados viven en semestres/<P>/historial/.
+        # Drive puede seguir teniéndolos: si se bajaran, volverían a
+        # historial/ y se mezclarían con el semestre en curso (series.json,
+        # estadísticas, modelos). Se saltan por nombre.
+        archivados = {r.name for r in (CARPETA_SCRIPT / "semestres").glob("*/historial/*.csv")} \
+            if nombre == "historial" else set()
+        saltados = [a for a in archivos if a["name"] in archivados]
+        archivos = [a for a in archivos if a["name"] not in archivados]
+
         destino_dir.mkdir(parents=True, exist_ok=True)
         for archivo in archivos:
             _descargar_por_id(archivo["id"], destino_dir / archivo["name"])
-        print(f"  -> Descargados {len(archivos)} archivos de la subcarpeta '{nombre}'.")
+        print(f"  -> Descargados {len(archivos)} archivos de la subcarpeta '{nombre}'."
+              + (f" Saltados {len(saltados)} ya archivados en semestres/." if saltados else ""))
         return len(archivos)
     except HttpError as e:
         print(f"  ! Error de la API de Drive bajando la subcarpeta '{nombre}': {e}")

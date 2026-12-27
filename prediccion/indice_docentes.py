@@ -41,6 +41,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from datos import semestre_entrenamiento  # noqa: E402
 from modelo_cupos import dataset_entrenamiento  # noqa: E402
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -114,8 +115,8 @@ def phi(z):
     return 0.5 * (1 + np.vectorize(erf)(z / sqrt(2)))
 
 
-def calcular(entrenar_desde="2026-07-01", entrenar_hasta="2027-01-01"):
-    V, Y, _, _ = dataset_entrenamiento(entrenar_desde, entrenar_hasta)
+def calcular(periodo=None, entrenar_desde=None, entrenar_hasta=None):
+    V, Y, _, _ = dataset_entrenamiento(entrenar_desde, entrenar_hasta, periodo)
     # Un grupo que no perdió ni un cupo en toda la inscripción, mientras sus
     # hermanos de la misma materia se llenaban, casi siempre está reservado
     # (otro plan, admisión especial) y nadie podía inscribirlo: no dice nada
@@ -162,13 +163,15 @@ def mitades(y, X, Z, lam, s2, repeticiones=50, semilla=0):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--entrenar-desde", default="2026-07-01")
-    ap.add_argument("--entrenar-hasta", default="2027-01-01")
+    ap.add_argument("--entrenar", default=None, help="semestre archivado (por defecto, el último)")
+    ap.add_argument("--entrenar-desde", default=None)
+    ap.add_argument("--entrenar-hasta", default=None)
     ap.add_argument("--salida", default=os.path.join(AQUI, "indice.json"))
     ap.add_argument("--informe", action="store_true")
     a = ap.parse_args()
-    tabla, info = calcular(a.entrenar_desde, a.entrenar_hasta)
-    doc = {"v": 1, "n_grupos": info["n"], "icc": round(info["icc"], 3),
+    periodo = semestre_entrenamiento(a.entrenar)
+    tabla, info = calcular(periodo, a.entrenar_desde, a.entrenar_hasta)
+    doc = {"v": 1, "periodo": periodo, "n_grupos": info["n"], "icc": round(info["icc"], 3),
            "d": {k: int(round(100 * r.prob)) for k, r in tabla.iterrows()}}
     with open(a.salida, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))

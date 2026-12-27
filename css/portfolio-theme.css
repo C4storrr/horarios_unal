@@ -5193,3 +5193,91 @@ html[data-tema="claro"] .chip-inf.prob.baja, html[data-tema="claro"] .gen-prob.b
   .inf-tabla td, .inf-tabla th { padding-left: .25rem; padding-right: .25rem; }
   .inf-barras li { grid-template-columns: 4.6rem minmax(0, 1fr) auto; }
 }
+
+/* =====================================================================
+   Correcciones de diseño (revisión 2026-12)
+   ===================================================================== */
+
+/* Portada: la planta quedaba encima de «Diseña tu semestre» entre 981 y
+   ~1400 px. Se ancla al borde derecho de la columna de texto (mismo cálculo
+   que la rejilla 1.15fr / .85fr de .portada), así ocupa el hueco a la
+   derecha del título en vez de taparlo. */
+@media screen and (min-width: 981px) {
+  .hero-planta {
+    --gap-portada: clamp(2rem, 4vw, 4rem);
+    right: calc(var(--pad-x) + var(--gap-portada)
+                + (100% - 2 * var(--pad-x) - var(--gap-portada)) * .425);
+    width: min(13vw, 13rem);
+  }
+}
+
+/* Cifras de la portada: el pie se cortaba con «…» («0 de 180 créditos ap…»).
+   Mejor dos líneas que perder la información. */
+.cifra-pie {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* «Mi horario» se partía en dos líneas porque los botones le quitaban el
+   ancho. El título no se encoge; los botones bajan de fila si hace falta. */
+.panel > .titulo { flex-wrap: wrap; column-gap: 1rem; }
+.panel > .titulo h2 { flex: 0 0 auto; white-space: nowrap; }
+.panel > .titulo .titulo-acciones { flex: 1 1 auto; min-width: 0; }
+
+/* Lista de asignaturas: código, nombre, sello y créditos en una sola fila
+   no cabían en ~300 px. El nombre se apretaba en 3 líneas, los créditos
+   quedaban cortados y aparecía una barra horizontal. Ahora el código, el
+   sello y los créditos van arriba y el nombre ocupa todo el ancho debajo. */
+.materia > button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    "flecha cod sello cred"
+    ".      nom nom   nom";
+  align-items: center;
+  column-gap: .6rem;
+  row-gap: .2rem;
+}
+.materia > button .flecha { grid-area: flecha; }
+.materia > button .cod    { grid-area: cod; }
+.materia > button .nom    { grid-area: nom; min-width: 0; overflow-wrap: anywhere; }
+.materia > button .sello  { grid-area: sello; }
+.materia > button .cred   { grid-area: cred; }
+#listaMaterias { overflow-x: hidden; }
+
+/* Grilla del horario: con 640 px de mínimo se desbordaba en portátiles de
+   1024 px (columna derecha de ~610 px). 560 px siguen siendo legibles. */
+@media screen and (min-width: 761px) {
+  .grilla { min-width: 560px; grid-template-columns: 52px repeat(6, minmax(84px, 1fr)); }
+}
+
+/* Mensajes vacíos («Ninguno.», «Todavía no has elegido…»): el borde punteado
+   iba pegado al texto. */
+.gen-vacio {
+  display: inline-block;
+  padding: .3rem .6rem;
+}
+
+/* Botón «Borrar» de «Tu cita»: alineado con los campos de fecha. */
+.cita-campos .btn-ics { min-height: 36px; }
+
+/* Con el pie en dos líneas la cifra subía hasta la etiqueta absoluta
+   («[ Avance ]»): se reserva su alto arriba. */
+.cifra { padding-top: 2.6rem; }
+@media screen and (max-width: 600px) { .cifra { padding-top: 2.3rem; } }
+
+/* Planeador: columna de un semestre que ya terminó (plan guardado antes de
+   cerrar el semestre). */
+.plan-col .pc-pasado {
+  margin: .5rem .75rem 0;
+  padding: .45rem .6rem;
+  border: 1px solid color-mix(in srgb, var(--ambar, #B36F06) 55%, transparent);
+  border-radius: var(--r-mini, 4px);
+  background: color-mix(in srgb, var(--ambar, #B36F06) 12%, transparent);
+  color: var(--tinta);
+  font-size: .75rem;
+  line-height: 1.4;
+}

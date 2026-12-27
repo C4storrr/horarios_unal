@@ -8,7 +8,8 @@ const assert = require("node:assert/strict");
 
 const {
   parseCSV, sesionesChocan, paresEnConflicto,
-  colorPlan, aclarar, etiquetaPeriodo, etiquetaAct, firmaDe, etiquetaFam,
+  colorPlan, aclarar, etiquetaPeriodo, PERIODO_BASE, esPeriodoPasado, periodoTras,
+  etiquetaAct, firmaDe, etiquetaFam,
   aMin, deMin, numCupos, nc, normTexto,
   icsUTC, primerDia, fechaISOLocal, escICS, plegarICS, geoInterseccion,
   metricasSemana, claveOrden, compararClaves, crearTopK,
@@ -113,11 +114,39 @@ test("aclarar: f=0 deja el color igual, f=1 lo lleva a blanco", () => {
 });
 
 /* ---------------- periodo académico ---------------- */
-test("etiquetaPeriodo: base 2026-2 y avance de semestres", () => {
-  assert.equal(etiquetaPeriodo(0), "2026-2"); // semestre actual
-  assert.equal(etiquetaPeriodo(1), "2027-1"); // siguiente
-  assert.equal(etiquetaPeriodo(2), "2027-2");
-  assert.equal(etiquetaPeriodo(3), "2028-1");
+/* Relativas a PERIODO_BASE: cerrar_semestre.py lo avanza cada semestre y la
+   prueba no tiene que tocarse. */
+const sig = (p) => { const [y, s] = p.split("-").map(Number); return s === 1 ? `${y}-2` : `${y + 1}-1`; };
+const BASE = `${PERIODO_BASE.year}-${PERIODO_BASE.sem}`;
+
+test("etiquetaPeriodo: parte del semestre actual y avanza de uno en uno", () => {
+  assert.equal(etiquetaPeriodo(0), BASE);
+  assert.equal(etiquetaPeriodo(1), sig(BASE));
+  assert.equal(etiquetaPeriodo(2), sig(sig(BASE)));
+  assert.equal(etiquetaPeriodo(3), sig(sig(sig(BASE))));
+});
+
+test("etiquetaPeriodo: el año cambia tras el segundo semestre", () => {
+  const n = PERIODO_BASE.sem === 1 ? 2 : 1;   // pasos hasta el primer -1 siguiente
+  assert.equal(etiquetaPeriodo(n), `${PERIODO_BASE.year + 1}-1`);
+});
+
+test("esPeriodoPasado: solo los periodos anteriores al actual", () => {
+  assert.equal(esPeriodoPasado(BASE), false);
+  assert.equal(esPeriodoPasado(sig(BASE)), false);
+  assert.equal(esPeriodoPasado(`${PERIODO_BASE.year - 1}-2`), true);
+  assert.equal(esPeriodoPasado("Mi semestre de intercambio"), false); // nombre libre
+  assert.equal(esPeriodoPasado(""), false);
+  assert.equal(esPeriodoPasado(null), false);
+});
+
+test("periodoTras: sigue a la columna anterior aunque la base haya avanzado", () => {
+  assert.equal(periodoTras("2026-2", 5), "2027-1");
+  assert.equal(periodoTras("2027-1", 0), "2027-2");
+  assert.equal(periodoTras(" 2027-2 ", 0), "2028-1");
+  // nombre libre o ausente → el que toca por posición
+  assert.equal(periodoTras("Intercambio", 1), etiquetaPeriodo(1));
+  assert.equal(periodoTras(undefined, 0), etiquetaPeriodo(0));
 });
 
 /* ---------------- actividades / familias ---------------- */

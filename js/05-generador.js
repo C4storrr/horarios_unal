@@ -281,8 +281,10 @@ function generarHorarios(){
     if(cortado) return;
     if(i===ops.length){
       hallados++;
-      const combo = elegidos.slice();
-      top.agregar(claveCombo(modo, combo, prio), combo);
+      // La clave se calcula sobre la pila misma; solo se copia el combo si
+      // de verdad entra entre los 400 (la mayoría de las hojas no entra).
+      const clave = claveCombo(modo, elegidos, prio);
+      if(top.admite(clave)) top.agregar(clave, elegidos.slice());
       return;
     }
     for(const g of ops[i].gs){
@@ -493,7 +495,7 @@ function tarjetaHorario({combo, m}, n, lo, hi, puestos){
       ? `<span class="comp prof-ok" title="Docente que priorizas">★ ${esc(partirDocentes(g.profesores).filter(n=>prioT.has(normProf(n))).join(" · "))}</span>` : "";
     const dm = insigniaDemanda(`${mat.codigo}|${g.grupo}`);
     const stG = statsGrupo(`${mat.codigo}|${g.grupo}`);
-    const estG = stG ? estimarAgotamiento(stG.actual, stG.vel7) : null;
+    const estG = stG ? estimarAgotamiento(stG.actual, stG.vel7, stG.tUlt) : null;
     const ag = estG ? `<span class="vel" title="Cupos tomados en los últimos 7 días">${textoAgotamiento(estG,false)}</span>` : "";
     return `<li${relleno?' class="relleno"':''}><i style="background:${colorDe(mat.codigo)}"></i>`+
            `<span><b>${mat.nombre}</b>${rl}${et}${grupoCorto(g)}${cu}${pf?"<br>"+pf:""}${dm?"<br>"+dm:""}${ag?"<br>"+ag:""}</span></li>`;
@@ -626,7 +628,8 @@ function pintarCandidatas(){
   }
   const cred=vivas.reduce((t,c)=>t+Number(MATERIAS.get(c).creditos||0),0);
   $("#genResumen").textContent = vivas.length ? `${vivas.length} materias · ${cred} créditos` : "";
-  actualizarInsignias();
+  // Vive en 08-interfaz.js, que carga después: en la primera pintada aún no existe.
+  if(typeof actualizarInsignias === "function") actualizarInsignias();
   pintarProfesores();
 }
 
@@ -813,7 +816,7 @@ function statsGrupo(k){
   let ref=h[0];
   for(const p of h){ if(+p.t<=corte) ref=p; else break; }
   const vel7=ref.cupos-actual; // >0: se está llenando; <0: liberó cupos
-  return {actual, maxHist, inscritos:Math.max(0,maxHist-actual), vel7};
+  return {actual, maxHist, inscritos:Math.max(0,maxHist-actual), vel7, tUlt:+h[h.length-1].t};
 }
 
 /* ================= Estimado de cuándo se agota un cupo =================
@@ -824,13 +827,21 @@ function statsGrupo(k){
    fecha límite— así que:
    · si el grupo no se está vaciando (vel7<=0) no hay nada que proyectar,
    · y si al ritmo actual faltarían más de dos meses, la proyección es tan
-     ruidosa que estorba más de lo que ayuda, y se omite. */
+     ruidosa que estorba más de lo que ayuda, y se omite.
+   · La proyección arranca en la ÚLTIMA LECTURA (desde), no en este momento:
+     si el bot lleva un día sin leer, contar desde ahora correría la fecha un
+     día. Y si lleva más de AGOTAMIENTO_VIGENCIA_DIAS sin leer (se cayó el bot,
+     o terminó el semestre), el ritmo ya no describe nada y no se proyecta. */
 const AGOTAMIENTO_TOPE_DIAS = 60;
-function estimarAgotamiento(actual, vel7Semana){
+const AGOTAMIENTO_VIGENCIA_DIAS = 3;
+function estimarAgotamiento(actual, vel7Semana, desde){
   if(!(actual>0) || !(vel7Semana>0)) return null;
-  const dias = actual/(vel7Semana/7);
-  if(!Number.isFinite(dias) || dias>AGOTAMIENTO_TOPE_DIAS) return null;
-  return {dias, fecha:new Date(Date.now()+dias*864e5)};
+  const base = Number.isFinite(desde) ? desde : Date.now();
+  const atraso = Math.max(0, (Date.now()-base)/864e5);   // días desde la última lectura
+  if(atraso > AGOTAMIENTO_VIGENCIA_DIAS) return null;
+  const total = actual/(vel7Semana/7);                    // días desde la última lectura hasta cero
+  if(!Number.isFinite(total) || total>AGOTAMIENTO_TOPE_DIAS) return null;
+  return {dias: Math.max(0, total-atraso), fecha:new Date(base+total*864e5)};
 }
 /* Texto corto para meter dentro de un chip ya existente (·~5d) o largo para
    un tooltip / línea propia con la fecha completa. */
@@ -847,13 +858,22 @@ function textoAgotamiento(est, corto){
    llenan rápido los grupos pequeños, los de horario cómodo y aquellos a los que
    se apunta un curso entero de amigos. Sirve para orientarse, no para decidir.
 
-   La velocidad se mide sobre el tramo en que el grupo realmente se estaba
-   llenando —desde la última vez que estuvo en su tope hasta que tocó su mínimo—
-   y no sobre los últimos 7 días fijos. Si no, un grupo que se agotó en tres
-   horas y lleva seis días en cero saldría con una velocidad diluida, justo el
-   caso que más interesa detectar. */
+   La velocidad es la de su TRAMO MÁS RÁPIDO: el mayor ritmo al que perdió
+   cupos entre dos lecturas separadas a lo sumo DEM_VENTANA (o entre dos
+   lecturas seguidas, si entre ellas hubo un hueco del bot), contando como
+   mínimo DEM_MIN_DIAS. Antes se medía desde la última vez que el grupo
+   estuvo en su tope hasta su mínimo, y con los datos de 2026-2 eso fallaba
+   en dos casos frecuentes:
+   · la cola lenta: un grupo que perdió 89 cupos en 6 h y el último días
+     después salía con «90 cupos en 5,5 días» → «se mueve». 163 de 584
+     grupos quedaban subestimados así;
+   · los regresos al tope a mitad de semestre (cancelaciones, cupos que la
+     facultad reabre): el episodio arrancaba ahí y se perdía la inscripción.
+   Medido así, en la inscripción casi todo grupo pierde cupos rápido, así que
+   los umbrales de NIVEL_DEM son más altos que antes para seguir separando. */
 const CACHE_DEMANDA = new Map();
 const DEM_MIN_DIAS = 0.25;   // 6 h: evita que dos lecturas seguidas den un pico absurdo
+const DEM_VENTANA = 864e5;   // 24 h: tramo más largo que se considera de un tirón
 /* Amortiguador del tamaño del grupo. Dividir los cupos tomados entre la
    capacidad a secas hacía que un grupo de UN cupo que perdió ese cupo empatara
    con uno de treinta que se vació entero: ambos daban «100 % en un día». Sumar
@@ -867,22 +887,26 @@ function demandaGrupo(k){
   const h = HISTORIAL.get(k) || [];
   let out = null;
   if(h.length >= 2){
-    const cap = Math.max(...h.map(p=>p.cupos));
+    let cap = 0;
+    for(const p of h) if(p.cupos > cap) cap = p.cupos;
     if(cap > 0){
-      // último instante en el tope, y el mínimo que vino después
-      let iCap = 0;
-      for(let i=0;i<h.length;i++) if(h[i].cupos===cap) iCap=i;
-      let iMin = iCap, min = h[iCap].cupos;
-      for(let i=iCap;i<h.length;i++) if(h[i].cupos < min){ min=h[i].cupos; iMin=i; }
-      const tomados = cap - min;
-      if(tomados > 0){
-        const dias = Math.max(DEM_MIN_DIAS, (+h[iMin].t - +h[iCap].t)/864e5);
-        const velocidad = tomados/dias;            // cupos por día
-        out = {velRel: velocidad/(cap+DEM_K), velocidad, tomados, cap, dias,
-               agotado: min===0, actual: h[h.length-1].cupos};
-      }else{
-        out = {velRel:0, velocidad:0, tomados:0, cap, dias:0, agotado:false, actual:h[h.length-1].cupos};
+      // Todos los pares (i, j) a ≤24 h, más el par de lecturas seguidas: con
+      // una lectura cada 30 min son ~50 pares por punto, nada para el navegador.
+      let mejor = null;
+      for(let j=1; j<h.length; j++){
+        const tj = +h[j].t, cj = h[j].cupos;
+        for(let i=j-1; i>=0 && (i===j-1 || tj - +h[i].t <= DEM_VENTANA); i--){
+          const tomados = h[i].cupos - cj;
+          if(tomados <= 0) continue;
+          const dias = Math.max(DEM_MIN_DIAS, (tj - +h[i].t)/864e5);
+          const velocidad = tomados/dias;          // cupos por día
+          if(!mejor || velocidad > mejor.velocidad) mejor = {velocidad, tomados, dias, agotado: cj===0};
+        }
       }
+      const actual = h[h.length-1].cupos;
+      out = mejor
+        ? {velRel: mejor.velocidad/(cap+DEM_K), ...mejor, cap, actual}
+        : {velRel:0, velocidad:0, tomados:0, cap, dias:0, agotado:false, actual};
     }
   }
   CACHE_DEMANDA.set(k, out);
@@ -925,17 +949,20 @@ function demandaCombo(combo){
   return n ? {media:suma/n, n} : {media:-1, n:0};
 }
 
+/* Con DEM_K = 5: «vuela» ≈ perdió más de la mitad de su cupo en 6 h (17 de 30);
+   «se mueve» ≈ esa misma mitad en un día. En 2026-2: 255 grupos vuelan, 238 se
+   mueven y 91 van tranquilos. */
 const NIVEL_DEM = v =>
-  v >= .50 ? {cls:"alta",  txt:"vuela"} :
-  v >= .15 ? {cls:"media", txt:"se mueve"} :
-  v >    0 ? {cls:"baja",  txt:"tranquilo"} : null;
+  v >= 2   ? {cls:"alta",  txt:"vuela"} :
+  v >= 0.5 ? {cls:"media", txt:"se mueve"} :
+  v >  0   ? {cls:"baja",  txt:"tranquilo"} : null;
 
 function insigniaDemanda(k){
   const d = demandaGrupo(k);
   if(!d || !d.velRel) return "";
   const nv = NIVEL_DEM(d.velRel);
   const vel = d.velocidad>=10 ? Math.round(d.velocidad) : d.velocidad.toFixed(1);
-  return `<span class="dem ${nv.cls}" title="Perdió ${d.tomados} de ${d.cap} cupos en ${
+  return `<span class="dem ${nv.cls}" title="En su tramo más rápido perdió ${d.tomados} de ${d.cap} cupos en ${
     d.dias<1 ? Math.round(d.dias*24)+" h" : d.dias.toFixed(1)+" días"}${
     d.agotado?", hasta agotarse":""}. Mide demanda, no calidad.">${nv.txt} · ${vel}/día</span>`;
 }
@@ -1027,13 +1054,13 @@ function filasElectivas(){
   for(const m of MATERIAS.values()){
     if(!m.libre) continue;
     const grupos = [...m.grupos.values()];
-    let total = 0, hayDato = false, vel7 = 0;
+    let total = 0, hayDato = false, vel7 = 0, tUlt = -Infinity;
     for(const g of grupos){
       if(g.cupos !== null){ total += g.cupos; hayDato = true; }
       const st = statsGrupo(`${m.codigo}|${g.grupo}`);
-      if(st) vel7 += st.vel7;
+      if(st){ vel7 += st.vel7; tUlt = Math.max(tUlt, st.tUlt); }
     }
-    filas.push({m, grupos, total: hayDato ? total : null, vel7});
+    filas.push({m, grupos, total: hayDato ? total : null, vel7, tUlt});
   }
   return filas;
 }
@@ -1077,7 +1104,7 @@ function pintarElectivasCupos(){
     const detalle = f.grupos.length>1
       ? f.grupos.map(g=>`${g.grupo}: ${textoCupos(g.cupos)}`).join(" · ")
       : `Grupo ${f.grupos[0]?.grupo ?? "—"}`;
-    const estE = f.vel7>0 ? estimarAgotamiento(f.total, f.vel7) : null;
+    const estE = f.vel7>0 ? estimarAgotamiento(f.total, f.vel7, f.tUlt) : null;
     const vel = f.vel7>0
       ? `<span class="vel" title="Cupos tomados en los últimos 7 días, sumando sus grupos${estE?`. A este ritmo se agotaría el ${fmtFechaCorta(estE.fecha)}.`:""}">▼${f.vel7} en 7d${estE?` · ${textoAgotamiento(estE,true)}`:""}</span>`
       : f.vel7<0

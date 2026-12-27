@@ -5,6 +5,10 @@ El historial vive en historial/YYYY-MM-DD.csv (fecha de Bogotá). Un archivo
 por día en vez de uno monolítico: git solo reescribe el del día en curso,
 así que el coste de un commit deja de crecer con la antigüedad del proyecto.
 
+historial/ guarda SOLO el semestre en curso. Al cerrar un semestre,
+cerrar_semestre.py mueve sus días a semestres/<PERIODO>/historial/, de donde
+los siguen leyendo los modelos de prediccion/ (ver semestres_archivados()).
+
 Este módulo es la ÚNICA puerta al historial. Si mañana quieres pasar a
 Parquet o a SQLite, se cambia aquí y ni el scraper ni los generadores de
 HTML se enteran.
@@ -17,6 +21,7 @@ from pathlib import Path
 from typing import Iterator
 
 CARPETA = Path(__file__).resolve().parent / "historial"
+SEMESTRES = Path(__file__).resolve().parent / "semestres"
 TZ_BOGOTA = timezone(timedelta(hours=-5))  # Colombia: sin horario de verano
 
 CAMPOS = ["run_id", "ts_lectura", "codigo", "actividad", "grupo",
@@ -64,19 +69,33 @@ def anexar(filas: list[dict]) -> int:
     return n
 
 
-def particiones() -> list[Path]:
-    """Archivos del historial, del más viejo al más nuevo."""
-    return sorted(CARPETA.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].csv"))
+def carpeta_semestre(periodo: str) -> Path:
+    """historial/ de un semestre ya cerrado, p. ej. '2026-2'."""
+    return SEMESTRES / periodo / "historial"
 
 
-def leer(desde: str | None = None) -> Iterator[dict]:
+def semestres_archivados() -> list[str]:
+    """Semestres cerrados que tienen historial, del más viejo al más nuevo."""
+    return sorted(p.parent.name for p in SEMESTRES.glob("[0-9][0-9][0-9][0-9]-[12]/historial")
+                  if p.is_dir())
+
+
+def particiones(periodo: str | None = None) -> list[Path]:
+    """Archivos del historial, del más viejo al más nuevo. Sin periodo, los
+    del semestre en curso; con periodo ('2026-2'), los de ese semestre
+    archivado."""
+    carpeta = CARPETA if periodo is None else carpeta_semestre(periodo)
+    return sorted(carpeta.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].csv"))
+
+
+def leer(desde: str | None = None, periodo: str | None = None) -> Iterator[dict]:
     """Recorre el historial entero (o desde una fecha 'YYYY-MM-DD').
 
     Es un generador: generar_estadisticas() puede procesar meses de datos sin
     cargarlos en memoria, que es justo lo que empezaría a fallar en el runner
     durante inscripciones.
     """
-    for ruta in particiones():
+    for ruta in particiones(periodo):
         if desde and ruta.stem < desde:
             continue
         with open(ruta, encoding="utf-8-sig", newline="") as f:
