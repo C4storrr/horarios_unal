@@ -1,5 +1,18 @@
 [
   {
+    "codigo": "2029639",
+    "nombre": "Historia y cultura Iraní",
+    "tipologia": "LIBRE ELECCIÓN",
+    "creditos": "2",
+    "facultad": "SEDE BOGOTÁ",
+    "planes": [
+      "2542 INGENIERÍA CIVIL"
+    ],
+    "grupos": [],
+    "ts_lectura": "2026-12-31T01:29:31-05:00",
+    "orden_lectura": 0
+  },
+  {
     "codigo": "2029352",
     "nombre": "A luchar por la educación superior I: de servicio a derecho fundamental",
     "tipologia": "LIBRE ELECCIÓN",
@@ -65,8 +78,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-12-30T01:36:41-05:00",
-    "orden_lectura": 0
+    "ts_lectura": "2026-12-31T01:29:32-05:00",
+    "orden_lectura": 1
   },
   {
     "codigo": "2030019",
@@ -90,8 +103,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-12-30T01:36:42-05:00",
-    "orden_lectura": 1
+    "ts_lectura": "2026-12-31T01:29:33-05:00",
+    "orden_lectura": 2
   },
   {
     "codigo": "2030030",
@@ -136,8 +149,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:36:43-05:00",
-    "orden_lectura": 2
+    "ts_lectura": "2026-12-31T01:29:35-05:00",
+    "orden_lectura": 3
   },
   {
     "codigo": "2024279",
@@ -182,8 +195,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:36:45-05:00",
-    "orden_lectura": 3
+    "ts_lectura": "2026-12-31T01:29:36-05:00",
+    "orden_lectura": 4
   },
   {
     "codigo": "2022616",
@@ -228,8 +241,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:36:46-05:00",
-    "orden_lectura": 4
+    "ts_lectura": "2026-12-31T01:29:37-05:00",
+    "orden_lectura": 5
   },
   {
     "codigo": "2022617",
@@ -274,8 +287,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:36:47-05:00",
-    "orden_lectura": 5
+    "ts_lectura": "2026-12-31T01:29:38-05:00",
+    "orden_lectura": 6
   },
   {
     "codigo": "2021111",
@@ -287,8 +300,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:36:48-05:00",
-    "orden_lectura": 6
+    "ts_lectura": "2026-12-31T01:29:39-05:00",
+    "orden_lectura": 7
   },
   {
     "codigo": "2021514",
@@ -323,8 +336,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:36:49-05:00",
-    "orden_lectura": 7
+    "ts_lectura": "2026-12-31T01:29:41-05:00",
+    "orden_lectura": 8
   },
   {
     "codigo": "2029102",
@@ -336,8 +349,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:36:51-05:00",
-    "orden_lectura": 8
+    "ts_lectura": "2026-12-31T01:29:42-05:00",
+    "orden_lectura": 9
   },
   {
     "codigo": "2018614",
@@ -349,8 +362,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:36:52-05:00",
-    "orden_lectura": 9
+    "ts_lectura": "2026-12-31T01:29:43-05:00",
+    "orden_lectura": 10
   },
   {
     "codigo": "2026732",
@@ -362,8 +375,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:36:53-05:00",
-    "orden_lectura": 10
+    "ts_lectura": "2026-12-31T01:29:45-05:00",
+    "orden_lectura": 11
   },
   {
     "codigo": "2027248",
@@ -398,8 +411,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:36:54-05:00",
-    "orden_lectura": 11
+    "ts_lectura": "2026-12-31T01:29:46-05:00",
+    "orden_lectura": 12
   },
   {
     "codigo": "2025406",
@@ -423,8 +436,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-12-30T01:36:55-05:00",
-    "orden_lectura": 12
+    "ts_lectura": "2026-12-31T01:29:47-05:00",
+    "orden_lectura": 13
   },
   {
     "codigo": "2026433",
@@ -459,8 +472,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:36:57-05:00",
-    "orden_lectura": 13
+    "ts_lectura": "2026-12-31T01:29:48-05:00",
+    "orden_lectura": 14
   },
   {
     "codigo": "2015111",
@@ -472,8 +485,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:36:58-05:00",
-    "orden_lectura": 14
+    "ts_lectura": "2026-12-31T01:29:49-05:00",
+    "orden_lectura": 15
   },
   {
     "codigo": "2011302",
@@ -497,8 +510,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-12-30T01:36:59-05:00",
-    "orden_lectura": 15
+    "ts_lectura": "2026-12-31T01:29:51-05:00",
+    "orden_lectura": 16
   },
   {
     "codigo": "2012698",
@@ -522,8 +535,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:00-05:00",
-    "orden_lectura": 16
+    "ts_lectura": "2026-12-31T01:29:52-05:00",
+    "orden_lectura": 17
   },
   {
     "codigo": "2021140",
@@ -632,8 +645,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:02-05:00",
-    "orden_lectura": 17
+    "ts_lectura": "2026-12-31T01:29:53-05:00",
+    "orden_lectura": 18
   },
   {
     "codigo": "2026533",
@@ -668,8 +681,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:03-05:00",
-    "orden_lectura": 18
+    "ts_lectura": "2026-12-31T01:29:54-05:00",
+    "orden_lectura": 19
   },
   {
     "codigo": "2018776",
@@ -681,8 +694,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:37:04-05:00",
-    "orden_lectura": 19
+    "ts_lectura": "2026-12-31T01:29:55-05:00",
+    "orden_lectura": 20
   },
   {
     "codigo": "2028674",
@@ -706,8 +719,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:05-05:00",
-    "orden_lectura": 20
+    "ts_lectura": "2026-12-31T01:29:57-05:00",
+    "orden_lectura": 21
   },
   {
     "codigo": "2024149",
@@ -719,8 +732,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:37:06-05:00",
-    "orden_lectura": 21
+    "ts_lectura": "2026-12-31T01:29:58-05:00",
+    "orden_lectura": 22
   },
   {
     "codigo": "2021146",
@@ -732,8 +745,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:37:08-05:00",
-    "orden_lectura": 22
+    "ts_lectura": "2026-12-31T01:29:59-05:00",
+    "orden_lectura": 23
   },
   {
     "codigo": "2021147",
@@ -768,8 +781,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:09-05:00",
-    "orden_lectura": 23
+    "ts_lectura": "2026-12-31T01:30:00-05:00",
+    "orden_lectura": 24
   },
   {
     "codigo": "2026274",
@@ -781,8 +794,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:37:10-05:00",
-    "orden_lectura": 24
+    "ts_lectura": "2026-12-31T01:30:01-05:00",
+    "orden_lectura": 25
   },
   {
     "codigo": "2030025",
@@ -817,8 +830,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:11-05:00",
-    "orden_lectura": 25
+    "ts_lectura": "2026-12-31T01:30:03-05:00",
+    "orden_lectura": 26
   },
   {
     "codigo": "2023912",
@@ -830,8 +843,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:37:13-05:00",
-    "orden_lectura": 26
+    "ts_lectura": "2026-12-31T01:30:04-05:00",
+    "orden_lectura": 27
   },
   {
     "codigo": "2029655",
@@ -866,8 +879,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:14-05:00",
-    "orden_lectura": 27
+    "ts_lectura": "2026-12-31T01:30:05-05:00",
+    "orden_lectura": 28
   },
   {
     "codigo": "2022287",
@@ -902,8 +915,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:15-05:00",
-    "orden_lectura": 28
+    "ts_lectura": "2026-12-31T01:30:06-05:00",
+    "orden_lectura": 29
   },
   {
     "codigo": "1000129-B",
@@ -938,8 +951,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:16-05:00",
-    "orden_lectura": 29
+    "ts_lectura": "2026-12-31T01:30:08-05:00",
+    "orden_lectura": 30
   },
   {
     "codigo": "2021770",
@@ -974,8 +987,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:17-05:00",
-    "orden_lectura": 30
+    "ts_lectura": "2026-12-31T01:30:09-05:00",
+    "orden_lectura": 31
   },
   {
     "codigo": "2030071",
@@ -1010,8 +1023,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:19-05:00",
-    "orden_lectura": 31
+    "ts_lectura": "2026-12-31T01:30:10-05:00",
+    "orden_lectura": 32
   },
   {
     "codigo": "2029485",
@@ -1023,8 +1036,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:37:20-05:00",
-    "orden_lectura": 32
+    "ts_lectura": "2026-12-31T01:30:11-05:00",
+    "orden_lectura": 33
   },
   {
     "codigo": "2027992",
@@ -1059,8 +1072,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:21-05:00",
-    "orden_lectura": 33
+    "ts_lectura": "2026-12-31T01:30:13-05:00",
+    "orden_lectura": 34
   },
   {
     "codigo": "2027937",
@@ -1183,8 +1196,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:22-05:00",
-    "orden_lectura": 34
+    "ts_lectura": "2026-12-31T01:30:14-05:00",
+    "orden_lectura": 35
   },
   {
     "codigo": "2029730",
@@ -1196,8 +1209,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:37:23-05:00",
-    "orden_lectura": 35
+    "ts_lectura": "2026-12-31T01:30:15-05:00",
+    "orden_lectura": 36
   },
   {
     "codigo": "2029911",
@@ -1209,8 +1222,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:37:25-05:00",
-    "orden_lectura": 36
+    "ts_lectura": "2026-12-31T01:30:16-05:00",
+    "orden_lectura": 37
   },
   {
     "codigo": "2029656",
@@ -1222,8 +1235,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:37:26-05:00",
-    "orden_lectura": 37
+    "ts_lectura": "2026-12-31T01:30:17-05:00",
+    "orden_lectura": 38
   },
   {
     "codigo": "2030035",
@@ -1258,8 +1271,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:27-05:00",
-    "orden_lectura": 38
+    "ts_lectura": "2026-12-31T01:30:19-05:00",
+    "orden_lectura": 39
   },
   {
     "codigo": "2029813",
@@ -1271,8 +1284,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:37:28-05:00",
-    "orden_lectura": 39
+    "ts_lectura": "2026-12-31T01:30:20-05:00",
+    "orden_lectura": 40
   },
   {
     "codigo": "2029912",
@@ -1284,8 +1297,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:37:29-05:00",
-    "orden_lectura": 40
+    "ts_lectura": "2026-12-31T01:30:21-05:00",
+    "orden_lectura": 41
   },
   {
     "codigo": "2030039",
@@ -1320,8 +1333,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:31-05:00",
-    "orden_lectura": 41
+    "ts_lectura": "2026-12-31T01:30:22-05:00",
+    "orden_lectura": 42
   },
   {
     "codigo": "2029812",
@@ -1333,8 +1346,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:37:32-05:00",
-    "orden_lectura": 42
+    "ts_lectura": "2026-12-31T01:30:23-05:00",
+    "orden_lectura": 43
   },
   {
     "codigo": "2030040",
@@ -1369,8 +1382,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:33-05:00",
-    "orden_lectura": 43
+    "ts_lectura": "2026-12-31T01:30:25-05:00",
+    "orden_lectura": 44
   },
   {
     "codigo": "2030033",
@@ -1405,8 +1418,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:35-05:00",
-    "orden_lectura": 44
+    "ts_lectura": "2026-12-31T01:30:26-05:00",
+    "orden_lectura": 45
   },
   {
     "codigo": "2030034",
@@ -1441,8 +1454,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:36-05:00",
-    "orden_lectura": 45
+    "ts_lectura": "2026-12-31T01:30:27-05:00",
+    "orden_lectura": 46
   },
   {
     "codigo": "1000134-B",
@@ -1454,8 +1467,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:37:37-05:00",
-    "orden_lectura": 46
+    "ts_lectura": "2026-12-31T01:30:28-05:00",
+    "orden_lectura": 47
   },
   {
     "codigo": "1000176-B",
@@ -1490,8 +1503,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:38-05:00",
-    "orden_lectura": 47
+    "ts_lectura": "2026-12-31T01:30:29-05:00",
+    "orden_lectura": 48
   },
   {
     "codigo": "1000170-B",
@@ -1526,8 +1539,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:40-05:00",
-    "orden_lectura": 48
+    "ts_lectura": "2026-12-31T01:30:31-05:00",
+    "orden_lectura": 49
   },
   {
     "codigo": "1000159-B",
@@ -1572,8 +1585,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:41-05:00",
-    "orden_lectura": 49
+    "ts_lectura": "2026-12-31T01:30:32-05:00",
+    "orden_lectura": 50
   },
   {
     "codigo": "1000158-B",
@@ -1608,8 +1621,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:42-05:00",
-    "orden_lectura": 50
+    "ts_lectura": "2026-12-31T01:30:33-05:00",
+    "orden_lectura": 51
   },
   {
     "codigo": "1000175-B",
@@ -1644,8 +1657,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:43-05:00",
-    "orden_lectura": 51
+    "ts_lectura": "2026-12-31T01:30:34-05:00",
+    "orden_lectura": 52
   },
   {
     "codigo": "1000164-B",
@@ -1657,8 +1670,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:37:44-05:00",
-    "orden_lectura": 52
+    "ts_lectura": "2026-12-31T01:30:36-05:00",
+    "orden_lectura": 53
   },
   {
     "codigo": "1000141-B",
@@ -1693,8 +1706,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:46-05:00",
-    "orden_lectura": 53
+    "ts_lectura": "2026-12-31T01:30:37-05:00",
+    "orden_lectura": 54
   },
   {
     "codigo": "1000089-B",
@@ -2147,8 +2160,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:47-05:00",
-    "orden_lectura": 54
+    "ts_lectura": "2026-12-31T01:30:38-05:00",
+    "orden_lectura": 55
   },
   {
     "codigo": "1000160-B",
@@ -2160,8 +2173,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:37:48-05:00",
-    "orden_lectura": 55
+    "ts_lectura": "2026-12-31T01:30:39-05:00",
+    "orden_lectura": 56
   },
   {
     "codigo": "1000168-B",
@@ -2196,8 +2209,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:50-05:00",
-    "orden_lectura": 56
+    "ts_lectura": "2026-12-31T01:30:40-05:00",
+    "orden_lectura": 57
   },
   {
     "codigo": "1000167-B",
@@ -2232,8 +2245,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:51-05:00",
-    "orden_lectura": 57
+    "ts_lectura": "2026-12-31T01:30:42-05:00",
+    "orden_lectura": 58
   },
   {
     "codigo": "1000172-B",
@@ -2278,8 +2291,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:52-05:00",
-    "orden_lectura": 58
+    "ts_lectura": "2026-12-31T01:30:43-05:00",
+    "orden_lectura": 59
   },
   {
     "codigo": "1000145-B",
@@ -2314,8 +2327,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:53-05:00",
-    "orden_lectura": 59
+    "ts_lectura": "2026-12-31T01:30:44-05:00",
+    "orden_lectura": 60
   },
   {
     "codigo": "1000165-B",
@@ -2327,8 +2340,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:37:55-05:00",
-    "orden_lectura": 60
+    "ts_lectura": "2026-12-31T01:30:45-05:00",
+    "orden_lectura": 61
   },
   {
     "codigo": "1000173-B",
@@ -2373,8 +2386,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:56-05:00",
-    "orden_lectura": 61
+    "ts_lectura": "2026-12-31T01:30:47-05:00",
+    "orden_lectura": 62
   },
   {
     "codigo": "1000162-B",
@@ -2386,8 +2399,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:37:57-05:00",
-    "orden_lectura": 62
+    "ts_lectura": "2026-12-31T01:30:48-05:00",
+    "orden_lectura": 63
   },
   {
     "codigo": "1000128-B",
@@ -2399,8 +2412,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:37:58-05:00",
-    "orden_lectura": 63
+    "ts_lectura": "2026-12-31T01:30:49-05:00",
+    "orden_lectura": 64
   },
   {
     "codigo": "1000171-B",
@@ -2435,8 +2448,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:37:59-05:00",
-    "orden_lectura": 64
+    "ts_lectura": "2026-12-31T01:30:50-05:00",
+    "orden_lectura": 65
   },
   {
     "codigo": "1000163-B",
@@ -2448,8 +2461,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:01-05:00",
-    "orden_lectura": 65
+    "ts_lectura": "2026-12-31T01:30:51-05:00",
+    "orden_lectura": 66
   },
   {
     "codigo": "1000117-B",
@@ -2461,8 +2474,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:02-05:00",
-    "orden_lectura": 66
+    "ts_lectura": "2026-12-31T01:30:53-05:00",
+    "orden_lectura": 67
   },
   {
     "codigo": "1000174-B",
@@ -2497,8 +2510,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:03-05:00",
-    "orden_lectura": 67
+    "ts_lectura": "2026-12-31T01:30:54-05:00",
+    "orden_lectura": 68
   },
   {
     "codigo": "1000169-B",
@@ -2533,8 +2546,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:04-05:00",
-    "orden_lectura": 68
+    "ts_lectura": "2026-12-31T01:30:55-05:00",
+    "orden_lectura": 69
   },
   {
     "codigo": "1000161-B",
@@ -2546,8 +2559,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:06-05:00",
-    "orden_lectura": 69
+    "ts_lectura": "2026-12-31T01:30:56-05:00",
+    "orden_lectura": 70
   },
   {
     "codigo": "2028643",
@@ -2582,8 +2595,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:07-05:00",
-    "orden_lectura": 70
+    "ts_lectura": "2026-12-31T01:30:57-05:00",
+    "orden_lectura": 71
   },
   {
     "codigo": "1000157-B",
@@ -2595,8 +2608,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:08-05:00",
-    "orden_lectura": 71
+    "ts_lectura": "2026-12-31T01:30:59-05:00",
+    "orden_lectura": 72
   },
   {
     "codigo": "2029903",
@@ -2608,8 +2621,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:09-05:00",
-    "orden_lectura": 72
+    "ts_lectura": "2026-12-31T01:31:00-05:00",
+    "orden_lectura": 73
   },
   {
     "codigo": "2029864",
@@ -2654,8 +2667,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:10-05:00",
-    "orden_lectura": 73
+    "ts_lectura": "2026-12-31T01:31:01-05:00",
+    "orden_lectura": 74
   },
   {
     "codigo": "2021758",
@@ -2732,8 +2745,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:12-05:00",
-    "orden_lectura": 74
+    "ts_lectura": "2026-12-31T01:31:02-05:00",
+    "orden_lectura": 75
   },
   {
     "codigo": "2021760",
@@ -2778,8 +2791,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:13-05:00",
-    "orden_lectura": 75
+    "ts_lectura": "2026-12-31T01:31:04-05:00",
+    "orden_lectura": 76
   },
   {
     "codigo": "2030004",
@@ -2854,8 +2867,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:14-05:00",
-    "orden_lectura": 76
+    "ts_lectura": "2026-12-31T01:31:05-05:00",
+    "orden_lectura": 77
   },
   {
     "codigo": "2016133",
@@ -2890,8 +2903,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:15-05:00",
-    "orden_lectura": 77
+    "ts_lectura": "2026-12-31T01:31:06-05:00",
+    "orden_lectura": 78
   },
   {
     "codigo": "2030020",
@@ -2915,8 +2928,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:17-05:00",
-    "orden_lectura": 78
+    "ts_lectura": "2026-12-31T01:31:07-05:00",
+    "orden_lectura": 79
   },
   {
     "codigo": "2021142",
@@ -2993,8 +3006,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:18-05:00",
-    "orden_lectura": 79
+    "ts_lectura": "2026-12-31T01:31:09-05:00",
+    "orden_lectura": 80
   },
   {
     "codigo": "2028571",
@@ -3029,8 +3042,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:19-05:00",
-    "orden_lectura": 80
+    "ts_lectura": "2026-12-31T01:31:10-05:00",
+    "orden_lectura": 81
   },
   {
     "codigo": "2029900",
@@ -3065,8 +3078,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:20-05:00",
-    "orden_lectura": 81
+    "ts_lectura": "2026-12-31T01:31:11-05:00",
+    "orden_lectura": 82
   },
   {
     "codigo": "2023244",
@@ -3078,8 +3091,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:21-05:00",
-    "orden_lectura": 82
+    "ts_lectura": "2026-12-31T01:31:12-05:00",
+    "orden_lectura": 83
   },
   {
     "codigo": "2026204",
@@ -3124,8 +3137,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:23-05:00",
-    "orden_lectura": 83
+    "ts_lectura": "2026-12-31T01:31:13-05:00",
+    "orden_lectura": 84
   },
   {
     "codigo": "2019336",
@@ -3137,8 +3150,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:24-05:00",
-    "orden_lectura": 84
+    "ts_lectura": "2026-12-31T01:31:15-05:00",
+    "orden_lectura": 85
   },
   {
     "codigo": "2029421",
@@ -3173,8 +3186,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:25-05:00",
-    "orden_lectura": 85
+    "ts_lectura": "2026-12-31T01:31:16-05:00",
+    "orden_lectura": 86
   },
   {
     "codigo": "2026908",
@@ -3186,8 +3199,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:26-05:00",
-    "orden_lectura": 86
+    "ts_lectura": "2026-12-31T01:31:17-05:00",
+    "orden_lectura": 87
   },
   {
     "codigo": "2030078",
@@ -3222,8 +3235,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:28-05:00",
-    "orden_lectura": 87
+    "ts_lectura": "2026-12-31T01:31:18-05:00",
+    "orden_lectura": 88
   },
   {
     "codigo": "2017564",
@@ -3235,8 +3248,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:29-05:00",
-    "orden_lectura": 88
+    "ts_lectura": "2026-12-31T01:31:19-05:00",
+    "orden_lectura": 89
   },
   {
     "codigo": "2011303",
@@ -3248,8 +3261,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:30-05:00",
-    "orden_lectura": 89
+    "ts_lectura": "2026-12-31T01:31:21-05:00",
+    "orden_lectura": 90
   },
   {
     "codigo": "2027223",
@@ -3396,8 +3409,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:31-05:00",
-    "orden_lectura": 90
+    "ts_lectura": "2026-12-31T01:31:22-05:00",
+    "orden_lectura": 91
   },
   {
     "codigo": "2027224",
@@ -3534,8 +3547,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:32-05:00",
-    "orden_lectura": 91
+    "ts_lectura": "2026-12-31T01:31:23-05:00",
+    "orden_lectura": 92
   },
   {
     "codigo": "2021152",
@@ -3547,8 +3560,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:34-05:00",
-    "orden_lectura": 92
+    "ts_lectura": "2026-12-31T01:31:24-05:00",
+    "orden_lectura": 93
   },
   {
     "codigo": "7000293-B",
@@ -3572,8 +3585,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:35-05:00",
-    "orden_lectura": 93
+    "ts_lectura": "2026-12-31T01:31:25-05:00",
+    "orden_lectura": 94
   },
   {
     "codigo": "2029500",
@@ -3585,8 +3598,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:36-05:00",
-    "orden_lectura": 94
+    "ts_lectura": "2026-12-31T01:31:27-05:00",
+    "orden_lectura": 95
   },
   {
     "codigo": "2029512",
@@ -3621,8 +3634,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:37-05:00",
-    "orden_lectura": 95
+    "ts_lectura": "2026-12-31T01:31:28-05:00",
+    "orden_lectura": 96
   },
   {
     "codigo": "2026702",
@@ -3657,8 +3670,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:39-05:00",
-    "orden_lectura": 96
+    "ts_lectura": "2026-12-31T01:31:29-05:00",
+    "orden_lectura": 97
   },
   {
     "codigo": "2028615",
@@ -3670,8 +3683,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:40-05:00",
-    "orden_lectura": 97
+    "ts_lectura": "2026-12-31T01:31:30-05:00",
+    "orden_lectura": 98
   },
   {
     "codigo": "2026205",
@@ -3706,8 +3719,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:41-05:00",
-    "orden_lectura": 98
+    "ts_lectura": "2026-12-31T01:31:32-05:00",
+    "orden_lectura": 99
   },
   {
     "codigo": "2025976",
@@ -3752,8 +3765,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:42-05:00",
-    "orden_lectura": 99
+    "ts_lectura": "2026-12-31T01:31:33-05:00",
+    "orden_lectura": 100
   },
   {
     "codigo": "2024034",
@@ -3765,8 +3778,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:44-05:00",
-    "orden_lectura": 100
+    "ts_lectura": "2026-12-31T01:31:34-05:00",
+    "orden_lectura": 101
   },
   {
     "codigo": "2020414",
@@ -3778,8 +3791,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:45-05:00",
-    "orden_lectura": 101
+    "ts_lectura": "2026-12-31T01:31:35-05:00",
+    "orden_lectura": 102
   },
   {
     "codigo": "2022180",
@@ -3791,8 +3804,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:46-05:00",
-    "orden_lectura": 102
+    "ts_lectura": "2026-12-31T01:31:36-05:00",
+    "orden_lectura": 103
   },
   {
     "codigo": "2020915",
@@ -3804,8 +3817,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:47-05:00",
-    "orden_lectura": 103
+    "ts_lectura": "2026-12-31T01:31:38-05:00",
+    "orden_lectura": 104
   },
   {
     "codigo": "2028647",
@@ -3817,8 +3830,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:48-05:00",
-    "orden_lectura": 104
+    "ts_lectura": "2026-12-31T01:31:39-05:00",
+    "orden_lectura": 105
   },
   {
     "codigo": "2029283",
@@ -3830,8 +3843,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:50-05:00",
-    "orden_lectura": 105
+    "ts_lectura": "2026-12-31T01:31:40-05:00",
+    "orden_lectura": 106
   },
   {
     "codigo": "2029398",
@@ -3866,8 +3879,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:51-05:00",
-    "orden_lectura": 106
+    "ts_lectura": "2026-12-31T01:31:41-05:00",
+    "orden_lectura": 107
   },
   {
     "codigo": "2023915",
@@ -3902,8 +3915,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:52-05:00",
-    "orden_lectura": 107
+    "ts_lectura": "2026-12-31T01:31:43-05:00",
+    "orden_lectura": 108
   },
   {
     "codigo": "2015633",
@@ -3938,8 +3951,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:53-05:00",
-    "orden_lectura": 108
+    "ts_lectura": "2026-12-31T01:31:44-05:00",
+    "orden_lectura": 109
   },
   {
     "codigo": "2029789",
@@ -3951,8 +3964,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:54-05:00",
-    "orden_lectura": 109
+    "ts_lectura": "2026-12-31T01:31:45-05:00",
+    "orden_lectura": 110
   },
   {
     "codigo": "2024990",
@@ -3964,8 +3977,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:56-05:00",
-    "orden_lectura": 110
+    "ts_lectura": "2026-12-31T01:31:46-05:00",
+    "orden_lectura": 111
   },
   {
     "codigo": "2022188",
@@ -3977,8 +3990,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:38:57-05:00",
-    "orden_lectura": 111
+    "ts_lectura": "2026-12-31T01:31:48-05:00",
+    "orden_lectura": 112
   },
   {
     "codigo": "2025336",
@@ -4023,8 +4036,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:58-05:00",
-    "orden_lectura": 112
+    "ts_lectura": "2026-12-31T01:31:49-05:00",
+    "orden_lectura": 113
   },
   {
     "codigo": "2025814",
@@ -4069,8 +4082,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:38:59-05:00",
-    "orden_lectura": 113
+    "ts_lectura": "2026-12-31T01:31:50-05:00",
+    "orden_lectura": 114
   },
   {
     "codigo": "2027940",
@@ -4082,8 +4095,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:39:01-05:00",
-    "orden_lectura": 114
+    "ts_lectura": "2026-12-31T01:31:51-05:00",
+    "orden_lectura": 115
   },
   {
     "codigo": "2027941",
@@ -4118,8 +4131,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:02-05:00",
-    "orden_lectura": 115
+    "ts_lectura": "2026-12-31T01:31:53-05:00",
+    "orden_lectura": 116
   },
   {
     "codigo": "2019054",
@@ -4131,8 +4144,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:39:03-05:00",
-    "orden_lectura": 116
+    "ts_lectura": "2026-12-31T01:31:54-05:00",
+    "orden_lectura": 117
   },
   {
     "codigo": "2030037",
@@ -4144,8 +4157,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:39:04-05:00",
-    "orden_lectura": 117
+    "ts_lectura": "2026-12-31T01:31:55-05:00",
+    "orden_lectura": 118
   },
   {
     "codigo": "2021154",
@@ -4190,8 +4203,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:06-05:00",
-    "orden_lectura": 118
+    "ts_lectura": "2026-12-31T01:31:56-05:00",
+    "orden_lectura": 119
   },
   {
     "codigo": "2018617",
@@ -4203,8 +4216,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:39:07-05:00",
-    "orden_lectura": 119
+    "ts_lectura": "2026-12-31T01:31:57-05:00",
+    "orden_lectura": 120
   },
   {
     "codigo": "2029676",
@@ -4249,8 +4262,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:08-05:00",
-    "orden_lectura": 120
+    "ts_lectura": "2026-12-31T01:31:59-05:00",
+    "orden_lectura": 121
   },
   {
     "codigo": "2029371",
@@ -4285,8 +4298,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:09-05:00",
-    "orden_lectura": 121
+    "ts_lectura": "2026-12-31T01:32:00-05:00",
+    "orden_lectura": 122
   },
   {
     "codigo": "2029870",
@@ -4298,8 +4311,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:39:11-05:00",
-    "orden_lectura": 122
+    "ts_lectura": "2026-12-31T01:32:01-05:00",
+    "orden_lectura": 123
   },
   {
     "codigo": "2019519",
@@ -4334,8 +4347,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:12-05:00",
-    "orden_lectura": 123
+    "ts_lectura": "2026-12-31T01:32:02-05:00",
+    "orden_lectura": 124
   },
   {
     "codigo": "2017803",
@@ -4347,8 +4360,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:39:13-05:00",
-    "orden_lectura": 124
+    "ts_lectura": "2026-12-31T01:32:04-05:00",
+    "orden_lectura": 125
   },
   {
     "codigo": "2015705",
@@ -4393,8 +4406,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:14-05:00",
-    "orden_lectura": 125
+    "ts_lectura": "2026-12-31T01:32:05-05:00",
+    "orden_lectura": 126
   },
   {
     "codigo": "2015706",
@@ -4439,8 +4452,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:15-05:00",
-    "orden_lectura": 126
+    "ts_lectura": "2026-12-31T01:32:06-05:00",
+    "orden_lectura": 127
   },
   {
     "codigo": "2024999",
@@ -4475,8 +4488,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:17-05:00",
-    "orden_lectura": 127
+    "ts_lectura": "2026-12-31T01:32:07-05:00",
+    "orden_lectura": 128
   },
   {
     "codigo": "2026000",
@@ -4488,8 +4501,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:39:18-05:00",
-    "orden_lectura": 128
+    "ts_lectura": "2026-12-31T01:32:09-05:00",
+    "orden_lectura": 129
   },
   {
     "codigo": "2025997",
@@ -4501,8 +4514,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:39:19-05:00",
-    "orden_lectura": 129
+    "ts_lectura": "2026-12-31T01:32:10-05:00",
+    "orden_lectura": 130
   },
   {
     "codigo": "2021849",
@@ -4537,8 +4550,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:20-05:00",
-    "orden_lectura": 130
+    "ts_lectura": "2026-12-31T01:32:11-05:00",
+    "orden_lectura": 131
   },
   {
     "codigo": "2027716",
@@ -4550,8 +4563,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:39:21-05:00",
-    "orden_lectura": 131
+    "ts_lectura": "2026-12-31T01:32:12-05:00",
+    "orden_lectura": 132
   },
   {
     "codigo": "2026001",
@@ -4563,8 +4576,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:39:23-05:00",
-    "orden_lectura": 132
+    "ts_lectura": "2026-12-31T01:32:14-05:00",
+    "orden_lectura": 133
   },
   {
     "codigo": "2026002",
@@ -4576,8 +4589,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:39:24-05:00",
-    "orden_lectura": 133
+    "ts_lectura": "2026-12-31T01:32:15-05:00",
+    "orden_lectura": 134
   },
   {
     "codigo": "2024077",
@@ -4589,8 +4602,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:39:25-05:00",
-    "orden_lectura": 134
+    "ts_lectura": "2026-12-31T01:32:16-05:00",
+    "orden_lectura": 135
   },
   {
     "codigo": "2026501",
@@ -4625,8 +4638,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:26-05:00",
-    "orden_lectura": 135
+    "ts_lectura": "2026-12-31T01:32:18-05:00",
+    "orden_lectura": 136
   },
   {
     "codigo": "2026053",
@@ -4835,8 +4848,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:28-05:00",
-    "orden_lectura": 136
+    "ts_lectura": "2026-12-31T01:32:19-05:00",
+    "orden_lectura": 137
   },
   {
     "codigo": "2027096",
@@ -5045,8 +5058,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:29-05:00",
-    "orden_lectura": 137
+    "ts_lectura": "2026-12-31T01:32:20-05:00",
+    "orden_lectura": 138
   },
   {
     "codigo": "2022625",
@@ -5091,8 +5104,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:30-05:00",
-    "orden_lectura": 138
+    "ts_lectura": "2026-12-31T01:32:21-05:00",
+    "orden_lectura": 139
   },
   {
     "codigo": "2022626",
@@ -5137,8 +5150,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:31-05:00",
-    "orden_lectura": 139
+    "ts_lectura": "2026-12-31T01:32:22-05:00",
+    "orden_lectura": 140
   },
   {
     "codigo": "2022627",
@@ -5183,8 +5196,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:33-05:00",
-    "orden_lectura": 140
+    "ts_lectura": "2026-12-31T01:32:24-05:00",
+    "orden_lectura": 141
   },
   {
     "codigo": "2026739",
@@ -5229,8 +5242,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:34-05:00",
-    "orden_lectura": 141
+    "ts_lectura": "2026-12-31T01:32:25-05:00",
+    "orden_lectura": 142
   },
   {
     "codigo": "2017810",
@@ -5275,8 +5288,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:35-05:00",
-    "orden_lectura": 142
+    "ts_lectura": "2026-12-31T01:32:26-05:00",
+    "orden_lectura": 143
   },
   {
     "codigo": "2021149",
@@ -5311,8 +5324,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:36-05:00",
-    "orden_lectura": 143
+    "ts_lectura": "2026-12-31T01:32:27-05:00",
+    "orden_lectura": 144
   },
   {
     "codigo": "2028914",
@@ -5324,8 +5337,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:39:38-05:00",
-    "orden_lectura": 144
+    "ts_lectura": "2026-12-31T01:32:29-05:00",
+    "orden_lectura": 145
   },
   {
     "codigo": "2020994",
@@ -5360,8 +5373,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:39-05:00",
-    "orden_lectura": 145
+    "ts_lectura": "2026-12-31T01:32:30-05:00",
+    "orden_lectura": 146
   },
   {
     "codigo": "2023215",
@@ -5373,8 +5386,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:39:40-05:00",
-    "orden_lectura": 146
+    "ts_lectura": "2026-12-31T01:32:31-05:00",
+    "orden_lectura": 147
   },
   {
     "codigo": "2020404",
@@ -5386,8 +5399,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:39:41-05:00",
-    "orden_lectura": 147
+    "ts_lectura": "2026-12-31T01:32:33-05:00",
+    "orden_lectura": 148
   },
   {
     "codigo": "1000151-B",
@@ -5399,8 +5412,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:39:43-05:00",
-    "orden_lectura": 148
+    "ts_lectura": "2026-12-31T01:32:34-05:00",
+    "orden_lectura": 149
   },
   {
     "codigo": "2030002",
@@ -5445,8 +5458,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:44-05:00",
-    "orden_lectura": 149
+    "ts_lectura": "2026-12-31T01:32:35-05:00",
+    "orden_lectura": 150
   },
   {
     "codigo": "2029505",
@@ -5481,8 +5494,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:45-05:00",
-    "orden_lectura": 150
+    "ts_lectura": "2026-12-31T01:32:36-05:00",
+    "orden_lectura": 151
   },
   {
     "codigo": "2023250",
@@ -5527,8 +5540,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:47-05:00",
-    "orden_lectura": 151
+    "ts_lectura": "2026-12-31T01:32:38-05:00",
+    "orden_lectura": 152
   },
   {
     "codigo": "2029607",
@@ -5563,8 +5576,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:48-05:00",
-    "orden_lectura": 152
+    "ts_lectura": "2026-12-31T01:32:39-05:00",
+    "orden_lectura": 153
   },
   {
     "codigo": "2023286",
@@ -5576,8 +5589,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:39:49-05:00",
-    "orden_lectura": 153
+    "ts_lectura": "2026-12-31T01:32:40-05:00",
+    "orden_lectura": 154
   },
   {
     "codigo": "2026054",
@@ -6110,8 +6123,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:50-05:00",
-    "orden_lectura": 154
+    "ts_lectura": "2026-12-31T01:32:42-05:00",
+    "orden_lectura": 155
   },
   {
     "codigo": "2026055",
@@ -6488,8 +6501,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:52-05:00",
-    "orden_lectura": 155
+    "ts_lectura": "2026-12-31T01:32:43-05:00",
+    "orden_lectura": 156
   },
   {
     "codigo": "2026056",
@@ -6762,8 +6775,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:53-05:00",
-    "orden_lectura": 156
+    "ts_lectura": "2026-12-31T01:32:44-05:00",
+    "orden_lectura": 157
   },
   {
     "codigo": "2028496",
@@ -6808,8 +6821,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:54-05:00",
-    "orden_lectura": 157
+    "ts_lectura": "2026-12-31T01:32:46-05:00",
+    "orden_lectura": 158
   },
   {
     "codigo": "2023251",
@@ -6821,8 +6834,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:39:55-05:00",
-    "orden_lectura": 158
+    "ts_lectura": "2026-12-31T01:32:47-05:00",
+    "orden_lectura": 159
   },
   {
     "codigo": "2026057",
@@ -6969,8 +6982,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:57-05:00",
-    "orden_lectura": 159
+    "ts_lectura": "2026-12-31T01:32:48-05:00",
+    "orden_lectura": 160
   },
   {
     "codigo": "2027100",
@@ -7117,8 +7130,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:58-05:00",
-    "orden_lectura": 160
+    "ts_lectura": "2026-12-31T01:32:49-05:00",
+    "orden_lectura": 161
   },
   {
     "codigo": "2026058",
@@ -7399,8 +7412,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:39:59-05:00",
-    "orden_lectura": 161
+    "ts_lectura": "2026-12-31T01:32:50-05:00",
+    "orden_lectura": 162
   },
   {
     "codigo": "2027101",
@@ -7609,8 +7622,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:01-05:00",
-    "orden_lectura": 162
+    "ts_lectura": "2026-12-31T01:32:52-05:00",
+    "orden_lectura": 163
   },
   {
     "codigo": "2011183",
@@ -7634,8 +7647,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:02-05:00",
-    "orden_lectura": 163
+    "ts_lectura": "2026-12-31T01:32:53-05:00",
+    "orden_lectura": 164
   },
   {
     "codigo": "2026630",
@@ -7659,8 +7672,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:03-05:00",
-    "orden_lectura": 164
+    "ts_lectura": "2026-12-31T01:32:54-05:00",
+    "orden_lectura": 165
   },
   {
     "codigo": "2026631",
@@ -7684,8 +7697,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:04-05:00",
-    "orden_lectura": 165
+    "ts_lectura": "2026-12-31T01:32:55-05:00",
+    "orden_lectura": 166
   },
   {
     "codigo": "2028821",
@@ -7709,8 +7722,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:05-05:00",
-    "orden_lectura": 166
+    "ts_lectura": "2026-12-31T01:32:57-05:00",
+    "orden_lectura": 167
   },
   {
     "codigo": "2028822",
@@ -7734,8 +7747,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:07-05:00",
-    "orden_lectura": 167
+    "ts_lectura": "2026-12-31T01:32:58-05:00",
+    "orden_lectura": 168
   },
   {
     "codigo": "2014269",
@@ -7759,8 +7772,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:08-05:00",
-    "orden_lectura": 168
+    "ts_lectura": "2026-12-31T01:33:00-05:00",
+    "orden_lectura": 169
   },
   {
     "codigo": "2011283",
@@ -7784,8 +7797,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:09-05:00",
-    "orden_lectura": 169
+    "ts_lectura": "2026-12-31T01:33:01-05:00",
+    "orden_lectura": 170
   },
   {
     "codigo": "2014290",
@@ -7809,8 +7822,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:10-05:00",
-    "orden_lectura": 170
+    "ts_lectura": "2026-12-31T01:33:02-05:00",
+    "orden_lectura": 171
   },
   {
     "codigo": "2023216",
@@ -7887,8 +7900,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:12-05:00",
-    "orden_lectura": 171
+    "ts_lectura": "2026-12-31T01:33:03-05:00",
+    "orden_lectura": 172
   },
   {
     "codigo": "2025981",
@@ -7945,8 +7958,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:13-05:00",
-    "orden_lectura": 172
+    "ts_lectura": "2026-12-31T01:33:05-05:00",
+    "orden_lectura": 173
   },
   {
     "codigo": "2025053",
@@ -8023,8 +8036,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:14-05:00",
-    "orden_lectura": 173
+    "ts_lectura": "2026-12-31T01:33:06-05:00",
+    "orden_lectura": 174
   },
   {
     "codigo": "2029556",
@@ -8069,8 +8082,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:15-05:00",
-    "orden_lectura": 174
+    "ts_lectura": "2026-12-31T01:33:07-05:00",
+    "orden_lectura": 175
   },
   {
     "codigo": "2025063",
@@ -8082,8 +8095,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:40:17-05:00",
-    "orden_lectura": 175
+    "ts_lectura": "2026-12-31T01:33:08-05:00",
+    "orden_lectura": 176
   },
   {
     "codigo": "2026987",
@@ -8095,8 +8108,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:40:18-05:00",
-    "orden_lectura": 176
+    "ts_lectura": "2026-12-31T01:33:09-05:00",
+    "orden_lectura": 177
   },
   {
     "codigo": "2029615",
@@ -8141,8 +8154,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:19-05:00",
-    "orden_lectura": 177
+    "ts_lectura": "2026-12-31T01:33:10-05:00",
+    "orden_lectura": 178
   },
   {
     "codigo": "2022630",
@@ -8154,8 +8167,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:40:20-05:00",
-    "orden_lectura": 178
+    "ts_lectura": "2026-12-31T01:33:12-05:00",
+    "orden_lectura": 179
   },
   {
     "codigo": "2022631",
@@ -8200,8 +8213,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:22-05:00",
-    "orden_lectura": 179
+    "ts_lectura": "2026-12-31T01:33:13-05:00",
+    "orden_lectura": 180
   },
   {
     "codigo": "2021471",
@@ -8246,8 +8259,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:23-05:00",
-    "orden_lectura": 180
+    "ts_lectura": "2026-12-31T01:33:14-05:00",
+    "orden_lectura": 181
   },
   {
     "codigo": "2021472",
@@ -8292,8 +8305,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:24-05:00",
-    "orden_lectura": 181
+    "ts_lectura": "2026-12-31T01:33:16-05:00",
+    "orden_lectura": 182
   },
   {
     "codigo": "2021473",
@@ -8338,8 +8351,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:25-05:00",
-    "orden_lectura": 182
+    "ts_lectura": "2026-12-31T01:33:17-05:00",
+    "orden_lectura": 183
   },
   {
     "codigo": "2017949",
@@ -8351,8 +8364,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:40:26-05:00",
-    "orden_lectura": 183
+    "ts_lectura": "2026-12-31T01:33:18-05:00",
+    "orden_lectura": 184
   },
   {
     "codigo": "2029790",
@@ -8387,8 +8400,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:28-05:00",
-    "orden_lectura": 184
+    "ts_lectura": "2026-12-31T01:33:20-05:00",
+    "orden_lectura": 185
   },
   {
     "codigo": "2023919",
@@ -8423,8 +8436,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:29-05:00",
-    "orden_lectura": 185
+    "ts_lectura": "2026-12-31T01:33:21-05:00",
+    "orden_lectura": 186
   },
   {
     "codigo": "2029046",
@@ -8503,8 +8516,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:30-05:00",
-    "orden_lectura": 186
+    "ts_lectura": "2026-12-31T01:33:22-05:00",
+    "orden_lectura": 187
   },
   {
     "codigo": "2028036",
@@ -8549,8 +8562,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:31-05:00",
-    "orden_lectura": 187
+    "ts_lectura": "2026-12-31T01:33:23-05:00",
+    "orden_lectura": 188
   },
   {
     "codigo": "2027041",
@@ -8585,8 +8598,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:32-05:00",
-    "orden_lectura": 188
+    "ts_lectura": "2026-12-31T01:33:24-05:00",
+    "orden_lectura": 189
   },
   {
     "codigo": "2027253",
@@ -8631,8 +8644,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:34-05:00",
-    "orden_lectura": 189
+    "ts_lectura": "2026-12-31T01:33:26-05:00",
+    "orden_lectura": 190
   },
   {
     "codigo": "2030045",
@@ -8667,8 +8680,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:35-05:00",
-    "orden_lectura": 190
+    "ts_lectura": "2026-12-31T01:33:27-05:00",
+    "orden_lectura": 191
   },
   {
     "codigo": "2026611",
@@ -8703,8 +8716,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:36-05:00",
-    "orden_lectura": 191
+    "ts_lectura": "2026-12-31T01:33:28-05:00",
+    "orden_lectura": 192
   },
   {
     "codigo": "2024401",
@@ -8716,8 +8729,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:40:38-05:00",
-    "orden_lectura": 192
+    "ts_lectura": "2026-12-31T01:33:29-05:00",
+    "orden_lectura": 193
   },
   {
     "codigo": "2029696",
@@ -8762,8 +8775,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:39-05:00",
-    "orden_lectura": 193
+    "ts_lectura": "2026-12-31T01:33:31-05:00",
+    "orden_lectura": 194
   },
   {
     "codigo": "2028840",
@@ -8840,8 +8853,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:40-05:00",
-    "orden_lectura": 194
+    "ts_lectura": "2026-12-31T01:33:32-05:00",
+    "orden_lectura": 195
   },
   {
     "codigo": "2029557",
@@ -8886,8 +8899,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:41-05:00",
-    "orden_lectura": 195
+    "ts_lectura": "2026-12-31T01:33:33-05:00",
+    "orden_lectura": 196
   },
   {
     "codigo": "2029844",
@@ -8932,8 +8945,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:43-05:00",
-    "orden_lectura": 196
+    "ts_lectura": "2026-12-31T01:33:35-05:00",
+    "orden_lectura": 197
   },
   {
     "codigo": "2023240",
@@ -8978,8 +8991,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:44-05:00",
-    "orden_lectura": 197
+    "ts_lectura": "2026-12-31T01:33:36-05:00",
+    "orden_lectura": 198
   },
   {
     "codigo": "2029611",
@@ -9024,8 +9037,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:45-05:00",
-    "orden_lectura": 198
+    "ts_lectura": "2026-12-31T01:33:37-05:00",
+    "orden_lectura": 199
   },
   {
     "codigo": "2023241",
@@ -9070,8 +9083,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:46-05:00",
-    "orden_lectura": 199
+    "ts_lectura": "2026-12-31T01:33:38-05:00",
+    "orden_lectura": 200
   },
   {
     "codigo": "2016253",
@@ -9116,8 +9129,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:48-05:00",
-    "orden_lectura": 200
+    "ts_lectura": "2026-12-31T01:33:40-05:00",
+    "orden_lectura": 201
   },
   {
     "codigo": "2022221",
@@ -9152,8 +9165,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:49-05:00",
-    "orden_lectura": 201
+    "ts_lectura": "2026-12-31T01:33:41-05:00",
+    "orden_lectura": 202
   },
   {
     "codigo": "2023218",
@@ -9165,8 +9178,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:40:50-05:00",
-    "orden_lectura": 202
+    "ts_lectura": "2026-12-31T01:33:42-05:00",
+    "orden_lectura": 203
   },
   {
     "codigo": "2027191",
@@ -9201,8 +9214,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:51-05:00",
-    "orden_lectura": 203
+    "ts_lectura": "2026-12-31T01:33:44-05:00",
+    "orden_lectura": 204
   },
   {
     "codigo": "2020922",
@@ -9214,8 +9227,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:40:53-05:00",
-    "orden_lectura": 204
+    "ts_lectura": "2026-12-31T01:33:45-05:00",
+    "orden_lectura": 205
   },
   {
     "codigo": "2020933",
@@ -9227,8 +9240,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:40:54-05:00",
-    "orden_lectura": 205
+    "ts_lectura": "2026-12-31T01:33:46-05:00",
+    "orden_lectura": 206
   },
   {
     "codigo": "2025828",
@@ -9240,8 +9253,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:40:55-05:00",
-    "orden_lectura": 206
+    "ts_lectura": "2026-12-31T01:33:47-05:00",
+    "orden_lectura": 207
   },
   {
     "codigo": "2025703",
@@ -9276,8 +9289,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:40:57-05:00",
-    "orden_lectura": 207
+    "ts_lectura": "2026-12-31T01:33:49-05:00",
+    "orden_lectura": 208
   },
   {
     "codigo": "2018622",
@@ -9289,8 +9302,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:40:58-05:00",
-    "orden_lectura": 208
+    "ts_lectura": "2026-12-31T01:33:50-05:00",
+    "orden_lectura": 209
   },
   {
     "codigo": "2018623",
@@ -9302,8 +9315,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:40:59-05:00",
-    "orden_lectura": 209
+    "ts_lectura": "2026-12-31T01:33:51-05:00",
+    "orden_lectura": 210
   },
   {
     "codigo": "2022225",
@@ -9338,8 +9351,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:01-05:00",
-    "orden_lectura": 210
+    "ts_lectura": "2026-12-31T01:33:52-05:00",
+    "orden_lectura": 211
   },
   {
     "codigo": "2026688",
@@ -9384,8 +9397,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:02-05:00",
-    "orden_lectura": 211
+    "ts_lectura": "2026-12-31T01:33:54-05:00",
+    "orden_lectura": 212
   },
   {
     "codigo": "2024006",
@@ -9420,8 +9433,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:03-05:00",
-    "orden_lectura": 212
+    "ts_lectura": "2026-12-31T01:33:55-05:00",
+    "orden_lectura": 213
   },
   {
     "codigo": "2028610",
@@ -9433,8 +9446,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:41:04-05:00",
-    "orden_lectura": 213
+    "ts_lectura": "2026-12-31T01:33:56-05:00",
+    "orden_lectura": 214
   },
   {
     "codigo": "2027394",
@@ -9446,8 +9459,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:41:06-05:00",
-    "orden_lectura": 214
+    "ts_lectura": "2026-12-31T01:33:58-05:00",
+    "orden_lectura": 215
   },
   {
     "codigo": "2024994",
@@ -9482,8 +9495,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:07-05:00",
-    "orden_lectura": 215
+    "ts_lectura": "2026-12-31T01:33:59-05:00",
+    "orden_lectura": 216
   },
   {
     "codigo": "2022229",
@@ -9495,8 +9508,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:41:08-05:00",
-    "orden_lectura": 216
+    "ts_lectura": "2026-12-31T01:34:00-05:00",
+    "orden_lectura": 217
   },
   {
     "codigo": "2024221",
@@ -9531,8 +9544,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:10-05:00",
-    "orden_lectura": 217
+    "ts_lectura": "2026-12-31T01:34:01-05:00",
+    "orden_lectura": 218
   },
   {
     "codigo": "2028288",
@@ -9567,8 +9580,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:11-05:00",
-    "orden_lectura": 218
+    "ts_lectura": "2026-12-31T01:34:02-05:00",
+    "orden_lectura": 219
   },
   {
     "codigo": "2023217",
@@ -9613,8 +9626,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:12-05:00",
-    "orden_lectura": 219
+    "ts_lectura": "2026-12-31T01:34:04-05:00",
+    "orden_lectura": 220
   },
   {
     "codigo": "2029650",
@@ -9649,8 +9662,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:13-05:00",
-    "orden_lectura": 220
+    "ts_lectura": "2026-12-31T01:34:05-05:00",
+    "orden_lectura": 221
   },
   {
     "codigo": "2021118",
@@ -9662,8 +9675,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:41:15-05:00",
-    "orden_lectura": 221
+    "ts_lectura": "2026-12-31T01:34:06-05:00",
+    "orden_lectura": 222
   },
   {
     "codigo": "2028465",
@@ -9698,8 +9711,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:16-05:00",
-    "orden_lectura": 222
+    "ts_lectura": "2026-12-31T01:34:08-05:00",
+    "orden_lectura": 223
   },
   {
     "codigo": "2021160",
@@ -9744,8 +9757,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:18-05:00",
-    "orden_lectura": 223
+    "ts_lectura": "2026-12-31T01:34:09-05:00",
+    "orden_lectura": 224
   },
   {
     "codigo": "2026444",
@@ -9757,8 +9770,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:41:19-05:00",
-    "orden_lectura": 224
+    "ts_lectura": "2026-12-31T01:34:10-05:00",
+    "orden_lectura": 225
   },
   {
     "codigo": "2029315",
@@ -9770,8 +9783,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:41:20-05:00",
-    "orden_lectura": 225
+    "ts_lectura": "2026-12-31T01:34:12-05:00",
+    "orden_lectura": 226
   },
   {
     "codigo": "2029728",
@@ -9806,8 +9819,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:22-05:00",
-    "orden_lectura": 226
+    "ts_lectura": "2026-12-31T01:34:13-05:00",
+    "orden_lectura": 227
   },
   {
     "codigo": "2025665",
@@ -9842,8 +9855,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:23-05:00",
-    "orden_lectura": 227
+    "ts_lectura": "2026-12-31T01:34:14-05:00",
+    "orden_lectura": 228
   },
   {
     "codigo": "2029896",
@@ -9867,8 +9880,8 @@
         "sesiones": []
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:24-05:00",
-    "orden_lectura": 228
+    "ts_lectura": "2026-12-31T01:34:15-05:00",
+    "orden_lectura": 229
   },
   {
     "codigo": "2019869",
@@ -9913,8 +9926,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:25-05:00",
-    "orden_lectura": 229
+    "ts_lectura": "2026-12-31T01:34:17-05:00",
+    "orden_lectura": 230
   },
   {
     "codigo": "2021478",
@@ -9959,8 +9972,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:27-05:00",
-    "orden_lectura": 230
+    "ts_lectura": "2026-12-31T01:34:18-05:00",
+    "orden_lectura": 231
   },
   {
     "codigo": "2021479",
@@ -10005,8 +10018,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:28-05:00",
-    "orden_lectura": 231
+    "ts_lectura": "2026-12-31T01:34:20-05:00",
+    "orden_lectura": 232
   },
   {
     "codigo": "2021480",
@@ -10051,8 +10064,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:30-05:00",
-    "orden_lectura": 232
+    "ts_lectura": "2026-12-31T01:34:21-05:00",
+    "orden_lectura": 233
   },
   {
     "codigo": "2026065",
@@ -10199,8 +10212,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:31-05:00",
-    "orden_lectura": 233
+    "ts_lectura": "2026-12-31T01:34:22-05:00",
+    "orden_lectura": 234
   },
   {
     "codigo": "2027119",
@@ -10347,8 +10360,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:32-05:00",
-    "orden_lectura": 234
+    "ts_lectura": "2026-12-31T01:34:23-05:00",
+    "orden_lectura": 235
   },
   {
     "codigo": "2029561",
@@ -10570,8 +10583,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:33-05:00",
-    "orden_lectura": 235
+    "ts_lectura": "2026-12-31T01:34:24-05:00",
+    "orden_lectura": 236
   },
   {
     "codigo": "2029562",
@@ -10606,8 +10619,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:34-05:00",
-    "orden_lectura": 236
+    "ts_lectura": "2026-12-31T01:34:26-05:00",
+    "orden_lectura": 237
   },
   {
     "codigo": "2016762",
@@ -10906,8 +10919,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:36-05:00",
-    "orden_lectura": 237
+    "ts_lectura": "2026-12-31T01:34:27-05:00",
+    "orden_lectura": 238
   },
   {
     "codigo": "2016763",
@@ -11844,8 +11857,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:38-05:00",
-    "orden_lectura": 238
+    "ts_lectura": "2026-12-31T01:34:29-05:00",
+    "orden_lectura": 239
   },
   {
     "codigo": "2022240",
@@ -11880,8 +11893,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:39-05:00",
-    "orden_lectura": 239
+    "ts_lectura": "2026-12-31T01:34:30-05:00",
+    "orden_lectura": 240
   },
   {
     "codigo": "2024008",
@@ -11916,8 +11929,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:40-05:00",
-    "orden_lectura": 240
+    "ts_lectura": "2026-12-31T01:34:32-05:00",
+    "orden_lectura": 241
   },
   {
     "codigo": "2021483",
@@ -11952,8 +11965,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:41-05:00",
-    "orden_lectura": 241
+    "ts_lectura": "2026-12-31T01:34:33-05:00",
+    "orden_lectura": 242
   },
   {
     "codigo": "2021485",
@@ -11988,8 +12001,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:43-05:00",
-    "orden_lectura": 242
+    "ts_lectura": "2026-12-31T01:34:34-05:00",
+    "orden_lectura": 243
   },
   {
     "codigo": "2029382",
@@ -12024,8 +12037,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:44-05:00",
-    "orden_lectura": 243
+    "ts_lectura": "2026-12-31T01:34:36-05:00",
+    "orden_lectura": 244
   },
   {
     "codigo": "2025691",
@@ -12060,8 +12073,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:45-05:00",
-    "orden_lectura": 244
+    "ts_lectura": "2026-12-31T01:34:37-05:00",
+    "orden_lectura": 245
   },
   {
     "codigo": "2025419",
@@ -12073,8 +12086,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:41:46-05:00",
-    "orden_lectura": 245
+    "ts_lectura": "2026-12-31T01:34:38-05:00",
+    "orden_lectura": 246
   },
   {
     "codigo": "2029856",
@@ -12109,8 +12122,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:48-05:00",
-    "orden_lectura": 246
+    "ts_lectura": "2026-12-31T01:34:39-05:00",
+    "orden_lectura": 247
   },
   {
     "codigo": "1000152-B",
@@ -12122,8 +12135,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:41:49-05:00",
-    "orden_lectura": 247
+    "ts_lectura": "2026-12-31T01:34:40-05:00",
+    "orden_lectura": 248
   },
   {
     "codigo": "2029777",
@@ -12135,8 +12148,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:41:50-05:00",
-    "orden_lectura": 248
+    "ts_lectura": "2026-12-31T01:34:42-05:00",
+    "orden_lectura": 249
   },
   {
     "codigo": "2029778",
@@ -12181,8 +12194,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:51-05:00",
-    "orden_lectura": 249
+    "ts_lectura": "2026-12-31T01:34:43-05:00",
+    "orden_lectura": 250
   },
   {
     "codigo": "2029414",
@@ -12194,8 +12207,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:41:53-05:00",
-    "orden_lectura": 250
+    "ts_lectura": "2026-12-31T01:34:44-05:00",
+    "orden_lectura": 251
   },
   {
     "codigo": "2029281",
@@ -12230,8 +12243,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:54-05:00",
-    "orden_lectura": 251
+    "ts_lectura": "2026-12-31T01:34:46-05:00",
+    "orden_lectura": 252
   },
   {
     "codigo": "2026834",
@@ -12266,8 +12279,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:55-05:00",
-    "orden_lectura": 252
+    "ts_lectura": "2026-12-31T01:34:47-05:00",
+    "orden_lectura": 253
   },
   {
     "codigo": "2028300",
@@ -12302,8 +12315,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:56-05:00",
-    "orden_lectura": 253
+    "ts_lectura": "2026-12-31T01:34:48-05:00",
+    "orden_lectura": 254
   },
   {
     "codigo": "2024124",
@@ -12338,8 +12351,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:41:58-05:00",
-    "orden_lectura": 254
+    "ts_lectura": "2026-12-31T01:34:49-05:00",
+    "orden_lectura": 255
   },
   {
     "codigo": "2024476",
@@ -12351,8 +12364,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:41:59-05:00",
-    "orden_lectura": 255
+    "ts_lectura": "2026-12-31T01:34:50-05:00",
+    "orden_lectura": 256
   },
   {
     "codigo": "2024464",
@@ -12364,8 +12377,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:42:01-05:00",
-    "orden_lectura": 256
+    "ts_lectura": "2026-12-31T01:34:52-05:00",
+    "orden_lectura": 257
   },
   {
     "codigo": "2024461",
@@ -12377,8 +12390,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:42:02-05:00",
-    "orden_lectura": 257
+    "ts_lectura": "2026-12-31T01:34:53-05:00",
+    "orden_lectura": 258
   },
   {
     "codigo": "2018842",
@@ -12390,8 +12403,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:42:03-05:00",
-    "orden_lectura": 258
+    "ts_lectura": "2026-12-31T01:34:54-05:00",
+    "orden_lectura": 259
   },
   {
     "codigo": "2024622",
@@ -12403,8 +12416,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:42:04-05:00",
-    "orden_lectura": 259
+    "ts_lectura": "2026-12-31T01:34:55-05:00",
+    "orden_lectura": 260
   },
   {
     "codigo": "2020932",
@@ -12416,8 +12429,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:42:06-05:00",
-    "orden_lectura": 260
+    "ts_lectura": "2026-12-31T01:34:56-05:00",
+    "orden_lectura": 261
   },
   {
     "codigo": "2018627",
@@ -12429,8 +12442,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:42:07-05:00",
-    "orden_lectura": 261
+    "ts_lectura": "2026-12-31T01:34:58-05:00",
+    "orden_lectura": 262
   },
   {
     "codigo": "2018628",
@@ -12495,8 +12508,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:42:08-05:00",
-    "orden_lectura": 262
+    "ts_lectura": "2026-12-31T01:34:59-05:00",
+    "orden_lectura": 263
   },
   {
     "codigo": "2018632",
@@ -12508,8 +12521,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:42:10-05:00",
-    "orden_lectura": 263
+    "ts_lectura": "2026-12-31T01:35:00-05:00",
+    "orden_lectura": 264
   },
   {
     "codigo": "2018633",
@@ -12521,8 +12534,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:42:11-05:00",
-    "orden_lectura": 264
+    "ts_lectura": "2026-12-31T01:35:02-05:00",
+    "orden_lectura": 265
   },
   {
     "codigo": "2018626",
@@ -12534,8 +12547,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:42:12-05:00",
-    "orden_lectura": 265
+    "ts_lectura": "2026-12-31T01:35:03-05:00",
+    "orden_lectura": 266
   },
   {
     "codigo": "2018634",
@@ -12547,8 +12560,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:42:13-05:00",
-    "orden_lectura": 266
+    "ts_lectura": "2026-12-31T01:35:04-05:00",
+    "orden_lectura": 267
   },
   {
     "codigo": "2029331",
@@ -12560,8 +12573,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:42:15-05:00",
-    "orden_lectura": 267
+    "ts_lectura": "2026-12-31T01:35:05-05:00",
+    "orden_lectura": 268
   },
   {
     "codigo": "2019882",
@@ -12596,8 +12609,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:42:16-05:00",
-    "orden_lectura": 268
+    "ts_lectura": "2026-12-31T01:35:07-05:00",
+    "orden_lectura": 269
   },
   {
     "codigo": "2015725",
@@ -12706,8 +12719,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:42:17-05:00",
-    "orden_lectura": 269
+    "ts_lectura": "2026-12-31T01:35:08-05:00",
+    "orden_lectura": 270
   },
   {
     "codigo": "2015732",
@@ -12784,8 +12797,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:42:19-05:00",
-    "orden_lectura": 270
+    "ts_lectura": "2026-12-31T01:35:09-05:00",
+    "orden_lectura": 271
   },
   {
     "codigo": "2027134",
@@ -12830,8 +12843,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:42:20-05:00",
-    "orden_lectura": 271
+    "ts_lectura": "2026-12-31T01:35:11-05:00",
+    "orden_lectura": 272
   },
   {
     "codigo": "2023242",
@@ -12908,8 +12921,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:42:21-05:00",
-    "orden_lectura": 272
+    "ts_lectura": "2026-12-31T01:35:12-05:00",
+    "orden_lectura": 273
   },
   {
     "codigo": "2023243",
@@ -12986,8 +12999,8 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:42:22-05:00",
-    "orden_lectura": 273
+    "ts_lectura": "2026-12-31T01:35:13-05:00",
+    "orden_lectura": 274
   },
   {
     "codigo": "2016197",
@@ -12999,8 +13012,8 @@
       "2542 INGENIERÍA CIVIL"
     ],
     "grupos": [],
-    "ts_lectura": "2026-12-30T01:42:23-05:00",
-    "orden_lectura": 274
+    "ts_lectura": "2026-12-31T01:35:14-05:00",
+    "orden_lectura": 275
   },
   {
     "codigo": "2025156",
@@ -13035,7 +13048,7 @@
         ]
       }
     ],
-    "ts_lectura": "2026-12-30T01:42:25-05:00",
-    "orden_lectura": 275
+    "ts_lectura": "2026-12-31T01:35:16-05:00",
+    "orden_lectura": 276
   }
 ]
